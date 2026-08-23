@@ -654,4 +654,6 @@ Replace placeholder email domains with the maintainers' current published addres
 
 ---
 
-*Related pages: [Home](Home) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Contributing](Contributing)*
+> **Next steps:** [Home](Home) · [FAQ](FAQ) · [Contributing](Contributing) · [Roadmap](Roadmap) · [Scoring](Scoring)
+>
+> [Architecture](Architecture) · [Configuration](Configuration) · [Development-Guide](Development-Guide) · [Extending](Extending) · [API-Reference](API-Reference)

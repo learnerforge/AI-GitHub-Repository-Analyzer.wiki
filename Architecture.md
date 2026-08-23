@@ -762,7 +762,8 @@ See [Extending](Extending) for step-by-step guides.
 Typical end-to-end analysis lands well under the 30-second promise; cached or local-only
 paths finish in milliseconds.
 
+---
 
-
-
-
+> **Next steps:** [Home](Home) · [Scoring](Scoring) · [API-Reference](API-Reference) · [Development-Guide](Development-Guide) · [Extending](Extending)
+>
+> [Configuration](Configuration) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies) · [Contributing](Contributing)

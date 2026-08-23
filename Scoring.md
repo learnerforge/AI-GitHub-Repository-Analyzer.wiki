@@ -1142,3 +1142,9 @@ current implementation.
 
 For the API surface that exposes these scores, see
 [API Reference](API-Reference).
+
+---
+
+> **Next steps:** [Home](Home) · [Architecture](Architecture) · [API-Reference](API-Reference) · [Configuration](Configuration) · [Development-Guide](Development-Guide)
+>
+> [Extending](Extending) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies) · [Contributing](Contributing)

@@ -1132,4 +1132,6 @@ Process reminders for any of these:
 
 ---
 
-*Related pages: [Home](Home) · [Configuration](Configuration) · [API](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/API.md) · [Engines](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/ENGINES.md) · [Scoring](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md)*
+> **Next steps:** [Home](Home) · [Configuration](Configuration) · [Extending](Extending) · [Architecture](Architecture) · [Contributing](Contributing)
+>
+> [Scoring](Scoring) · [API-Reference](API-Reference) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies)

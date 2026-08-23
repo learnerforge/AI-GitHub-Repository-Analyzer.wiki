@@ -558,4 +558,6 @@ Yes —” be respectful; the project aims to stay welcoming to everyone (see CO
 
 ---
 
-*Didn't find your answer? Check [Home](Home), [API-Reference](API-Reference), [Scoring](Scoring), or open an issue at the [main repository](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues).*
+> **Next steps:** [Home](Home) · [Scoring](Scoring) · [API-Reference](API-Reference) · [Configuration](Configuration) · [Roadmap](Roadmap)
+>
+> [Architecture](Architecture) · [Development-Guide](Development-Guide) · [Extending](Extending) · [Policies](Policies) · [Contributing](Contributing)

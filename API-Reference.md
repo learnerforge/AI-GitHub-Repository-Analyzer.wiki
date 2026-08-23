@@ -1219,12 +1219,6 @@ def wait_for_fresh_report(base, owner, name, max_age_days=1):
 
 ---
 
-*Generated from source inspection of `backend/main.py`, `backend/api/routes.py`,
-`backend/api/user_routes.py`, and `backend/api/auth_routes.py` —” backend v2.0.0.*
-
-
-
-
-
-
-
+> **Next steps:** [Home](Home) · [Architecture](Architecture) · [Scoring](Scoring) · [Configuration](Configuration) · [Development-Guide](Development-Guide)
+>
+> [Extending](Extending) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies) · [Contributing](Contributing)

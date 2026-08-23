@@ -703,3 +703,9 @@ Behavior notes:
 | RL scores behave erratically after heavy feedback | Learner params drifted to bounds | Delete `data/checkpoints/` + `data/training/` to reset to `DEFAULT_PARAMS` |
 
 Still stuck? Open an issue at <https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues> and include: OS, Python version, relevant `LOG_LEVEL=DEBUG` log excerpt, and which endpoints you called.
+
+---
+
+> **Next steps:** [Home](Home) · [Architecture](Architecture) · [Development-Guide](Development-Guide) · [API-Reference](API-Reference) · [Scoring](Scoring)
+>
+> [Extending](Extending) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies) · [Contributing](Contributing)

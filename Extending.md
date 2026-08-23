@@ -1661,5 +1661,6 @@ Copy these into your PR description to prove completeness.
 
 ---
 
-*Questions? The [Contributing page](Contributing) covers workflow and review
-process; open an issue with the `question` label for anything else.*
+> **Next steps:** [Home](Home) · [Development-Guide](Development-Guide) · [Architecture](Architecture) · [Contributing](Contributing) · [Scoring](Scoring)
+>
+> [Configuration](Configuration) · [API-Reference](API-Reference) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies)

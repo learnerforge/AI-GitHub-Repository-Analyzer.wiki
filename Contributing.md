@@ -1112,4 +1112,6 @@ analysis output.
 
 ---
 
-*Thanks for reading this far. Now pick an issue and build something great.*
+> **Next steps:** [Home](Home) · [Development-Guide](Development-Guide) · [Extending](Extending) · [Policies](Policies) · [Architecture](Architecture)
+>
+> [Scoring](Scoring) · [API-Reference](API-Reference) · [Configuration](Configuration) · [FAQ](FAQ) · [Roadmap](Roadmap)

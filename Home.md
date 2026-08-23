@@ -445,5 +445,8 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 
 MIT —” see [`LICENSE`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/LICENSE).
 
+---
 
-
+> **Next steps:** [Architecture](Architecture) · [Scoring](Scoring) · [API-Reference](API-Reference) · [Configuration](Configuration) · [Development-Guide](Development-Guide)
+>
+> [Extending](Extending) · [FAQ](FAQ) · [Roadmap](Roadmap) · [Policies](Policies) · [Contributing](Contributing)

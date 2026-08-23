@@ -600,4 +600,6 @@ The roadmap is itself versioned —” major reshuffles are announced in release
 
 ---
 
-*Roadmap history: created Aug 2026 (v2.3.0 planning cycle) · Related pages: [Home](Home) · [FAQ](FAQ) · [Policies](Policies) · [Scoring](Scoring)*
+> **Next steps:** [Home](Home) · [FAQ](FAQ) · [Policies](Policies) · [Scoring](Scoring) · [Contributing](Contributing)
+>
+> [Architecture](Architecture) · [Configuration](Configuration) · [Development-Guide](Development-Guide) · [Extending](Extending) · [API-Reference](API-Reference)
