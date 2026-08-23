@@ -158,7 +158,7 @@ Report staleness threshold everywhere is **7 days**
 
 Notes:
 
-- `POST /api/analyze` maps `ValueError →’ 400` and everything else →’ 500.
+- `POST /api/analyze` maps `ValueError → 400` and everything else → 500.
   A nonexistent GitHub repository raises `httpx.HTTPStatusError` internally and
   therefore surfaces as **500**, not 404.
 - `GET /api/report/{repo_id}` accepts stale reports by default and annotates
@@ -559,7 +559,7 @@ Run an explicit training session over the experience replay buffer.
 Behavior:
 
 - If the in-memory experience buffer is empty, up to 200 stored reports are
-  loaded and converted into seed experiences (exploration Îµ = 0.5, reward =
+  loaded and converted into seed experiences (exploration ε = 0.5, reward =
   overall Ã· 100) before training.
 - Trains for `epochs` epochs with batches of `batchSize`, then persists the
   Q-table.
@@ -609,8 +609,8 @@ Submit a user quality rating (1—“5 stars) as a reinforcement signal.
 { "rating": 5, "repoUrl": "https://github.com/psf/requests" }
 ```
 
-The rating is converted into a reward: `(rating ˆ’ 3) / 2`, so 5 →’ +1 and
-1 →’ ˆ’1. An action is selected with exploration Îµ = 0.3, the experience is
+The rating is converted into a reward: `(rating ^ 3) / 2`, so 5 → +1 and
+1 → ^1. An action is selected with exploration ε = 0.3, the experience is
 stored, and the Q-table persists immediately.
 
 **Response** `200`
@@ -1027,10 +1027,10 @@ and `/api/user/compare` entries.
 | S | 90 |
 | A+ | 80 |
 | A | 70 |
-| Aˆ’ | 60 |
+| A^ | 60 |
 | B+ | 50 |
 | B | 40 |
-| Bˆ’ | 30 |
+| B^ | 30 |
 | C+ | 20 |
 | C | 10 |
 | D | *(else)* |
@@ -1067,9 +1067,9 @@ sequenceDiagram
     participant D as Stored reports
 
     C->>API: POST /api/compare {urls: [a, b]}
-    API->>D: load a →’ fresh (<7d)?
-    D-->>API: cached →’ return as-is
-    API->>D: load b →’ stale
+    API->>D: load a → fresh (<7d)?
+    D-->>API: cached → return as-is
+    API->>D: load b → stale
     API->>API: fetch + analyze b
     Note over API: attaches _previousReport<br>from stale copy
     API-->>C: 200 {reports, count}
@@ -1086,10 +1086,10 @@ sequenceDiagram
 
     C->>API: {rating: 5, repoUrl}
     API->>GH: re-fetch repository
-    API->>API: re-analyze →’ build state
-    API->>RL: select_action(state, Îµ=0.3)
-    API->>RL: ingest_user_feedback((5ˆ’3)/2 = +1)
-    RL->>RL: Q(s,a) += Î±(r + Î³ maxQ(s—²) ˆ’ Q(s,a))
+    API->>API: re-analyze → build state
+    API->>RL: select_action(state, ε=0.3)
+    API->>RL: ingest_user_feedback((5³)/2 = +1)
+    RL->>RL: Q(s,a) += α(r + γ maxQ(s') - Q(s,a))
     RL->>RL: persist qtable-latest.json
     API-->>C: {message, rating}
 ```
@@ -1196,7 +1196,7 @@ def compare(urls: list[str]) -> list[dict]:
 
 if __name__ == "__main__":
     report = analyze("https://github.com/pallets/flask")
-    print(report["repoName"], "→’", report["qualityScores"]["overall"])
+    print(report["repoName"], "→", report["qualityScores"]["overall"])
 ```
 
 ### Rate-limit-aware polling pattern
