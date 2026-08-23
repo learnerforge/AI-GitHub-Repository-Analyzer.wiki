@@ -1,4 +1,4 @@
-﻿# Development Guide
+# Development Guide
 
 Everything a contributor needs to go from a fresh machine to shipping a pull request: setup, test suite, linting stack, project layout, git workflow, and step-by-step recipes for extending the engine system and the HTTP API.
 
@@ -35,27 +35,27 @@ flowchart TB
         API["External API consumers"]
     end
 
-    subgraph "backend/main.py"
+    subgraph BackendMain ["backend/main.py"]
         APP[FastAPI app]
         CORS[CORSMiddleware]
         SEC[security headers middleware]
         LIM[slowapi limiter]
     end
 
-    subgraph "api/"
+    subgraph ApiLayer ["api/"]
         R[routes.py<br>/analyze /compare /report]
         AR[auth_routes.py<br>register login JWT]
         UR[user_routes.py<br>developer profiles]
     end
 
-    subgraph "services/"
+    subgraph Services ["services/"]
         GH[github.py<br>fetch_repo_info]
         AN[analyzer.py<br>analyze_repository]
         UG[user_github.py]
         UA[user_analyzer.py]
     end
 
-    subgraph "models/"
+    subgraph Models ["models/"]
         LAI[local_ai.py]
         QS[quality_scorer.py]
         RL[reinforcement.py]
@@ -67,7 +67,7 @@ flowchart TB
         SIG[advanced_signals.py]
     end
 
-    subgraph "engines/ registry"
+    subgraph EnginesReg ["engines/ registry"]
         E1[architecture]
         E2[security]
         E3[git_intelligence]
@@ -119,14 +119,14 @@ Design rules that keep this codebase navigable:
 | Python | **3.11** | `python --version` | 3.12/3.13 also supported (CI matrix); 3.11 is the reference target (`requires-python >= 3.11`) |
 | Git | any recent | `git --version` | Needed for hooks, CI parity, and history archaeology |
 | pip / venv | bundled with Python | `pip --version` | |
-| GitHub token | â€” | see the Configuration wiki page | Optional but near-mandatory for real testing: 60 vs 5000 requests/hour |
+| GitHub token | —” | see the Configuration wiki page | Optional but near-mandatory for real testing: 60 vs 5000 requests/hour |
 
 Optional tools:
 
 | Tool | Purpose |
 |---|---|
 | Docker Desktop | Containerized runs via `docker-compose.yml` |
-| Node.js | **Not required** â€” the frontend is dependency-free vanilla JS served by FastAPI itself |
+| Node.js | **Not required** —” the frontend is dependency-free vanilla JS served by FastAPI itself |
 | OpenCode | AI pair-coding agent configured by `opencode.json` in this repo |
 | make / just | Not used; commands below are plain shell so they work in PowerShell, bash, and zsh alike |
 
@@ -245,87 +245,87 @@ A full report should come back and `data/results/psf-requests.json` should appea
 
 ```
 AI-GitHub-Repository-Analyzer/
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ main.py                  # Entrypoint: middleware stack, routers, /health, static mount
-â”‚   â”œâ”€â”€ config.py                # Env loading (.env), data paths, logging bootstrap
-â”‚   â”œâ”€â”€ utils.py                 # strip_markdown, count_files, detect_has_tests/ci, section counts
-â”‚   â”œâ”€â”€ schemas.py               # Pydantic models describing report contracts
-â”‚   â”‚
-â”‚   â”œâ”€â”€ api/
-â”‚   â”‚   â”œâ”€â”€ routes.py            # Core endpoints: analyze, compare, reports CRUD, search, train/*
-â”‚   â”‚   â”œâ”€â”€ auth_routes.py       # Register/login endpoints issuing JWTs (HS256 via models/auth.py)
-â”‚   â”‚   â””â”€â”€ user_routes.py       # Developer-profile analysis endpoints
-â”‚   â”‚
-â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”œâ”€â”€ github.py            # fetch_repo_info(): repo meta, languages, tree, readme,
-â”‚   â”‚   â”‚                        #   contributors, dependency manifests. Honors GITHUB_TOKEN.
-â”‚   â”‚   â”œâ”€â”€ analyzer.py          # analyze_repository(): THE pipeline. Plus _save_report,
-â”‚   â”‚   â”‚                        #   load_report, list_reports, search_reports, refresh_report
-â”‚   â”‚   â”œâ”€â”€ user_github.py       # GitHub client for developer-profile endpoints
-â”‚   â”‚   â””â”€â”€ user_analyzer.py     # analyze_user_from_data(): activity/impact/community scoring
-â”‚   â”‚
-â”‚   â”œâ”€â”€ engines/
-â”‚   â”‚   â”œâ”€â”€ __init__.py          # Engine base class, _registry, register(), get_engine(),
-â”‚   â”‚   â”‚                        #   list_engines(), run_all(), flatten_tree()
-â”‚   â”‚   â”œâ”€â”€ architecture.py      # ArchitectureEngine: structure pattern detection
-â”‚   â”‚   â”œâ”€â”€ security.py          # SecurityEngine: secrets & unsafe patterns in file contents
-â”‚   â”‚   â”œâ”€â”€ git_intelligence.py  # GitIntelligenceEngine: commit/branch health metrics
-â”‚   â”‚   â””â”€â”€ dependency.py        # DependencyEngine: ecosystem detection, lockfile health
-â”‚   â”‚
-â”‚   â””â”€â”€ models/
-â”‚       â”œâ”€â”€ local_ai.py          # LocalAIProvider.analyze(): offline heuristic pipeline;
-â”‚       â”‚                        #   produces qualityScores, summary, techStack, smells...
-â”‚       â”œâ”€â”€ quality_scorer.py    # PARAM_DEFS/DEFAULT_PARAMS, compute_quality_scores()
-â”‚       â”œâ”€â”€ reinforcement.py     # ReinforcementLearner: Q-learning over w_* params,
-â”‚       â”‚                        #   quantize_state, apply_action, experience buffer
-â”‚       â”œâ”€â”€ self_healing.py      # SelfHealingLayer: validate/repair outputs, circuit breakers
-â”‚       â”œâ”€â”€ summarizer.py        # generate_summary(), text_rank() extractive summaries
-â”‚       â”œâ”€â”€ deep_readme.py       # analyze_readme_deep(): semantic README analysis
-â”‚       â”œâ”€â”€ readme_processor.py  # process_readme()/clean_readme(): normalization
-â”‚       â”œâ”€â”€ md_compiler.py       # compile_markdown(): safe markdown compilation
-â”‚       â”œâ”€â”€ technologies.py      # detect_technologies(): tech-stack inference
-â”‚       â”œâ”€â”€ smell_detector.py    # detect_code_smells(); SecretDetector patterns
-â”‚       â”œâ”€â”€ architecture.py      # Architecture pattern classifiers (model-side helpers)
-â”‚       â”œâ”€â”€ advanced_signals.py  # classify_repo_personality, completeness/risk signals
-â”‚       â”œâ”€â”€ text_analyzer.py     # Generic text metrics shared across modules
-â”‚       â”œâ”€â”€ onboarding.py        # generate_onboarding_guide()
-â”‚       â”œâ”€â”€ knowledge.py         # Static knowledge lookups (framework metadata etc.)
-â”‚       â”œâ”€â”€ persistence.py       # Training-data helpers: get_training_data_size,
-â”‚       â”‚                        #   list_checkpoints, load_all_experiences
-â”‚       â”œâ”€â”€ database.py          # SQLite connection handling, init_db(), get_db()
-â”‚       â””â”€â”€ auth.py              # bcrypt hashing, create_token/decode_token
-â”‚
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ index.html               # Entire SPA (inline HTML/CSS/JS) served at /
-â”‚   â””â”€â”€ favicon.ico              # Served at /favicon.ico
-â”‚
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ test_api.py              # 10 tests: endpoint validation & error paths
-â”‚   â”œâ”€â”€ test_engines.py          # 6 tests: registry, run_all, flatten_tree
-â”‚   â”œâ”€â”€ test_user_analyzer.py    # 27 tests: profile scoring helpers
-â”‚   â””â”€â”€ test_utils.py            # 18 tests: markdown/file/CI/test-detection utils
-â”‚                                # ---- 61 tests total ----
-â”œâ”€â”€ scripts/
-â”‚   â”œâ”€â”€ batch_analyze.py         # Bulk-analyze repos listed in config/repolist.txt
-â”‚   â”œâ”€â”€ sample_validate.py       # Sanity-validate saved reports
-â”‚   â””â”€â”€ setup.bat                # Windows bootstrap script
-â”œâ”€â”€ workers/
-â”‚   â””â”€â”€ compact_train.py         # Offline compact RL training from stored experiences
-â”œâ”€â”€ config/                      # Corpus URL lists for batch/training (NOT app configuration)
-â”œâ”€â”€ docs/                        # API.md, ENGINES.md, SCORING.md
-â”œâ”€â”€ data/                        # Auto-created, disposable: results/, checkpoints/, training/, logs/
-â”œâ”€â”€ .github/workflows/ci.yml     # Lint -> Test matrix -> Security -> Build
-â”œâ”€â”€ pyproject.toml               # Packaging + ruff/black/mypy/pytest/coverage configuration
-â”œâ”€â”€ opencode.json                # OpenCode agent plugins
-â”œâ”€â”€ .pre-commit-config.yaml      # whitespace/black/ruff/mypy hooks
-â”œâ”€â”€ docker-compose.yml           # Service definition for containerized API
-â”œâ”€â”€ Dockerfile                   # Image build
-â””â”€â”€ AGENTS.md                    # Living bug-audit & solution guide - read before big refactors
+”œ”” backend/
+”‚   ”œ”” main.py                  # Entrypoint: middleware stack, routers, /health, static mount
+”‚   ”œ”” config.py                # Env loading (.env), data paths, logging bootstrap
+”‚   ”œ”” utils.py                 # strip_markdown, count_files, detect_has_tests/ci, section counts
+”‚   ”œ”” schemas.py               # Pydantic models describing report contracts
+”‚   ”‚
+”‚   ”œ”” api/
+”‚   ”‚   ”œ”” routes.py            # Core endpoints: analyze, compare, reports CRUD, search, train/*
+”‚   ”‚   ”œ”” auth_routes.py       # Register/login endpoints issuing JWTs (HS256 via models/auth.py)
+”‚   ”‚   ”””” user_routes.py       # Developer-profile analysis endpoints
+”‚   ”‚
+”‚   ”œ”” services/
+”‚   ”‚   ”œ”” github.py            # fetch_repo_info(): repo meta, languages, tree, readme,
+”‚   ”‚   ”‚                        #   contributors, dependency manifests. Honors GITHUB_TOKEN.
+”‚   ”‚   ”œ”” analyzer.py          # analyze_repository(): THE pipeline. Plus _save_report,
+”‚   ”‚   ”‚                        #   load_report, list_reports, search_reports, refresh_report
+”‚   ”‚   ”œ”” user_github.py       # GitHub client for developer-profile endpoints
+”‚   ”‚   ”””” user_analyzer.py     # analyze_user_from_data(): activity/impact/community scoring
+”‚   ”‚
+”‚   ”œ”” engines/
+”‚   ”‚   ”œ”” __init__.py          # Engine base class, _registry, register(), get_engine(),
+”‚   ”‚   ”‚                        #   list_engines(), run_all(), flatten_tree()
+”‚   ”‚   ”œ”” architecture.py      # ArchitectureEngine: structure pattern detection
+”‚   ”‚   ”œ”” security.py          # SecurityEngine: secrets & unsafe patterns in file contents
+”‚   ”‚   ”œ”” git_intelligence.py  # GitIntelligenceEngine: commit/branch health metrics
+”‚   ”‚   ”””” dependency.py        # DependencyEngine: ecosystem detection, lockfile health
+”‚   ”‚
+”‚   ”””” models/
+”‚       ”œ”” local_ai.py          # LocalAIProvider.analyze(): offline heuristic pipeline;
+”‚       ”‚                        #   produces qualityScores, summary, techStack, smells...
+”‚       ”œ”” quality_scorer.py    # PARAM_DEFS/DEFAULT_PARAMS, compute_quality_scores()
+”‚       ”œ”” reinforcement.py     # ReinforcementLearner: Q-learning over w_* params,
+”‚       ”‚                        #   quantize_state, apply_action, experience buffer
+”‚       ”œ”” self_healing.py      # SelfHealingLayer: validate/repair outputs, circuit breakers
+”‚       ”œ”” summarizer.py        # generate_summary(), text_rank() extractive summaries
+”‚       ”œ”” deep_readme.py       # analyze_readme_deep(): semantic README analysis
+”‚       ”œ”” readme_processor.py  # process_readme()/clean_readme(): normalization
+”‚       ”œ”” md_compiler.py       # compile_markdown(): safe markdown compilation
+”‚       ”œ”” technologies.py      # detect_technologies(): tech-stack inference
+”‚       ”œ”” smell_detector.py    # detect_code_smells(); SecretDetector patterns
+”‚       ”œ”” architecture.py      # Architecture pattern classifiers (model-side helpers)
+”‚       ”œ”” advanced_signals.py  # classify_repo_personality, completeness/risk signals
+”‚       ”œ”” text_analyzer.py     # Generic text metrics shared across modules
+”‚       ”œ”” onboarding.py        # generate_onboarding_guide()
+”‚       ”œ”” knowledge.py         # Static knowledge lookups (framework metadata etc.)
+”‚       ”œ”” persistence.py       # Training-data helpers: get_training_data_size,
+”‚       ”‚                        #   list_checkpoints, load_all_experiences
+”‚       ”œ”” database.py          # SQLite connection handling, init_db(), get_db()
+”‚       ”””” auth.py              # bcrypt hashing, create_token/decode_token
+”‚
+”œ”” frontend/
+”‚   ”œ”” index.html               # Entire SPA (inline HTML/CSS/JS) served at /
+”‚   ”””” favicon.ico              # Served at /favicon.ico
+”‚
+”œ”” tests/
+”‚   ”œ”” test_api.py              # 10 tests: endpoint validation & error paths
+”‚   ”œ”” test_engines.py          # 6 tests: registry, run_all, flatten_tree
+”‚   ”œ”” test_user_analyzer.py    # 27 tests: profile scoring helpers
+”‚   ”””” test_utils.py            # 18 tests: markdown/file/CI/test-detection utils
+”‚                                # ---- 61 tests total ----
+”œ”” scripts/
+”‚   ”œ”” batch_analyze.py         # Bulk-analyze repos listed in config/repolist.txt
+”‚   ”œ”” sample_validate.py       # Sanity-validate saved reports
+”‚   ”””” setup.bat                # Windows bootstrap script
+”œ”” workers/
+”‚   ”””” compact_train.py         # Offline compact RL training from stored experiences
+”œ”” config/                      # Corpus URL lists for batch/training (NOT app configuration)
+”œ”” docs/                        # API.md, ENGINES.md, SCORING.md
+”œ”” data/                        # Auto-created, disposable: results/, checkpoints/, training/, logs/
+”œ”” .github/workflows/ci.yml     # Lint -> Test matrix -> Security -> Build
+”œ”” pyproject.toml               # Packaging + ruff/black/mypy/pytest/coverage configuration
+”œ”” opencode.json                # OpenCode agent plugins
+”œ”” .pre-commit-config.yaml      # whitespace/black/ruff/mypy hooks
+”œ”” docker-compose.yml           # Service definition for containerized API
+”œ”” Dockerfile                   # Image build
+”””” AGENTS.md                    # Living bug-audit & solution guide - read before big refactors
 ```
 
 Where new code goes:
 
-| You're addingâ€¦ | Put it inâ€¦ |
+| You're adding— | Put it in— |
 |---|---|
 | A scoring dimension | `backend/engines/<name>.py` (see Â§9) |
 | An HTTP capability | `backend/api/routes.py` (see Â§10) |
@@ -793,7 +793,7 @@ Note the `{repo_id:path}` converter used throughout this codebase - it lets repo
 
 ### Step 2 - Implement the handler
 
-Reuse service-layer functions; keep handlers thin (fetch â†’ shape response):
+Reuse service-layer functions; keep handlers thin (fetch →’ shape response):
 
 ```python
 @router.get('/report/{repo_id:path}/engines')
@@ -964,7 +964,7 @@ Next analysis starts again from `quality_scorer.DEFAULT_PARAMS`.
 ### Add a dependency
 
 1. `pip install <pkg>` inside the venv.
-2. Add the pinned constraint to `pyproject.toml` â†’ `[project.dependencies]` (runtime) or the `dev`/`test` extras.
+2. Add the pinned constraint to `pyproject.toml` →’ `[project.dependencies]` (runtime) or the `dev`/`test` extras.
 3. Mirror it in `requirements.txt` (kept in sync manually).
 4. Run `pytest`; if CI's safety scan flags CVEs it will show up non-blocking - still evaluate.
 
@@ -1099,9 +1099,9 @@ flowchart TD
 
 | Job | Blocking? | Local equivalent |
 |---|---|---|
-| lint â†’ ruff | yes | `ruff check backend/` |
-| lint â†’ black | yes | `black --check backend/` |
-| lint â†’ mypy | no (`continue-on-error`) | `mypy backend/ --ignore-missing-imports` |
+| lint →’ ruff | yes | `ruff check backend/` |
+| lint →’ black | yes | `black --check backend/` |
+| lint →’ mypy | no (`continue-on-error`) | `mypy backend/ --ignore-missing-imports` |
 | test matrix | yes | `pytest --cov=backend` |
 | security (safety) | no (`continue-on-error`) | `pip install safety; safety check` |
 | build | yes (needs lint+test) | `pip install build; python -m build` |
@@ -1132,4 +1132,4 @@ Process reminders for any of these:
 
 ---
 
-*Related pages: [Home](Home) Â· [Configuration](Configuration) Â· [API](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/API.md) Â· [Engines](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/ENGINES.md) Â· [Scoring](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md)*
+*Related pages: [Home](Home) · [Configuration](Configuration) · [API](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/API.md) · [Engines](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/ENGINES.md) · [Scoring](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md)*

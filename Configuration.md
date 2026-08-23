@@ -1,4 +1,4 @@
-﻿# Configuration Guide
+# Configuration Guide
 
 This page documents **every** configuration surface of the AI GitHub Repository Analyzer: environment variables, API tokens, rate limits, scoring parameters, plugin configuration, Python project metadata (`pyproject.toml`), linting/testing tooling, and the pre-commit pipeline. After reading it you should be able to configure the project for local development, CI, or production without touching the source code.
 
@@ -75,7 +75,7 @@ cp .env.example .env
 | Variable | Required | Default | Used by | Description |
 |---|---|---|---|---|
 | `GITHUB_TOKEN` | No (strongly recommended) | `''` | `backend/services/github.py`, `backend/services/user_github.py` | GitHub personal access token. Raises the REST API quota from 60 to 5,000 requests/hour. Without it, analyses are heavily rate limited and user-profile features fail sooner. |
-| `OPENAI_API_KEY` | No | `''` | AI provider layer | Enables the OpenAI provider when `AI_PROVIDER=openai`. Never required â€” the default `localai` provider works fully offline. |
+| `OPENAI_API_KEY` | No | `''` | AI provider layer | Enables the OpenAI provider when `AI_PROVIDER=openai`. Never required —” the default `localai` provider works fully offline. |
 | `GEMINI_API_KEY` | No | `''` | AI provider layer | Enables the Google Gemini provider when `AI_PROVIDER=gemini`. |
 | `GROQ_API_KEY` | No | `''` | AI provider layer | Enables the Groq provider when `AI_PROVIDER=groq`. |
 | `AI_PROVIDER` | No | `localai` | Provider selection in the models layer | One of `localai`, `openai`, `gemini`, `groq`. `localai` is a deterministic heuristic engine that needs no network access and no key. |
@@ -142,13 +142,13 @@ If `/health` reports `"database":"error"`, check that the `data/` directory is w
 
 The analyzer talks to the public GitHub REST API v3. Unauthenticated clients get **60 requests/hour**; authenticated clients get **5,000/hour**. A single repository analysis performs several API calls (repo metadata, languages, file tree, README, contributors, dependency manifests), so even light use benefits enormously from a token.
 
-### Step by step (fine-grained token â€” recommended)
+### Step by step (fine-grained token —” recommended)
 
-1. Sign in to GitHub and open **Settings â†’ Developer settings**:
+1. Sign in to GitHub and open **Settings →’ Developer settings**:
    `https://github.com/settings/tokens`
-2. Click **Generate new token â†’ Generate new token (fine-grained)**.
+2. Click **Generate new token →’ Generate new token (fine-grained)**.
 3. Set a **token name**, e.g. `repo-analyzer-local`.
-4. Set an **expiration** â€” 30â€“90 days is a sensible balance; calendar reminders help.
+4. Set an **expiration** —” 30—“90 days is a sensible balance; calendar reminders help.
 5. Under **Repository access**, choose **Public repositories (read-only)**. This is sufficient because the analyzer only ever reads public data.
    * If you also want to analyze private repos you own, choose *All repositories* or select specific repos, and enable the **Contents** and **Metadata** permissions with read-only access.
 6. Click **Generate token**.
@@ -159,7 +159,7 @@ The analyzer talks to the public GitHub REST API v3. Unauthenticated clients get
    ```
 9. Restart the backend so `config.py` re-reads the environment.
 
-### Step by step (classic token â€” alternative)
+### Step by step (classic token —” alternative)
 
 1. Go to `https://github.com/settings/tokens`.
 2. Click **Generate new token (classic)**.
@@ -177,14 +177,14 @@ The analyzer talks to the public GitHub REST API v3. Unauthenticated clients get
 
 ## 4. Rate Limit Management
 
-There are **two distinct rate limits** in play â€” one on GitHub's side, one on the analyzer's own API.
+There are **two distinct rate limits** in play —” one on GitHub's side, one on the analyzer's own API.
 
 ### 4.1 GitHub REST limits
 
 | Client state | Limit | Resets | Practical effect |
 |---|---|---|---|
-| No token | 60 req/hr per IP | Rolling hourly window | ~10â€“15 repo analyses per hour; user-profile analysis often fails outright |
-| With token | 5,000 req/hr per token | Rolling hourly window | ~700â€“900 analyses per hour |
+| No token | 60 req/hr per IP | Rolling hourly window | ~10—“15 repo analyses per hour; user-profile analysis often fails outright |
+| With token | 5,000 req/hr per token | Rolling hourly window | ~700—“900 analyses per hour |
 | Search API | 30 req/min (with auth) | Per minute | Only used by the `/api/search` endpoint |
 
 Checking your current budget:
@@ -237,94 +237,94 @@ flowchart LR
 
 ```
 AI-GitHub-Repository-Analyzer/
-â”œâ”€â”€ backend/                     # FastAPI application (the whole server)
-â”‚   â”œâ”€â”€ main.py                  # App factory: CORS, security headers, routers, /health
-â”‚   â”œâ”€â”€ config.py                # Env vars, paths, logging bootstrap  â† all config lives here
-â”‚   â”œâ”€â”€ utils.py                 # Shared helpers (markdown stripping, file counting, etc.)
-â”‚   â”œâ”€â”€ schemas.py               # Pydantic model definitions (report/data contracts)
-â”‚   â”œâ”€â”€ api/                     # HTTP layer
-â”‚   â”‚   â”œâ”€â”€ routes.py            # /api/analyze, /api/compare, /api/report/*, /api/search, ...
-â”‚   â”‚   â”œâ”€â”€ auth_routes.py       # /api/auth/* â€” register, login, JWT issuing
-â”‚   â”‚   â””â”€â”€ user_routes.py       # /api/users/* â€” GitHub developer profile analysis
-â”‚   â”œâ”€â”€ services/                # Orchestration + external I/O
-â”‚   â”‚   â”œâ”€â”€ github.py            # GitHub REST client (fetch_repo_info) â€” consumes GITHUB_TOKEN
-â”‚   â”‚   â”œâ”€â”€ analyzer.py          # Pipeline orchestrator: analyze_repository()
-â”‚   â”‚   â”œâ”€â”€ user_github.py       # GitHub client for user profile endpoints
-â”‚   â”‚   â””â”€â”€ user_analyzer.py     # Scoring for developer profiles
-â”‚   â”œâ”€â”€ engines/                 # Pluggable scoring engines
-â”‚   â”‚   â”œâ”€â”€ __init__.py          # Engine base class, registry, run_all(), flatten_tree()
-â”‚   â”‚   â”œâ”€â”€ architecture.py      # ArchitectureEngine â€” structure patterns
-â”‚   â”‚   â”œâ”€â”€ security.py          # SecurityEngine â€” secrets & unsafe patterns scan
-â”‚   â”‚   â”œâ”€â”€ git_intelligence.py  # GitIntelligenceEngine â€” commit/branch health
-â”‚   â”‚   â””â”€â”€ dependency.py        # DependencyEngine â€” manifest & lockfile health
-â”‚   â””â”€â”€ models/                  # Analysis intelligence modules
-â”‚       â”œâ”€â”€ local_ai.py          # LocalAIProvider â€” offline heuristic "AI" pipeline
-â”‚       â”œâ”€â”€ quality_scorer.py    # Weighted quality scores + PARAM_DEFS (tunable weights)
-â”‚       â”œâ”€â”€ reinforcement.py     # ReinforcementLearner â€” learns scoring params from feedback
-â”‚       â”œâ”€â”€ self_healing.py      # SelfHealingLayer â€” validation, repair, circuit breakers
-â”‚       â”œâ”€â”€ summarizer.py        # TextRank summarization, report summary generation
-â”‚       â”œâ”€â”€ deep_readme.py       # Deep README semantic analysis
-â”‚       â”œâ”€â”€ readme_processor.py  # README cleaning & section processing
-â”‚       â”œâ”€â”€ md_compiler.py       # Markdown compilation helpers
-â”‚       â”œâ”€â”€ technologies.py      # Tech-stack detection
-â”‚       â”œâ”€â”€ smell_detector.py    # Code smell detection incl. SecretDetector
-â”‚       â”œâ”€â”€ architecture.py      # Architecture pattern classifiers used by models layer
-â”‚       â”œâ”€â”€ advanced_signals.py  # Personality classification, completeness, risk signals
-â”‚       â”œâ”€â”€ text_analyzer.py     # Generic text metrics
-â”‚       â”œâ”€â”€ onboarding.py        # Onboarding guide generation
-â”‚       â”œâ”€â”€ knowledge.py         # Knowledge-base lookups
-â”‚       â”œâ”€â”€ persistence.py       # Report save/load helpers over data/results
-â”‚       â”œâ”€â”€ database.py          # SQLite access + init_db()
-â”‚       â””â”€â”€ auth.py              # Password hashing (passlib) + JWT encode/decode
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ index.html               # Single-page vanilla JS UI served at /
-â”‚   â””â”€â”€ favicon.ico
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ test_api.py              # Endpoint behaviour (10 tests)
-â”‚   â”œâ”€â”€ test_engines.py          # Engine registry & flatten_tree (6 tests)
-â”‚   â”œâ”€â”€ test_user_analyzer.py    # Profile scoring helpers (27 tests)
-â”‚   â””â”€â”€ test_utils.py            # Utility functions (18 tests)  â†’ 61 tests total
-â”œâ”€â”€ scripts/
-â”‚   â”œâ”€â”€ batch_analyze.py         # Bulk analysis over config/repolist.txt
-â”‚   â”œâ”€â”€ sample_validate.py       # Validate saved reports against schema expectations
-â”‚   â””â”€â”€ setup.bat                # Windows one-shot setup (venv + deps)
-â”œâ”€â”€ workers/
-â”‚   â””â”€â”€ compact_train.py         # Compact RL training loop over stored feedback
-â”œâ”€â”€ config/                      # Corpus lists for batch/training runs (not app config!)
-â”‚   â”œâ”€â”€ repolist.txt             # Primary list of repos to batch-analyze
-â”‚   â”œâ”€â”€ repos-training.txt       # Training corpus
-â”‚   â”œâ”€â”€ repos-training-corrected.txt
-â”‚   â”œâ”€â”€ repos-training-missing.txt
-â”‚   â”œâ”€â”€ repos-testing.txt
-â”‚   â”œâ”€â”€ reposlist.txt
-â”‚   â”œâ”€â”€ repo-url-mapping.json    # URL normalization/mapping table
-â”‚   â”œâ”€â”€ repos-dead-mapping.csv   # Dead-repo bookkeeping
-â”‚   â””â”€â”€ repos-dead-confirmed.txt
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ API.md                   # Endpoint reference
-â”‚   â”œâ”€â”€ ENGINES.md               # Engine reference
-â”‚   â””â”€â”€ SCORING.md               # Score formula documentation
-â”œâ”€â”€ data/                        # Auto-created at startup (gitignored)
-â”‚   â”œâ”€â”€ results/                 # Saved reports: {owner}-{repo}.json
-â”‚   â”œâ”€â”€ checkpoints/             # RL learner checkpoints
-â”‚   â”œâ”€â”€ training/                # Training corpora and experience buffers
-â”‚   â””â”€â”€ logs/                    # Application logs
-â”œâ”€â”€ .github/
-â”‚   â”œâ”€â”€ workflows/ci.yml         # Lint + test matrix + security scan + build
-â”‚   â”œâ”€â”€ ISSUE_TEMPLATE/          # bug_report.md, feature_request.md
-â”‚   â”œâ”€â”€ pull_request_template.md
-â”‚   â””â”€â”€ CODEOWNERS
-â”œâ”€â”€ .opencode/                   # Local OpenCode agent settings
-â”œâ”€â”€ wiki/                        # In-repo mirror of key wiki content
-â”œâ”€â”€ notes/                       # Working notes (not shipped)
-â”œâ”€â”€ pyproject.toml               # Package metadata + tool configuration (see Â§8)
-â”œâ”€â”€ opencode.json                # OpenCode plugin registration (see Â§7)
-â”œâ”€â”€ .pre-commit-config.yaml      # Hook definitions (see Â§10)
-â”œâ”€â”€ .env.example                 # Template for .env
-â”œâ”€â”€ docker-compose.yml           # Container orchestration for the API
-â”œâ”€â”€ Dockerfile                   # Container image definition
-â”œâ”€â”€ requirements.txt             # Pinned requirements mirror of pyproject deps
-â””â”€â”€ CONTRIBUTING.md / CHANGELOG.md / LICENSE / README.md
+”œ”” backend/                     # FastAPI application (the whole server)
+”‚   ”œ”” main.py                  # App factory: CORS, security headers, routers, /health
+”‚   ”œ”” config.py                # Env vars, paths, logging bootstrap  → all config lives here
+”‚   ”œ”” utils.py                 # Shared helpers (markdown stripping, file counting, etc.)
+”‚   ”œ”” schemas.py               # Pydantic model definitions (report/data contracts)
+”‚   ”œ”” api/                     # HTTP layer
+”‚   ”‚   ”œ”” routes.py            # /api/analyze, /api/compare, /api/report/*, /api/search, ...
+”‚   ”‚   ”œ”” auth_routes.py       # /api/auth/* —” register, login, JWT issuing
+”‚   ”‚   ”””” user_routes.py       # /api/users/* —” GitHub developer profile analysis
+”‚   ”œ”” services/                # Orchestration + external I/O
+”‚   ”‚   ”œ”” github.py            # GitHub REST client (fetch_repo_info) —” consumes GITHUB_TOKEN
+”‚   ”‚   ”œ”” analyzer.py          # Pipeline orchestrator: analyze_repository()
+”‚   ”‚   ”œ”” user_github.py       # GitHub client for user profile endpoints
+”‚   ”‚   ”””” user_analyzer.py     # Scoring for developer profiles
+”‚   ”œ”” engines/                 # Pluggable scoring engines
+”‚   ”‚   ”œ”” __init__.py          # Engine base class, registry, run_all(), flatten_tree()
+”‚   ”‚   ”œ”” architecture.py      # ArchitectureEngine —” structure patterns
+”‚   ”‚   ”œ”” security.py          # SecurityEngine —” secrets & unsafe patterns scan
+”‚   ”‚   ”œ”” git_intelligence.py  # GitIntelligenceEngine —” commit/branch health
+”‚   ”‚   ”””” dependency.py        # DependencyEngine —” manifest & lockfile health
+”‚   ”””” models/                  # Analysis intelligence modules
+”‚       ”œ”” local_ai.py          # LocalAIProvider —” offline heuristic "AI" pipeline
+”‚       ”œ”” quality_scorer.py    # Weighted quality scores + PARAM_DEFS (tunable weights)
+”‚       ”œ”” reinforcement.py     # ReinforcementLearner —” learns scoring params from feedback
+”‚       ”œ”” self_healing.py      # SelfHealingLayer —” validation, repair, circuit breakers
+”‚       ”œ”” summarizer.py        # TextRank summarization, report summary generation
+”‚       ”œ”” deep_readme.py       # Deep README semantic analysis
+”‚       ”œ”” readme_processor.py  # README cleaning & section processing
+”‚       ”œ”” md_compiler.py       # Markdown compilation helpers
+”‚       ”œ”” technologies.py      # Tech-stack detection
+”‚       ”œ”” smell_detector.py    # Code smell detection incl. SecretDetector
+”‚       ”œ”” architecture.py      # Architecture pattern classifiers used by models layer
+”‚       ”œ”” advanced_signals.py  # Personality classification, completeness, risk signals
+”‚       ”œ”” text_analyzer.py     # Generic text metrics
+”‚       ”œ”” onboarding.py        # Onboarding guide generation
+”‚       ”œ”” knowledge.py         # Knowledge-base lookups
+”‚       ”œ”” persistence.py       # Report save/load helpers over data/results
+”‚       ”œ”” database.py          # SQLite access + init_db()
+”‚       ”””” auth.py              # Password hashing (passlib) + JWT encode/decode
+”œ”” frontend/
+”‚   ”œ”” index.html               # Single-page vanilla JS UI served at /
+”‚   ”””” favicon.ico
+”œ”” tests/
+”‚   ”œ”” test_api.py              # Endpoint behaviour (10 tests)
+”‚   ”œ”” test_engines.py          # Engine registry & flatten_tree (6 tests)
+”‚   ”œ”” test_user_analyzer.py    # Profile scoring helpers (27 tests)
+”‚   ”””” test_utils.py            # Utility functions (18 tests)  →’ 61 tests total
+”œ”” scripts/
+”‚   ”œ”” batch_analyze.py         # Bulk analysis over config/repolist.txt
+”‚   ”œ”” sample_validate.py       # Validate saved reports against schema expectations
+”‚   ”””” setup.bat                # Windows one-shot setup (venv + deps)
+”œ”” workers/
+”‚   ”””” compact_train.py         # Compact RL training loop over stored feedback
+”œ”” config/                      # Corpus lists for batch/training runs (not app config!)
+”‚   ”œ”” repolist.txt             # Primary list of repos to batch-analyze
+”‚   ”œ”” repos-training.txt       # Training corpus
+”‚   ”œ”” repos-training-corrected.txt
+”‚   ”œ”” repos-training-missing.txt
+”‚   ”œ”” repos-testing.txt
+”‚   ”œ”” reposlist.txt
+”‚   ”œ”” repo-url-mapping.json    # URL normalization/mapping table
+”‚   ”œ”” repos-dead-mapping.csv   # Dead-repo bookkeeping
+”‚   ”””” repos-dead-confirmed.txt
+”œ”” docs/
+”‚   ”œ”” API.md                   # Endpoint reference
+”‚   ”œ”” ENGINES.md               # Engine reference
+”‚   ”””” SCORING.md               # Score formula documentation
+”œ”” data/                        # Auto-created at startup (gitignored)
+”‚   ”œ”” results/                 # Saved reports: {owner}-{repo}.json
+”‚   ”œ”” checkpoints/             # RL learner checkpoints
+”‚   ”œ”” training/                # Training corpora and experience buffers
+”‚   ”””” logs/                    # Application logs
+”œ”” .github/
+”‚   ”œ”” workflows/ci.yml         # Lint + test matrix + security scan + build
+”‚   ”œ”” ISSUE_TEMPLATE/          # bug_report.md, feature_request.md
+”‚   ”œ”” pull_request_template.md
+”‚   ”””” CODEOWNERS
+”œ”” .opencode/                   # Local OpenCode agent settings
+”œ”” wiki/                        # In-repo mirror of key wiki content
+”œ”” notes/                       # Working notes (not shipped)
+”œ”” pyproject.toml               # Package metadata + tool configuration (see Â§8)
+”œ”” opencode.json                # OpenCode plugin registration (see Â§7)
+”œ”” .pre-commit-config.yaml      # Hook definitions (see Â§10)
+”œ”” .env.example                 # Template for .env
+”œ”” docker-compose.yml           # Container orchestration for the API
+”œ”” Dockerfile                   # Container image definition
+”œ”” requirements.txt             # Pinned requirements mirror of pyproject deps
+”””” CONTRIBUTING.md / CHANGELOG.md / LICENSE / README.md
 ```
 
 Two things worth emphasizing:
@@ -340,7 +340,7 @@ Scores are produced by three cooperating layers. Understanding the tunable const
 
 ### 6.1 Quality dimension weights (`quality_scorer.PARAM_DEFS`)
 
-Each entry is `(name, default, min, max, mutation_step_hints)` â€” the last element feeds the reinforcement learner's action space.
+Each entry is `(name, default, min, max, mutation_step_hints)` —” the last element feeds the reinforcement learner's action space.
 
 | Parameter | Default | Min | Max | Meaning |
 |---|---|---|---|---|
@@ -353,12 +353,12 @@ Each entry is `(name, default, min, max, mutation_step_hints)` â€” the last
 The five weights sum to 1.00. The weighted total is:
 
 ```
-total = w_codeQualityÂ·codeQuality + w_docsÂ·documentation
-      + w_maintainabilityÂ·maintainability + w_communityÂ·communityHealth
-      + w_securityÂ·security
+total = w_codeQuality·codeQuality + w_docs·documentation
+      + w_maintainability·maintainability + w_community·communityHealth
+      + w_security·security
 ```
 
-Documentation-topic repos (any topic in `{documentation, docs, book, wiki, knowledge, learning, tutorial, guide}`) receive a doc-heavy blend inside `compute_quality_scores()`: `total = totalÂ·0.4 + documentationÂ·0.6`.
+Documentation-topic repos (any topic in `{documentation, docs, book, wiki, knowledge, learning, tutorial, guide}`) receive a doc-heavy blend inside `compute_quality_scores()`: `total = total·0.4 + documentation·0.6`.
 
 > Note: the analyzer's final overall score applies its own personality-based weighting on top (Â§6.3); see the audit note in AGENTS.md about double-weighting for doc repos when tuning these numbers.
 
@@ -374,7 +374,7 @@ Repositories are classified into one of six personalities (defaulting to a gener
 | Dataset Repository | 0.60 | 0.40 |
 | Library | 0.35 | 0.65 |
 | Open Source Framework | 0.35 | 0.65 |
-| *(anything else â€” default)* | 0.25 | 0.75 |
+| *(anything else —” default)* | 0.25 | 0.75 |
 
 ### 6.3 Final score formulas (`services/analyzer.py`)
 
@@ -399,7 +399,7 @@ So the published **Overall** score is 70% content-derived (README + code composi
 |---|---|---|---|
 | `MIN_CONFIDENCE_THRESHOLD` | 30 | `models/self_healing.py` | Scores below 30 confidence trigger healing/validation logic |
 | `CIRCUIT_FAILURE_THRESHOLD` | 5 | `models/self_healing.py` | A component failing 5 consecutive times trips its circuit breaker and is skipped |
-| `AUTO_TRAIN_THRESHOLD` | 50 | `models/reinforcement.py` | RL learner auto-trains once â‰¥50 experiences accumulate in the buffer |
+| `AUTO_TRAIN_THRESHOLD` | 50 | `models/reinforcement.py` | RL learner auto-trains once ‰¥50 experiences accumulate in the buffer |
 | Coverage `fail_under` | 19 | `pyproject.toml` | CI coverage gate (deliberately low while test coverage grows) |
 
 ### 6.5 Where tuning happens
@@ -444,12 +444,12 @@ In other words: the static tables are the baseline, and the reinforcement learne
 
 | Plugin | What it does for this repo |
 |---|---|
-| `opencode-vibeguard` | Guardrail layer for agent-driven edits â€” blocks dangerous shell patterns and enforces workspace-scoped operations while the agent refactors backend code. |
+| `opencode-vibeguard` | Guardrail layer for agent-driven edits —” blocks dangerous shell patterns and enforces workspace-scoped operations while the agent refactors backend code. |
 | `opencode-notificator` | Desktop notifications when long agent tasks finish (useful for full-suite pytest runs or big refactors). |
 | `opencode-shell-strategy` | Smarter shell command strategy so generated commands match the Windows PowerShell environment used by most contributors. |
 | `opencode-wakatime` | WakaTime time tracking for AI-assisted coding sessions (opt-in; harmless if you have no WakaTime account). |
 
-Additional OpenCode assets live in `.opencode/` (project-local agent settings). These files affect only the development workflow â€” they have **zero** influence on the built application and are safe to delete if you don't use OpenCode.
+Additional OpenCode assets live in `.opencode/` (project-local agent settings). These files affect only the development workflow —” they have **zero** influence on the built application and are safe to delete if you don't use OpenCode.
 
 To add a plugin:
 
@@ -501,8 +501,8 @@ Standard setuptools backend; `setuptools_scm` allows version derivation from git
 
 Install extras with `pip install -e ".[dev]"` or `".[test]"`:
 
-* **`dev`** â€” pytest, pytest-cov, pytest-asyncio, mypy, ruff, black, pre-commit (everything a contributor needs).
-* **`test`** â€” minimal CI subset: pytest, pytest-cov, pytest-asyncio, httpx (used by `TestClient`-style async calls).
+* **`dev`** —” pytest, pytest-cov, pytest-asyncio, mypy, ruff, black, pre-commit (everything a contributor needs).
+* **`test`** —” minimal CI subset: pytest, pytest-cov, pytest-asyncio, httpx (used by `TestClient`-style async calls).
 
 ### 8.5 Packaging
 
@@ -514,7 +514,7 @@ include = ["backend*"]
 backend = ["py.typed"]
 ```
 
-Only the `backend` package ships; scripts/workers/tests stay out of wheels. The `py.typed` marker publishes inline types to downstream consumers. (Note: the `[project.serves]` section naming `backend.main:app` is informational â€” run the server with `uvicorn backend.main:app`.)
+Only the `backend` package ships; scripts/workers/tests stay out of wheels. The `py.typed` marker publishes inline types to downstream consumers. (Note: the `[project.serves]` section naming `backend.main:app` is informational —” run the server with `uvicorn backend.main:app`.)
 
 ---
 
@@ -561,7 +561,7 @@ fail_under = 19
 exclude_lines = ["pragma: no cover", "if __name__ == .__main__.", ...]
 ```
 
-Branch coverage is enabled; the report lists missing line numbers for covered-partially files and skips fully-covered ones. `fail_under = 19` matches today's reality â€” raise it as coverage improves (CI runs `pytest --cov=backend`).
+Branch coverage is enabled; the report lists missing line numbers for covered-partially files and skips fully-covered ones. `fail_under = 19` matches today's reality —” raise it as coverage improves (CI runs `pytest --cov=backend`).
 
 ### 9.3 Ruff
 
@@ -582,7 +582,7 @@ Rule families in force: pycodestyle errors/warnings (`E`,`W`), pyflakes (`F`), i
 
 ### 9.4 Black
 
-Line length 120, target `py311` â€” identical to Ruff so the two never fight.
+Line length 120, target `py311` —” identical to Ruff so the two never fight.
 
 ### 9.5 mypy
 
@@ -662,22 +662,22 @@ pre-commit run --all-files  # sanity-check the whole tree now
 Behavior notes:
 
 * Ruff runs with `--fix`, so safe violations are auto-fixed; the commit then fails once so you can review what changed.
-* Mypy checks the **entire** `backend/` package on every commit (`pass_filenames: false`) using your local interpreter (`language: system`) â€” keep your venv active.
+* Mypy checks the **entire** `backend/` package on every commit (`pass_filenames: false`) using your local interpreter (`language: system`) —” keep your venv active.
 * To bypass hooks temporarily (discouraged): `git commit --no-verify`.
 
 ---
 
 ## 11. Security Best Practices
 
-1. **Secrets live only in `.env`.** `.env` is gitignored. `.env.example` documents shape, never real values. Rotate any credential that has appeared in history â€” rotation beats scrubbing.
+1. **Secrets live only in `.env`.** `.env` is gitignored. `.env.example` documents shape, never real values. Rotate any credential that has appeared in history —” rotation beats scrubbing.
 2. **Never ship a default `JWT_SECRET`.** If unset, `auth.py` generates a random per-process key: sessions break on every restart and multi-worker deployments (multiple uvicorn workers) cannot validate each other's tokens. Always set a 32-byte hex secret:
    ```bash
    python -c "import secrets; print(secrets.token_hex(32))"
    ```
-3. **Least-privilege tokens.** Fine-grained GitHub PAT, public-read-only scope, 30â€“90 day expiry, one token per environment.
+3. **Least-privilege tokens.** Fine-grained GitHub PAT, public-read-only scope, 30—“90 day expiry, one token per environment.
 4. **Keep the CORS allow-list tight.** Add production origins explicitly to `CORS_ORIGINS`; never wildcard. Credentials (`allow_credentials=True`) plus a broad origin list would be dangerous.
-5. **Security headers are already on.** `main.py` sets `X-Content-Type-Options`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy`, and a restrictive CSP on every response â€” don't remove them when customizing middleware.
-6. **Fail closed on errors.** The global exception handler logs details server-side and returns a generic `500 {"detail": "Internal server error"}` â€” avoid leaking exception text to clients.
+5. **Security headers are already on.** `main.py` sets `X-Content-Type-Options`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy`, and a restrictive CSP on every response —” don't remove them when customizing middleware.
+6. **Fail closed on errors.** The global exception handler logs details server-side and returns a generic `500 {"detail": "Internal server error"}` —” avoid leaking exception text to clients.
 7. **Dependency scanning.** CI runs `safety check` (non-blocking today); consider promoting it to blocking and adding `pip-audit`.
 8. **Prefer `localai` in air-gapped deployments.** The default provider requires no external AI service, so no additional API keys leave your network. If you enable cloud providers, treat those keys with the same rigor as `GITHUB_TOKEN`.
 9. **Database hygiene.** SQLite lives under `data/`; back it up with the same policy as reports, and remember user password hashes (bcrypt) and feedback history live there.
@@ -688,11 +688,11 @@ Behavior notes:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `.env` values silently ignored; every var stays default | `.env` saved as `.env.txt`, or UTF-8 **BOM** prefix confuses parsing on some tools | Rename to exactly `.env`; re-save as UTF-8 *without* BOM (`Set-Content -Encoding utf8NoBOM` on PowerShell 7+, or VS Code bottom-bar encoding selector). Verify with: `python -c "print(open('.env','rb').read()[:4])"` â€” should not start with `b'\xef\xbb\xbf'` |
+| `.env` values silently ignored; every var stays default | `.env` saved as `.env.txt`, or UTF-8 **BOM** prefix confuses parsing on some tools | Rename to exactly `.env`; re-save as UTF-8 *without* BOM (`Set-Content -Encoding utf8NoBOM` on PowerShell 7+, or VS Code bottom-bar encoding selector). Verify with: `python -c "print(open('.env','rb').read()[:4])"` —” should not start with `b'\xef\xbb\xbf'` |
 | Analyses fail with GitHub 403 after a burst | Rate limit exhausted (60/hr unauthenticated) | Set `GITHUB_TOKEN`; check remaining quota via `/rate_limit`; wait for reset timestamp |
 | `429 {"detail": "Rate limit exceeded..."}` from the analyzer itself | slowapi limiter tripped for your IP | Wait for the window, or deploy behind a proxy with correct `X-Forwarded-For`; raise endpoint limits if you own the deployment |
 | Browser calls fail with CORS errors in console | Frontend origin not in `CORS_ORIGINS` | Add the exact origin (scheme + host + port) comma-separated, e.g. `CORS_ORIGINS=http://localhost:3000,https://myapp.example.com`, then restart |
-| Login sessions die on every restart | `JWT_SECRET` unset â†’ random ephemeral key per process | Set a stable `JWT_SECRET` in `.env` (see Â§11) |
+| Login sessions die on every restart | `JWT_SECRET` unset →’ random ephemeral key per process | Set a stable `JWT_SECRET` in `.env` (see Â§11) |
 | `/health` returns `"database":"error"` | `data/` not writable (permissions, read-only container FS) | Ensure the server user owns `data/`; in Docker mount a writable volume for `/app/data` |
 | Logs flooded with DEBUG noise (or too quiet) | Wrong `LOG_LEVEL` | Set `LOG_LEVEL=INFO` (production) or `DEBUG` (development); value is case-insensitive |
 | `ModuleNotFoundError: dotenv` / `fastapi` | Dependencies installed into wrong interpreter | Recreate venv, activate it, `pip install -e ".[dev]"` |

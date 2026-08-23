@@ -1,4 +1,4 @@
-﻿# AI GitHub Repository Analyzer
+# AI GitHub Repository Analyzer
 
 > **Paste any GitHub URL and get an instant multi-perspective analysis. No external AI required.**
 
@@ -18,7 +18,7 @@ scoring across **9 dimensions**, four pluggable analysis **engines**, a built-in
 layer that survives bad data, and a rich **user profiling** system that personalizes how
 scores are weighted.
 
-Everything runs locally by default. There is no black-box ML model behind the scores â€”
+Everything runs locally by default. There is no black-box ML model behind the scores —”
 every point is traceable to a rule, a threshold, or an explicit weight, which makes the
 analysis **reproducible**, **auditable**, and **free**.
 
@@ -26,10 +26,10 @@ analysis **reproducible**, **auditable**, and **free**.
 
 | Output | Description |
 |--------|-------------|
-| Quality scores | 9 dimensions scored 0â€“100 with human-readable reasons |
+| Quality scores | 9 dimensions scored 0—“100 with human-readable reasons |
 | Executive summary | TextRank extractive summary of the repository |
 | Tech stack | Languages, frameworks, databases, tools, infrastructure (147+ patterns) |
-| Architecture | Detected patterns (MVC, layered, monorepo, â€¦) and organization metrics |
+| Architecture | Detected patterns (MVC, layered, monorepo, —) and organization metrics |
 | Security findings | Hardcoded secrets, unsafe patterns, missing safeguards |
 | Documentation audit | README score, 10-section coverage checklist, deep section analysis |
 | Community health | Stars, forks, contributors, bus factor, activity recency |
@@ -45,12 +45,12 @@ analysis **reproducible**, **auditable**, and **free**.
 
 | Feature | Details |
 |---------|---------|
-| **9 Scoring Dimensions** | Overall, Code Quality, Documentation, Maintainability, Community Health, Security, Architecture, Git Intelligence, Dependency Health â€” see [Scoring](Scoring) |
-| **4 Analysis Engines** | Architecture, Security, Git Intelligence, Dependency Health â€” isolated, registered, fault-tolerant â€” see [Architecture](Architecture) |
+| **9 Scoring Dimensions** | Overall, Code Quality, Documentation, Maintainability, Community Health, Security, Architecture, Git Intelligence, Dependency Health —” see [Scoring](Scoring) |
+| **4 Analysis Engines** | Architecture, Security, Git Intelligence, Dependency Health —” isolated, registered, fault-tolerant —” see [Architecture](Architecture) |
 | **Reinforcement Learning** | Q-learning agent that adapts scoring strategy from feedback; persisted checkpoints in `data/checkpoints/` |
 | **Self-Healing Layer** | Per-component validation, output healing, retries, and circuit breakers with safe defaults |
 | **User Profiling** | JWT-backed accounts, saved repos, personalized report weighting (documentation repos vs. code repos) |
-| **Pluggable AI Providers** | `localai` (default, free), Gemini, Groq, OpenAI â€” switch with one environment variable |
+| **Pluggable AI Providers** | `localai` (default, free), Gemini, Groq, OpenAI —” switch with one environment variable |
 | **Report Cache & Search** | Every analysis is persisted as JSON; full-text search over reports, owners, topics, summaries |
 | **Comparison Mode** | Analyze multiple URLs side-by-side with previous-vs-current deltas |
 | **Rate-Limit Resilience** | Primary + backup GitHub tokens, response caching, graceful degradation |
@@ -61,15 +61,15 @@ analysis **reproducible**, **auditable**, and **free**.
 
 | # | Dimension | Primary Source | Range |
 |---|-----------|----------------|-------|
-| 1 | Overall | Composite of all dimensions | 0â€“100 |
-| 2 | Code Quality | Heuristic scorer (languages, smells, structure) | 0â€“100 |
-| 3 | Documentation | Deep README analysis + section coverage | 0â€“100 |
-| 4 | Maintainability | Complexity, nesting, file sizes, test signals | 0â€“100 |
-| 5 | Community Health | Stars, forks, contributors, issue ratios, activity | 0â€“100 |
-| 6 | Security | Security Engine secret & pattern scanning | 0â€“100 |
-| 7 | Architecture | Architecture Engine pattern & layout detection | 0â€“100 |
-| 8 | Git Intelligence | Commit statistics, bus factor, conventions | 0â€“100 |
-| 9 | Dependency Health | Ecosystem detection, lockfiles, dependency counts | 0â€“100 |
+| 1 | Overall | Composite of all dimensions | 0—“100 |
+| 2 | Code Quality | Heuristic scorer (languages, smells, structure) | 0—“100 |
+| 3 | Documentation | Deep README analysis + section coverage | 0—“100 |
+| 4 | Maintainability | Complexity, nesting, file sizes, test signals | 0—“100 |
+| 5 | Community Health | Stars, forks, contributors, issue ratios, activity | 0—“100 |
+| 6 | Security | Security Engine secret & pattern scanning | 0—“100 |
+| 7 | Architecture | Architecture Engine pattern & layout detection | 0—“100 |
+| 8 | Git Intelligence | Commit statistics, bus factor, conventions | 0—“100 |
+| 9 | Dependency Health | Ecosystem detection, lockfiles, dependency counts | 0—“100 |
 
 Full formulas and weights are documented on the [Scoring](Scoring) page and in
 [`docs/SCORING.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md).
@@ -84,19 +84,19 @@ Full formulas and weights are documented on the [Scoring](Scoring) page and in
 | Dependency Health | `backend/engines/dependency.py` | Ecosystems detected, lockfile presence, manifest completeness, dependency counts |
 
 Engines implement a common base class, self-register into a registry, and run in
-isolation â€” an exception in one engine never breaks the report. See
+isolation —” an exception in one engine never breaks the report. See
 [Architecture](Architecture) for the engine contract.
 
 ### Reinforcement Learning System
 
 The analyzer ships a compact Q-learning loop (`backend/models/reinforcement.py`):
 
-1. **State** â€” repository characteristics are quantized into a discrete state
+1. **State** —” repository characteristics are quantized into a discrete state
    (`quantize_state`) such as size bucket, documentation richness, and activity level.
-2. **Action** â€” the learner selects a scoring strategy variant.
-3. **Reward** â€” computed from resulting quality-score coherence (`compute_reward`).
-4. **Update** â€” Q-values are updated and periodically checkpointed.
-5. **Training** â€” offline training is available via `workers/compact_train.py`.
+2. **Action** —” the learner selects a scoring strategy variant.
+3. **Reward** —” computed from resulting quality-score coherence (`compute_reward`).
+4. **Update** —” Q-values are updated and periodically checkpointed.
+5. **Training** —” offline training is available via `workers/compact_train.py`.
 
 RL can be disabled entirely (`use_rl=False`) and the system falls back to fixed weights.
 
@@ -180,7 +180,7 @@ docker compose up --build
 ```
 
 The app works with **zero configuration**. Without `GITHUB_TOKEN` you get 60
-unauthenticated GitHub API requests per hour â€” enough to evaluate the project; add a
+unauthenticated GitHub API requests per hour —” enough to evaluate the project; add a
 token before doing bulk analysis.
 
 ---
@@ -194,9 +194,9 @@ flowchart TB
     end
 
     subgraph FastAPIApp["FastAPI Backend :3000"]
-        MW["Middleware stack<br>CORS â€¢ Rate limiting â€¢ Security headers"]
-        APIR["API Routers<br>analyze â€¢ compare â€¢ search â€¢ reports"]
-        AUTH["Auth Router<br>register â€¢ login â€¢ saved repos"]
+        MW["Middleware stack<br>CORS • Rate limiting • Security headers"]
+        APIR["API Routers<br>analyze • compare • search • reports"]
+        AUTH["Auth Router<br>register • login • saved repos"]
         ORCH["Analyzer Orchestrator<br>services/analyzer.py"]
         GH["GitHub Client<br>services/github.py<br>cache + retry + backup token"]
 
@@ -217,7 +217,7 @@ flowchart TB
     end
 
     subgraph GitHubAPI["GitHub REST API"]
-        REPOS["Repo metadata â€¢ languages â€¢ tree â€¢ readme<br>contributors â€¢ commits â€¢ branches"]
+        REPOS["Repo metadata • languages • tree • readme<br>contributors • commits • branches"]
     end
 
     subgraph Storage["Local Storage"]
@@ -245,20 +245,20 @@ flowchart TB
 
 ## Score Interpretation Guide
 
-All scores are on a **0â€“100 integer scale**. The bands below apply to every dimension and
+All scores are on a **0—“100 integer scale**. The bands below apply to every dimension and
 to the overall composite.
 
 | Band | Label | Interpretation |
 |------|-------|----------------|
-| **90â€“100** | Exemplary | Production-grade practices across the board. Suitable as a reference implementation. |
-| **75â€“89** | Strong | Solid, trustworthy foundation. Minor gaps only â€” polish rather than repair. |
-| **60â€“74** | Good | Healthy core with clear improvement opportunities. Usable with moderate onboarding effort. |
-| **40â€“59** | Needs Work | Structural weaknesses that will bite during growth or team hand-off. Plan remediation. |
-| **0â€“39** | At Risk | Critical gaps (missing README/tests/license, secrets committed, abandoned). Treat adoption as high-risk. |
+| **90—“100** | Exemplary | Production-grade practices across the board. Suitable as a reference implementation. |
+| **75—“89** | Strong | Solid, trustworthy foundation. Minor gaps only —” polish rather than repair. |
+| **60—“74** | Good | Healthy core with clear improvement opportunities. Usable with moderate onboarding effort. |
+| **40—“59** | Needs Work | Structural weaknesses that will bite during growth or team hand-off. Plan remediation. |
+| **0—“39** | At Risk | Critical gaps (missing README/tests/license, secrets committed, abandoned). Treat adoption as high-risk. |
 
 ### Per-dimension reading tips
 
-| Dimension | A low score usually meansâ€¦ | Fastest fix |
+| Dimension | A low score usually means— | Fastest fix |
 |-----------|----------------------------|-------------|
 | Code Quality | Few languages/files detected, many smells flagged | Address top code-smell findings first |
 | Documentation | Thin README, few `##` sections, missing install/usage | Add Install + Usage sections; aim for 3+ headings |
@@ -267,8 +267,8 @@ to the overall composite.
 | Security | Secrets or unsafe patterns found in scanned content | Rotate any leaked credential immediately; scrub examples |
 | Architecture | Non-standard layout, no recognizable pattern | Adopt `src/`, `tests/`, `docs/`, `scripts/` convention |
 | Git Intelligence | Tiny/no commit sample, single author, no convention | Adopt Conventional Commits; diversify reviewers |
-| Dependency Health | Manifests missing or lockfiles absent | Commit lockfiles (`package-lock.json`, `poetry.lock`, `Cargo.lock`, â€¦) |
-| Overall | Weighted blend â€” see [Scoring](Scoring) | Fix the weakest dimension; composites amplify laggards |
+| Dependency Health | Manifests missing or lockfiles absent | Commit lockfiles (`package-lock.json`, `poetry.lock`, `Cargo.lock`, —) |
+| Overall | Weighted blend —” see [Scoring](Scoring) | Fix the weakest dimension; composites amplify laggards |
 
 > Scores are **deterministic**: the same repo snapshot always produces the same numbers.
 > Reports older than 7 days are flagged stale (`_freshness.stale`) so you never mistake
@@ -286,7 +286,7 @@ to the overall composite.
 | `openai` | gpt-4o-mini | Pay-per-use | `OPENAI_API_KEY` |
 
 Switch providers with `AI_PROVIDER=<name>` in `.env`. The default `localai` provider
-runs entirely in-process with zero external dependencies â€” every feature works offline.
+runs entirely in-process with zero external dependencies —” every feature works offline.
 
 ---
 
@@ -299,7 +299,7 @@ runs entirely in-process with zero external dependencies â€” every feature 
 | ASGI server | Uvicorn | Dev reload + production serving |
 | Rate limiting | slowapi | Per-IP limiter keyed on remote address |
 | Auth | JWT (HS256) | Register / login / saved repos; auto-generated dev secret |
-| Database | SQLite (stdlib `sqlite3`) | Users, saved repos, feedback â€” zero external services |
+| Database | SQLite (stdlib `sqlite3`) | Users, saved repos, feedback —” zero external services |
 | HTTP client | httpx | Async GitHub calls with caching, retry, backup token |
 | NLP | Pure-Python TextRank | Extractive summarization, keyword extraction |
 | ML | Custom Q-learning | Dependency-free, checkpointed JSON Q-tables |
@@ -315,10 +315,10 @@ runs entirely in-process with zero external dependencies â€” every feature 
 
 | Variable | Required | Default | Purpose |
 |----------|----------|---------|---------|
-| `GITHUB_TOKEN` | Recommended | â€” | GitHub PAT â†’ 5,000 req/hr |
-| `GITHUB_TOKEN_BACKUP` | Optional | â€” | Fallback when primary hits rate limit |
+| `GITHUB_TOKEN` | Recommended | —” | GitHub PAT →’ 5,000 req/hr |
+| `GITHUB_TOKEN_BACKUP` | Optional | —” | Fallback when primary hits rate limit |
 | `AI_PROVIDER` | Optional | `localai` | `localai`, `gemini`, `groq`, or `openai` |
-| `OPENAI_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY` | Optional | â€” | Provider credentials |
+| `OPENAI_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY` | Optional | —” | Provider credentials |
 | `JWT_SECRET` | Production | auto-generated | Auth token signing key |
 | `CORS_ORIGINS` | Optional | `localhost:3000` | Comma-separated allow-list |
 | `LOG_LEVEL` | Optional | `INFO` | Logging verbosity |
@@ -380,7 +380,7 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 
 | Page | Contents |
 |------|----------|
-| **[Home](Home)** | This page â€” overview, quick start, feature tour |
+| **[Home](Home)** | This page —” overview, quick start, feature tour |
 | **[Architecture](Architecture)** | Full system architecture: layers, data flow, engines, AI pipeline, security |
 | **[Scoring](Scoring)** | All 9 scoring dimensions, formulas, weights, and worked examples |
 | **[API-Reference](API-Reference)** | Every REST endpoint with request/response schemas and examples |
@@ -394,9 +394,9 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 
 ### Related in-repo documentation
 
-- [`docs/API.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/API.md) â€” API reference
-- [`docs/SCORING.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md) â€” Scoring methodology
-- [`docs/ENGINES.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/ENGINES.md) â€” Engine data contracts
+- [`docs/API.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/API.md) —” API reference
+- [`docs/SCORING.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/SCORING.md) —” Scoring methodology
+- [`docs/ENGINES.md`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/docs/ENGINES.md) —” Engine data contracts
 
 ---
 
@@ -407,7 +407,7 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 | **Due diligence before adopting a dependency** | Check bus factor, abandonment risk, lockfile hygiene, and security findings in one glance |
 | **Open-source maintainer self-audit** | Run your own repo; work the prioritized `suggestions` list to raise each dimension |
 | **Engineering onboarding** | The auto-generated onboarding guide plus section coverage tells newcomers where the gaps are |
-| **Portfolio / code review** | Deterministic 0â€“100 scores give an objective baseline for comparing candidate projects |
+| **Portfolio / code review** | Deterministic 0—“100 scores give an objective baseline for comparing candidate projects |
 | **Batch portfolio analysis** | `scripts/batch_analyze.py` sweeps 100 reference repos and stores JSON reports for trend tracking |
 | **Research on repo quality signals** | Persisted reports + RL feedback loop provide a dataset for quality-metric experiments |
 
@@ -415,12 +415,12 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 
 ## Design Principles
 
-1. **Deterministic over probabilistic** â€” every score is reproducible from inputs alone.
-2. **Local-first** â€” the default provider needs no network, no keys, no accounts.
-3. **Graceful degradation** â€” missing data yields neutral scores, never crashes.
-4. **Fault isolation** â€” engines and pipeline components fail independently.
-5. **Transparency** â€” every score ships with a human-readable reason string.
-6. **Zero-friction adoption** â€” clone, install, run; no config required.
+1. **Deterministic over probabilistic** —” every score is reproducible from inputs alone.
+2. **Local-first** —” the default provider needs no network, no keys, no accounts.
+3. **Graceful degradation** —” missing data yields neutral scores, never crashes.
+4. **Fault isolation** —” engines and pipeline components fail independently.
+5. **Transparency** —” every score ships with a human-readable reason string.
+6. **Zero-friction adoption** —” clone, install, run; no config required.
 
 ---
 
@@ -443,7 +443,7 @@ scripts/                 setup.bat, batch_analyze.py, utilities
 
 ## License
 
-MIT â€” see [`LICENSE`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/LICENSE).
+MIT —” see [`LICENSE`](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/LICENSE).
 
 
 

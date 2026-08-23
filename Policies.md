@@ -22,7 +22,7 @@ Last updated: August 2026
 10. [Support & Maintenance Policy](#10-support--maintenance-policy)
 11. [Contact Information](#11-contact-information)
 
-Sub-section numbering within each policy is stable and citable (e.g., "Policies §2.3" refers to the response-timeline SLAs above).
+Sub-section numbering within each policy is stable and citable (e.g., "Policies Â§2.3" refers to the response-timeline SLAs above).
 
 ---
 
@@ -76,7 +76,7 @@ flowchart TD
     style G fill:#1a7f37,color:#fff
 ```
 
-Every enforcement action is recorded — CI logs, security advisories, rate-limit counters, or conduct notes — so decisions are auditable and consistent.
+Every enforcement action is recorded —” CI logs, security advisories, rate-limit counters, or conduct notes —” so decisions are auditable and consistent.
 
 ---
 
@@ -88,17 +88,17 @@ Only the latest minor release line receives security fixes. Older lines may rece
 
 | Version | Status | Security fixes | Notes |
 |---------|--------|----------------|-------|
-| 2.3.x | ✅ Supported | Yes | Current line; receives fixes and patches |
-| 2.2.x | ⚠️ Grace | Critical only | Until v2.4.0 ships, then end-of-life |
-| 2.1.x | ❌ End-of-life | No | Upgrade required |
-| 2.0.x | ❌ End-of-life | No | Upgrade required |
-| 1.0.x | ❌ End-of-life | No | Historical only |
+| 2.3.x | œ… Supported | Yes | Current line; receives fixes and patches |
+| 2.2.x | š ï¸ Grace | Critical only | Until v2.4.0 ships, then end-of-life |
+| 2.1.x | Œ End-of-life | No | Upgrade required |
+| 2.0.x | Œ End-of-life | No | Upgrade required |
+| 1.0.x | Œ End-of-life | No | Historical only |
 
 Self-hosters should pin to `2.3.x` and subscribe to release notifications. Because this project moves quickly (see [Release Policy](#8-release-policy)), skipping at most one minor version is considered safe; larger jumps should read the changelog carefully.
 
 ### 2.2 Reporting a Vulnerability
 
-Report vulnerabilities **privately** via GitHub's *Security → Report a vulnerability* (private advisory) feature on the main repository, or by contacting the maintainers directly using the addresses in [Contact Information](#11-contact-information).
+Report vulnerabilities **privately** via GitHub's *Security →’ Report a vulnerability* (private advisory) feature on the main repository, or by contacting the maintainers directly using the addresses in [Contact Information](#11-contact-information).
 
 **Do not open a public issue, discussion, PR, or social post describing an unpatched vulnerability.**
 
@@ -110,16 +110,16 @@ Please include:
 - Your assessment of impact and exploitability
 - Any suggested mitigation (optional but appreciated)
 
-Acknowledgment happens within **48 hours**. If you don't hear back in that window, follow up privately — delivery failures happen.
+Acknowledgment happens within **48 hours**. If you don't hear back in that window, follow up privately —” delivery failures happen.
 
 ### 2.3 Response Timeline SLAs
 
 | Stage | Target | Applies to |
 |-------|--------|------------|
-| Acknowledgment | ≤ 48 hours | All reports |
-| Initial assessment (severity + validity) | ≤ 5 business days | All reports |
-| Critical fix released | ≤ 7 days | RCE, secret leakage, auth bypass |
-| High fix released | ≤ 14 days | XSS, injection, SSRF with impact |
+| Acknowledgment | ‰¤ 48 hours | All reports |
+| Initial assessment (severity + validity) | ‰¤ 5 business days | All reports |
+| Critical fix released | ‰¤ 7 days | RCE, secret leakage, auth bypass |
+| High fix released | ‰¤ 14 days | XSS, injection, SSRF with impact |
 | Medium/Low fix | Next scheduled release | Informational, hardening |
 | Public disclosure | Coordinated with reporter | After patch availability |
 
@@ -133,7 +133,7 @@ Severity follows CVSS v3.1 qualitative bands combined with practical exploitabil
 - The analysis pipeline and its outputs (data leakage across analyzed repos, report tampering via PATCH endpoints)
 - JWT authentication and saved-repo authorization logic
 - Docker image configuration and default compose settings
-- Frontend single-page app (XSS, unsafe hrefs, CSP bypasses) — note v2.2.0 already fixed escapeHtml/safeHref classes
+- Frontend single-page app (XSS, unsafe hrefs, CSP bypasses) —” note v2.2.0 already fixed escapeHtml/safeHref classes
 - Default configuration that weakens security posture
 
 **Out of scope:**
@@ -146,7 +146,7 @@ Severity follows CVSS v3.1 qualitative bands combined with practical exploitabil
 
 ### 2.5 Severity Classification Guide
 
-Reporters don't need to assign severity — assessors do — but the following rubric keeps expectations aligned:
+Reporters don't need to assign severity —” assessors do —” but the following rubric keeps expectations aligned:
 
 | Severity | Definition | Illustrative examples |
 |----------|------------|----------------------|
@@ -155,17 +155,17 @@ Reporters don't need to assign severity — assessors do — but the following r
 | Medium | Limited impact, requires unusual configuration, or defense-in-depth failure | Path traversal in report IDs on misconfigured hosts; weak default JWT handling |
 | Low | Hardening gaps, informational disclosure without privilege gain | Verbose error messages revealing stack internals; missing security header |
 
-Severity drives only the SLA clock (§2.3); every valid report is fixed regardless of band.
+Severity drives only the SLA clock (Â§2.3); every valid report is fixed regardless of band.
 
 ### 2.6 Incident Response Runbook
 
 When a confirmed vulnerability affects a released version:
 
-1. **Freeze scope** — reproduce on `main` and on the newest tagged release; determine affected range precisely
-2. **Private patch** — develop on a private fork/branch; CI must pass including a regression test that fails without the fix
-3. **Coordinated release** — cut a patch release with an upgraded changelog entry marked **Security**; embargo lifts simultaneously with publication
-4. **Advisory** — publish the GitHub Security Advisory (credit reporter per their preference), link from CHANGELOG and README badge if critical
-5. **Post-incident review** — within 10 business days for criticals: how it entered, why tests missed it, which guardrail prevents recurrence; findings summarized publicly when they don't expose exploit detail
+1. **Freeze scope** —” reproduce on `main` and on the newest tagged release; determine affected range precisely
+2. **Private patch** —” develop on a private fork/branch; CI must pass including a regression test that fails without the fix
+3. **Coordinated release** —” cut a patch release with an upgraded changelog entry marked **Security**; embargo lifts simultaneously with publication
+4. **Advisory** —” publish the GitHub Security Advisory (credit reporter per their preference), link from CHANGELOG and README badge if critical
+5. **Post-incident review** —” within 10 business days for criticals: how it entered, why tests missed it, which guardrail prevents recurrence; findings summarized publicly when they don't expose exploit detail
 
 If exploitation is observed in the wild before patching, step order compresses: emergency patch first, advisory follows as soon as accurate.
 
@@ -193,7 +193,7 @@ Dependencies are pinned in `requirements.txt`/`pyproject.toml`. CI includes an a
 When analyzing a repository, the analyzer retrieves **publicly available** GitHub metadata:
 
 - Repository name, owner, description, topics, license identifier
-- File tree structure — file names, paths, sizes, directory nesting (not file contents, except manifests below)
+- File tree structure —” file names, paths, sizes, directory nesting (not file contents, except manifests below)
 - Language byte breakdown
 - README content (public, fetched via the GitHub contents endpoint)
 - Dependency manifest contents (`package.json`, `requirements.txt`, `Cargo.toml`, etc.)
@@ -226,10 +226,10 @@ The dashed path is opt-in only. With defaults, the analyzer's outbound traffic i
 ### 3.3 What Is Never Collected
 
 - Source file bodies beyond dependency manifests and README
-- Private repository content (unless the operator supplies a token with access and chooses to analyze it — see §3.7)
+- Private repository content (unless the operator supplies a token with access and chooses to analyze it —” see Â§3.7)
 - Credentials, cookies, browser fingerprints
 - End-user IP addresses in stored reports (the runtime limiter sees IPs transiently but does not persist them)
-- Third-party analytics or telemetry — none exist in the codebase
+- Third-party analytics or telemetry —” none exist in the codebase
 
 ### 3.4 Where Data Is Stored
 
@@ -258,17 +258,17 @@ Operators running multi-user instances are responsible for honoring deletion req
 | Processor | When contacted | Data shared |
 |-----------|----------------|-------------|
 | GitHub API | Every analysis | Repository URL / identifiers only |
-| Gemini / Groq / OpenAI | Only if `AI_PROVIDER` set accordingly | README excerpt (≤20KB), topics, description, file-tree summary |
+| Gemini / Groq / OpenAI | Only if `AI_PROVIDER` set accordingly | README excerpt (‰¤20KB), topics, description, file-tree summary |
 
-With the default `localai` provider, **no data leaves your machine**. Enabling a cloud AI provider sends repository-derived text to that vendor under their data-processing terms — operators must make that choice deliberately and disclose it to their users.
+With the default `localai` provider, **no data leaves your machine**. Enabling a cloud AI provider sends repository-derived text to that vendor under their data-processing terms —” operators must make that choice deliberately and disclose it to their users.
 
 ### 3.7 GDPR Considerations (for Self-Hosters)
 
 The software is a tool; the operator deploying it is the data controller for their instance. Relevant mappings:
 
 - **Lawful basis:** typically legitimate interest (public-data quality evaluation) or consent (your own repos)
-- **Data minimization:** only public metadata listed in §3.1 is processed
-- **Storage limitation:** retention is indefinite by default — controllers should define and enforce their own purge policy using §3.4
+- **Data minimization:** only public metadata listed in Â§3.1 is processed
+- **Storage limitation:** retention is indefinite by default —” controllers should define and enforce their own purge policy using Â§3.4
 - **Access/portability:** reports are plain JSON, trivially exportable
 - **Erasure:** direct file deletion as described above
 - **Personal data present:** GitHub usernames, avatar URLs, commit author names, and contributor statistics constitute personal data; treat report JSON accordingly
@@ -283,9 +283,9 @@ The v2.2.0 user-profiling feature (`/api/user/*`) processes **public** GitHub pr
 
 Additional obligations for operators exposing this feature:
 
-- The analyzed person is themselves a data subject; operators should provide them a deletion path identical to §3.5
+- The analyzed person is themselves a data subject; operators should provide them a deletion path identical to Â§3.5
 - Profiling outputs are heuristic assessments of *repositories and activity patterns*, not character judgments; UI copy must not present them otherwise
-- Automated re-scanning of individuals at volume falls under prohibited uses in §7.4
+- Automated re-scanning of individuals at volume falls under prohibited uses in Â§7.4
 
 ---
 
@@ -312,7 +312,7 @@ Keep the copyright + permission notice in anything that bundles the code. If you
 
 ### 4.4 Contributor License Terms
 
-Contributions are accepted under the project's MIT license — by opening a PR you certify the contribution is yours (or you have rights to it) and license it under MIT. No CLA is required; the DCO-style certification in §6.5 applies.
+Contributions are accepted under the project's MIT license —” by opening a PR you certify the contribution is yours (or you have rights to it) and license it under MIT. No CLA is required; the DCO-style certification in Â§6.5 applies.
 
 ---
 
@@ -328,7 +328,7 @@ Be respectful. We want contributors, question-askers, and critics alike to parti
 - Critique code, not people ("this approach leaks the token" vs "you're careless")
 - Accept correction gracefully and correct others gently
 - Keep threads on-topic; move tangents to new issues/discussions
-- Respect differing time zones and volunteer availability — no demanding instant replies
+- Respect differing time zones and volunteer availability —” no demanding instant replies
 
 ### 5.3 Unacceptable Behavior
 
@@ -341,27 +341,27 @@ Be respectful. We want contributors, question-askers, and critics alike to parti
 
 ### 5.4 Scope of Applicability
 
-This conduct policy governs all project spaces: the repository and its issues/PRs, the wiki, discussions, official chat channels if any, and community contexts where someone is representing the project. It applies to maintainers, contributors, and users alike — maintainer status grants no exemption.
+This conduct policy governs all project spaces: the repository and its issues/PRs, the wiki, discussions, official chat channels if any, and community contexts where someone is representing the project. It applies to maintainers, contributors, and users alike —” maintainer status grants no exemption.
 
 | Context | Governed? | Governing rule set |
 |---------|-----------|--------------------|
 | Issues, PRs, discussions | Yes | This policy |
 | Wiki edits | Yes | This policy |
-| Forks' own communities | No — their rules | MIT notice still applies |
-| Private repos analyzed by self-hosted instances | No | Operator's own policies; §7.4 still binds tool use |
+| Forks' own communities | No —” their rules | MIT notice still applies |
+| Private repos analyzed by self-hosted instances | No | Operator's own policies; Â§7.4 still binds tool use |
 | Social media discussions about the project | Partially | Harassment clauses apply where a project member is targeted for project participation |
 
 ### 5.5 Enforcement Ladder
 
-1. **Warning** — a maintainer identifies the behavior privately and requests correction
-2. **Temporary restriction** — repeated behavior leads to a timed mute/block from project spaces
-3. **Permanent ban** — severe or persistent violations after restrictions
+1. **Warning** —” a maintainer identifies the behavior privately and requests correction
+2. **Temporary restriction** —” repeated behavior leads to a timed mute/block from project spaces
+3. **Permanent ban** —” severe or persistent violations after restrictions
 
 Severe violations (threats, doxxing, harassment campaigns) skip straight to permanent ban. Decisions are made by the maintainer team; appeals can be sent privately via [Contact Information](#11-contact-information) and are reviewed by a different maintainer than the one who issued the action.
 
 ### 5.6 Reporting Conduct Issues
 
-Report privately to the contacts in §11 with links/screenshots and context. Reports are confidential, reviewed within 5 business days, and the reporter is informed of the outcome. Retaliation against reporters is itself a violation.
+Report privately to the contacts in Â§11 with links/screenshots and context. Reports are confidential, reviewed within 5 business days, and the reporter is informed of the outcome. Retaliation against reporters is itself a violation.
 
 ---
 
@@ -371,19 +371,19 @@ Report privately to the contacts in §11 with links/screenshots and context. Rep
 
 A mergeable PR has:
 
-- [ ] Focused scope — one feature or one fix
+- [ ] Focused scope —” one feature or one fix
 - [ ] `ruff check backend/` passes; black formatting applied
 - [ ] `pytest` passes locally, including new tests for the change
 - [ ] New features carry tests; bug fixes carry a regression test
 - [ ] Docs updated when usage/config/API/report shape changes
-- [ ] Conventional commit messages (§6.3)
+- [ ] Conventional commit messages (Â§6.3)
 - [ ] No secrets, tokens, or credentials committed
 - [ ] CI green (lint, tests, coverage, security scan, build)
 - [ ] Scoring-affecting changes note expected movement on reference repos
 
 ### 6.2 Review Process
 
-1. Maintainers triage and respond within **3–5 business days**
+1. Maintainers triage and respond within **3—“5 business days**
 2. Feedback arrives inline on the PR; requested changes are expected as push commits
 3. Once approved, a maintainer merges (squash preferred for noisy histories)
 4. Stale PRs (>30 days inactive after review comments) may be closed; reopening is always welcome
@@ -431,14 +431,14 @@ fixes #42 where repos with high test coverage were under-scored
 
 Rules:
 
-- Subject ≤ 72 chars, lowercase start, imperative mood, no trailing period
-- Component prefix matches the touched area (`scorer`, `engine/security`, `api`, `readme`, `docs`, …)
+- Subject ‰¤ 72 chars, lowercase start, imperative mood, no trailing period
+- Component prefix matches the touched area (`scorer`, `engine/security`, `api`, `readme`, `docs`, —)
 - Reference issues as `#NNN`; use `fixes #NNN` when the PR closes it
 - Body wraps at ~100 chars and explains *why*, not just *what*
 
 ### 6.4 What Gets Rejected
 
-Mixed-purpose refactors bundled with features; changes without tests; breaking API/schema changes proposed without an issue-first discussion; generated-code dumps without explanation; contributions that violate GitHub ToS or the acceptable-use rules in §7.4.
+Mixed-purpose refactors bundled with features; changes without tests; breaking API/schema changes proposed without an issue-first discussion; generated-code dumps without explanation; contributions that violate GitHub ToS or the acceptable-use rules in Â§7.4.
 
 ### 6.5 Contribution Certification
 
@@ -446,7 +446,7 @@ By submitting you affirm that: (a) the contribution is your original work or you
 
 ### 6.6 Issue Quality Standards
 
-Bug reports: version, environment, minimal reproduction, expected vs actual. Feature requests: problem statement, proposed behavior, alternatives considered. Security issues: **never** here — use §2.2. Maintainers may close duplicates, redirect misfiled security reports, and label freely; labels are organizational, not judgments of worth.
+Bug reports: version, environment, minimal reproduction, expected vs actual. Feature requests: problem statement, proposed behavior, alternatives considered. Security issues: **never** here —” use Â§2.2. Maintainers may close duplicates, redirect misfiled security reports, and label freely; labels are organizational, not judgments of worth.
 
 ---
 
@@ -458,9 +458,9 @@ The application enforces IP-keyed request limiting via slowapi. Exceeding a limi
 
 ### 7.2 Upstream Budget Awareness
 
-Every analysis consumes roughly 8–14 GitHub API calls. Anonymous operation shares 60/hour per IP; a token raises the ceiling to 5,000/hour. Clients integrating against an analyzer instance should:
+Every analysis consumes roughly 8—“14 GitHub API calls. Anonymous operation shares 60/hour per IP; a token raises the ceiling to 5,000/hour. Clients integrating against an analyzer instance should:
 
-- Reuse results — the in-memory cache makes identical analyses free for 300 seconds
+- Reuse results —” the in-memory cache makes identical analyses free for 300 seconds
 - Batch comparisons within the documented cap of 5 repos per `/api/compare` call
 - Schedule bulk work off-hours and space requests out
 - Honor 429s with exponential backoff instead of tight retries
@@ -495,11 +495,11 @@ def analyze_with_retry(url: str, attempts: int = 4) -> dict:
 
 #### 7.3.2 Quota Planning Table
 
-| Workload | Analyses/hour | GitHub calls/hr (≈12 per analysis) | Recommended setup |
+| Workload | Analyses/hour | GitHub calls/hr (‰ˆ12 per analysis) | Recommended setup |
 |----------|---------------|------------------------------------|-------------------|
-| Occasional manual use | ≤ 7 | ≤ 84 | Anonymous OK |
-| Active development loop | 30–100 | 360–1,200 | Single PAT |
-| Team instance | 100–400 | 1,200–4,800 | Primary + backup PATs |
+| Occasional manual use | ‰¤ 7 | ‰¤ 84 | Anonymous OK |
+| Active development loop | 30—“100 | 360—“1,200 | Single PAT |
+| Team instance | 100—“400 | 1,200—“4,800 | Primary + backup PATs |
 | Batch/CI workloads | Scheduled windows | Budget explicitly | Backup token + off-peak scheduling |
 
 Plan headroom at roughly 70% of quota so interactive users are never starved by automation.
@@ -514,7 +514,7 @@ Plan headroom at roughly 70% of quota so interactive users are never starved by 
 
 ### 7.5 Enforcement
 
-Abusive clients receive 429s automatically; sustained abuse may lead to IP blocks at the reverse-proxy level on operated instances, and — for public instances when they launch — account-level keys with explicit quotas. Fair-use questions are welcome via [Contact Information](#11-contact-information) before volume integrations are built.
+Abusive clients receive 429s automatically; sustained abuse may lead to IP blocks at the reverse-proxy level on operated instances, and —” for public instances when they launch —” account-level keys with explicit quotas. Fair-use questions are welcome via [Contact Information](#11-contact-information) before volume integrations are built.
 
 ---
 
@@ -533,14 +533,14 @@ The project adheres to [Semantic Versioning](https://semver.org/) with `MAJOR.MI
 ### 8.2 Cadence
 
 - **Patch releases:** as needed, typically within 2 weeks for critical bugs, next-window otherwise
-- **Minor releases:** roughly every 2–4 weeks while the roadmap is active
+- **Minor releases:** roughly every 2—“4 weeks while the roadmap is active
 - **Major releases:** rare, announced at least one minor cycle ahead with migration notes
 
 Dates appear in the changelog as `YYYY-MM-DD` (e.g., `[2.2.0] - 2026-08-20`).
 
 ### 8.3 Breaking Changes
 
-Breaking changes require: an issue documenting the change and rationale, a deprecation period per §9, migration guidance in the changelog entry, and (where feasible) a compatibility shim for one minor release. Silent breakage is a bug — if you observe one, file it as such.
+Breaking changes require: an issue documenting the change and rationale, a deprecation period per Â§9, migration guidance in the changelog entry, and (where feasible) a compatibility shim for one minor release. Silent breakage is a bug —” if you observe one, file it as such.
 
 ### 8.4 Changelog Discipline
 
@@ -557,7 +557,7 @@ Development happens on `main`, which is kept releasable. Feature work lands via 
 3. Tag a patch version immediately after merge to `main`
 4. Backport note in CHANGELOG identifying affected versions
 
-There are no long-running maintenance branches today; if a second supported line becomes necessary (per §2.1), it will be cut as `release/2.3.x` and documented here.
+There are no long-running maintenance branches today; if a second supported line becomes necessary (per Â§2.1), it will be cut as `release/2.3.x` and documented here.
 
 ### 8.6 Release Checklist
 
@@ -603,7 +603,7 @@ Consumers should integrate against Stable surfaces and pin versions when dependi
 
 ### 9.4 Deprecating Your Own Fork Surfaces
 
-Downstreams embedding the code should mirror this lifecycle in their products; the project makes no promises about stability of modules explicitly marked private (leading underscore) — those may change in any release.
+Downstreams embedding the code should mirror this lifecycle in their products; the project makes no promises about stability of modules explicitly marked private (leading underscore) —” those may change in any release.
 
 ---
 
@@ -613,9 +613,9 @@ Downstreams embedding the code should mirror this lifecycle in their products; t
 
 | Channel | Purpose | Response expectation |
 |---------|---------|---------------------|
-| GitHub Issues | Bugs, features, reproducible problems | Triage ≤ 3 business days |
+| GitHub Issues | Bugs, features, reproducible problems | Triage ‰¤ 3 business days |
 | GitHub Discussions | Questions, ideas, show-and-tell | Best-effort community |
-| Private security contact | Vulnerabilities only | ≤ 48 hours (see §2.3) |
+| Private security contact | Vulnerabilities only | ‰¤ 48 hours (see Â§2.3) |
 | Wiki & docs | Self-service answers | Continuously updated |
 
 ### 10.2 Maintenance Commitments
@@ -626,16 +626,16 @@ The project is maintained by volunteers. We aim to acknowledge issues within 3 b
 
 | Request class | First response | Resolution target | Owner |
 |---------------|----------------|-------------------|-------|
-| Security vulnerability | ≤ 48 h | Per §2.3 severity clock | Maintainers (private track) |
-| Regression on supported line | ≤ 3 business days | Patch ≤ 2 weeks | Maintainers |
-| Bug report (general) | ≤ 5 business days | Next minor or documented workaround | Maintainers + community |
-| Feature request | ≤ 5 business days | Roadmap decision, no date promise | Maintainers |
+| Security vulnerability | ‰¤ 48 h | Per Â§2.3 severity clock | Maintainers (private track) |
+| Regression on supported line | ‰¤ 3 business days | Patch ‰¤ 2 weeks | Maintainers |
+| Bug report (general) | ‰¤ 5 business days | Next minor or documented workaround | Maintainers + community |
+| Feature request | ‰¤ 5 business days | Roadmap decision, no date promise | Maintainers |
 | Usage question | Best effort | Community-driven; FAQ/wiki links | Community |
-| Conduct report | ≤ 5 business days | Outcome communicated privately | Maintainer team |
+| Conduct report | ‰¤ 5 business days | Outcome communicated privately | Maintainer team |
 
 ### 10.4 End-of-Life Communication
 
-When a release line exits support (per §2.1) or the project enters maintenance mode, notice appears in the README, CHANGELOG, and a pinned issue at least 30 days ahead. Archive scenarios preserve the repository and wiki read-only rather than deleting them.
+When a release line exits support (per Â§2.1) or the project enters maintenance mode, notice appears in the README, CHANGELOG, and a pinned issue at least 30 days ahead. Archive scenarios preserve the repository and wiki read-only rather than deleting them.
 
 ---
 
@@ -647,10 +647,10 @@ When a release line exits support (per §2.1) or the project enters maintenance 
 | Feature proposals | [GitHub Issues](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues) with `enhancement` label | See Roadmap first |
 | **Security vulnerabilities** | GitHub *Report a vulnerability* (Security tab) or maintainers@learnerforge.dev (private) | Never public issues |
 | Code of conduct matters | conduct@learnerforge.dev (private) | Confidential |
-| Licensing questions | [GitHub Issues](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues) with `license` label | MIT summary in §4 |
+| Licensing questions | [GitHub Issues](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues) with `license` label | MIT summary in Â§4 |
 | Data/privacy requests (self-hosted) | Contact the operator of your instance | This project ships no central service |
 
-Replace placeholder email domains with the maintainers' current published addresses if they differ — the GitHub Security Advisory flow is always the preferred vulnerability channel regardless.
+Replace placeholder email domains with the maintainers' current published addresses if they differ —” the GitHub Security Advisory flow is always the preferred vulnerability channel regardless.
 
 ---
 

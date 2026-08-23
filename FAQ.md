@@ -1,6 +1,6 @@
 # FAQ
 
-Frequently Asked Questions about the **AI GitHub Repository Analyzer** — paste any GitHub URL and get an instant, deterministic, multi-perspective quality analysis. No external AI required.
+Frequently Asked Questions about the **AI GitHub Repository Analyzer** —” paste any GitHub URL and get an instant, deterministic, multi-perspective quality analysis. No external AI required.
 
 Last updated: August 2026 · Applies to v2.3.x
 
@@ -9,12 +9,12 @@ Last updated: August 2026 · Applies to v2.3.x
 ## Contents
 
 - [Navigation](#navigation)
-- [Category 1 — General](#category-1--general) (12 questions)
-- [Category 2 — Scoring & Analysis](#category-2--scoring--analysis) (16 questions)
-- [Category 3 — Setup & Configuration](#category-3--setup--configuration) (12 questions)
-- [Category 4 — API & Development](#category-4--api--development) (11 questions)
-- [Category 5 — Troubleshooting](#category-5--troubleshooting) (11 questions)
-- [Category 6 — Contributing](#category-6--contributing) (6 questions)
+- [Category 1 —” General](#category-1--general) (12 questions)
+- [Category 2 —” Scoring & Analysis](#category-2--scoring--analysis) (16 questions)
+- [Category 3 —” Setup & Configuration](#category-3--setup--configuration) (12 questions)
+- [Category 4 —” API & Development](#category-4--api--development) (11 questions)
+- [Category 5 —” Troubleshooting](#category-5--troubleshooting) (11 questions)
+- [Category 6 —” Contributing](#category-6--contributing) (6 questions)
 
 ---
 
@@ -57,15 +57,15 @@ flowchart TD
     style C fill:#bf3989,color:#fff
 ```
 
-Still stuck after reading this page? Open a [GitHub Issue](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues) — see [Category 6](#category-6--contributing) for what to include.
+Still stuck after reading this page? Open a [GitHub Issue](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/issues) —” see [Category 6](#category-6--contributing) for what to include.
 
 ---
 
-## Category 1 — General
+## Category 1 —” General
 
 ### 1. What is the AI GitHub Repository Analyzer?
 
-It is an open-source web application and REST API that analyzes any public GitHub repository and produces a structured quality report in under 30 seconds. You paste a repository URL and receive scores across 9 dimensions, a detected tech stack, architecture pattern classification, security findings, documentation coverage, and actionable improvement suggestions. Everything runs locally in a single FastAPI process — no external AI service is required for the default configuration.
+It is an open-source web application and REST API that analyzes any public GitHub repository and produces a structured quality report in under 30 seconds. You paste a repository URL and receive scores across 9 dimensions, a detected tech stack, architecture pattern classification, security findings, documentation coverage, and actionable improvement suggestions. Everything runs locally in a single FastAPI process —” no external AI service is required for the default configuration.
 
 ### 2. What can I actually use it for?
 
@@ -73,7 +73,7 @@ Typical uses include evaluating open-source dependencies before adopting them, a
 
 ### 3. How is this different from GitHub's own Insights tab?
 
-GitHub Insights shows raw metrics such as stars, forks, and commit frequency, but it does not interpret them into quality judgments. This analyzer adds weighted quality scoring across 9 dimensions with transparent breakdowns, tech stack detection from 147+ patterns, architecture pattern classification, a 10-section documentation audit, code smell rule checks, and an auto-generated onboarding guide. Every score is deterministic and reproducible — the same repo snapshot always yields the same score.
+GitHub Insights shows raw metrics such as stars, forks, and commit frequency, but it does not interpret them into quality judgments. This analyzer adds weighted quality scoring across 9 dimensions with transparent breakdowns, tech stack detection from 147+ patterns, architecture pattern classification, a 10-section documentation audit, code smell rule checks, and an auto-generated onboarding guide. Every score is deterministic and reproducible —” the same repo snapshot always yields the same score.
 
 ### 4. Does it execute or compile the repository's code?
 
@@ -81,10 +81,10 @@ No. The analyzer is strictly metadata-based: it reads file names, directory stru
 
 ### 5. Is it really "AI"? Which models are involved?
 
-The default provider, `localai`, is a fully in-process pipeline of deterministic heuristics, TextRank extractive summarization (cosine similarity + PageRank over sentence vectors via NumPy), rule-based detectors, and a small Q-learning component that tunes scoring weights. It requires no GPU and no network access. Optionally, you can switch `AI_PROVIDER` to `gemini` (gemini-2.0-flash), `groq` (llama-3.3-70b-versatile), or `openai` (gpt-4o-mini) for LLM-assisted summaries — but scoring remains rules-based either way.
+The default provider, `localai`, is a fully in-process pipeline of deterministic heuristics, TextRank extractive summarization (cosine similarity + PageRank over sentence vectors via NumPy), rule-based detectors, and a small Q-learning component that tunes scoring weights. It requires no GPU and no network access. Optionally, you can switch `AI_PROVIDER` to `gemini` (gemini-2.0-flash), `groq` (llama-3.3-70b-versatile), or `openai` (gpt-4o-mini) for LLM-assisted summaries —” but scoring remains rules-based either way.
 
 ```bash
-# .env — optional external providers
+# .env —” optional external providers
 AI_PROVIDER=gemini
 GEMINI_API_KEY=your_key_here
 ```
@@ -99,7 +99,7 @@ Yes, provided your `GITHUB_TOKEN` grants access to those repos. Set the token in
 
 ### 8. How long does an analysis take?
 
-Most repositories complete in 5–15 seconds end-to-end. Very large repositories (10,000+ files) may take 20–30 seconds because the recursive git-tree API call dominates runtime. Results are cached in memory for 300 seconds per URL, so repeated analyses of the same repo within five minutes return instantly.
+Most repositories complete in 5—“15 seconds end-to-end. Very large repositories (10,000+ files) may take 20—“30 seconds because the recursive git-tree API call dominates runtime. Results are cached in memory for 300 seconds per URL, so repeated analyses of the same repo within five minutes return instantly.
 
 ### 9. Does using it cost anything?
 
@@ -107,11 +107,11 @@ The software is MIT-licensed and free. With no token you get 60 GitHub API reque
 
 ### 10. Where do results go?
 
-Every completed analysis is persisted as a JSON file at `data/results/{owner}-{repo}.json` and also returned in the HTTP response. Reports are served back through `GET /api/report/{owner}/{repo}`, listed via `GET /api/reports`, and searchable via `GET /api/search`. Deleting the JSON file deletes the stored report — there is no other hidden copy.
+Every completed analysis is persisted as a JSON file at `data/results/{owner}-{repo}.json` and also returned in the HTTP response. Reports are served back through `GET /api/report/{owner}/{repo}`, listed via `GET /api/reports`, and searchable via `GET /api/search`. Deleting the JSON file deletes the stored report —” there is no other hidden copy.
 
 ### 11. Can I self-host it?
 
-Yes — that is the primary deployment mode. Run it with uvicorn, Docker Compose, or any ASGI server behind a reverse proxy such as nginx or Caddy. All state lives inside the project directory (`data/`), so backups are just file copies. See [Configuration](Configuration) for environment variables and the production checklist in [Category 3](#category-3--setup--configuration).
+Yes —” that is the primary deployment mode. Run it with uvicorn, Docker Compose, or any ASGI server behind a reverse proxy such as nginx or Caddy. All state lives inside the project directory (`data/`), so backups are just file copies. See [Configuration](Configuration) for environment variables and the production checklist in [Category 3](#category-3--setup--configuration).
 
 ```bash
 docker compose up --build   # http://localhost:3000
@@ -119,11 +119,11 @@ docker compose up --build   # http://localhost:3000
 
 ### 12. Is there an official hosted instance I can use?
 
-Not currently. The roadmap (see [Roadmap](Roadmap)) includes a public instance under Phase 6, but today you must run your own copy. Self-hosting keeps you in control of tokens, data retention, and privacy — and avoids the fair-use constraints that a shared instance would need.
+Not currently. The roadmap (see [Roadmap](Roadmap)) includes a public instance under Phase 6, but today you must run your own copy. Self-hosting keeps you in control of tokens, data retention, and privacy —” and avoids the fair-use constraints that a shared instance would need.
 
 ---
 
-## Category 2 — Scoring & Analysis
+## Category 2 —” Scoring & Analysis
 
 ### 13. How is the overall score calculated?
 
@@ -152,15 +152,15 @@ The full formulas live in `backend/services/analyzer.py` and are documented in [
 | 8 | Git Intelligence | GitIntelligenceEngine (commits, authors, bus factor) |
 | 9 | Dependency Health | DependencyEngine (ecosystems, lockfiles, licenses) |
 
-Each dimension is reported 0–100 alongside a human-readable reason string explaining exactly which signals produced it, visible in `report.qualityScores.breakdown`.
+Each dimension is reported 0—“100 alongside a human-readable reason string explaining exactly which signals produced it, visible in `report.qualityScores.breakdown`.
 
 ### 15. What do the score ranges mean?
 
-There is no formal rubric band, but the UI and docs treat scores as follows: **80–100** excellent (well-documented, tested, secured, active); **60–79** good (minor gaps such as missing CONTRIBUTING or lockfile); **40–59** mediocre (several structural weaknesses); **20–39** poor (little documentation, no tests/CI, risky patterns); **0–19** critically deficient (empty or abandoned-looking repo). Because scoring is deterministic, a score change always reflects a real change in the repo.
+There is no formal rubric band, but the UI and docs treat scores as follows: **80—“100** excellent (well-documented, tested, secured, active); **60—“79** good (minor gaps such as missing CONTRIBUTING or lockfile); **40—“59** mediocre (several structural weaknesses); **20—“39** poor (little documentation, no tests/CI, risky patterns); **0—“19** critically deficient (empty or abandoned-looking repo). Because scoring is deterministic, a score change always reflects a real change in the repo.
 
 ### 16. Why did Git Intelligence come out as exactly 50?
 
-A neutral 50 means "no usable signal," not "average." Historically this happened because commits were never fetched (the engine received an empty list); as of v2.3.0 the fetcher retrieves up to 100 commits plus branch data so the dimension is populated. If you still see exactly 50 on every repo, verify your deployment actually contains the fix — check that `fetch_repo_info()` in `backend/services/github.py` issues `/commits` and `/branches` calls — and confirm the report breakdown shows nonzero `totalCommits`.
+A neutral 50 means "no usable signal," not "average." Historically this happened because commits were never fetched (the engine received an empty list); as of v2.3.0 the fetcher retrieves up to 100 commits plus branch data so the dimension is populated. If you still see exactly 50 on every repo, verify your deployment actually contains the fix —” check that `fetch_repo_info()` in `backend/services/github.py` issues `/commits` and `/branches` calls —” and confirm the report breakdown shows nonzero `totalCommits`.
 
 ```json
 "Git Intelligence": {
@@ -171,11 +171,11 @@ A neutral 50 means "no usable signal," not "average." Historically this happened
 
 ### 17. Are scores deterministic and reproducible?
 
-Yes for identical inputs. All scorers are pure functions of the fetched snapshot: same tree, same README, same commit sample → same score. Two sources of legitimate variation exist across time: the underlying repository changes between snapshots, and the commit sample covers only the most recent ~100 commits, which shifts as new commits land. RL-tuned weight changes (after retraining) can also move scores slightly without any repo change.
+Yes for identical inputs. All scorers are pure functions of the fetched snapshot: same tree, same README, same commit sample →’ same score. Two sources of legitimate variation exist across time: the underlying repository changes between snapshots, and the commit sample covers only the most recent ~100 commits, which shifts as new commits land. RL-tuned weight changes (after retraining) can also move scores slightly without any repo change.
 
 ### 18. What is the "personality" classification and how is it used?
 
-`classify_repo_personality()` assigns one of six labels — Library, Open Source Framework, Documentation Repository, Educational Resource, Research Project, Dataset Repository — based on topics, language mix, file counts, and README characteristics. The label drives the `rw`/`cw` blend between README score and code composite: documentation-flavored repos get `rw: 0.70`, while libraries and frameworks get `rw: 0.35` (code matters more). The default for unrecognized personalities is `{rw: 0.25, cw: 0.75}`.
+`classify_repo_personality()` assigns one of six labels —” Library, Open Source Framework, Documentation Repository, Educational Resource, Research Project, Dataset Repository —” based on topics, language mix, file counts, and README characteristics. The label drives the `rw`/`cw` blend between README score and code composite: documentation-flavored repos get `rw: 0.70`, while libraries and frameworks get `rw: 0.35` (code matters more). The default for unrecognized personalities is `{rw: 0.25, cw: 0.75}`.
 
 ### 19. How does the README score work?
 
@@ -191,39 +191,39 @@ Every analysis stores an experience tuple `(state, action, reward)` where the st
 
 ### 22. Why do documentation-focused repos score differently?
 
-By design. A docs/wiki/tutorial repo has little meaningful "code quality," so the system reweights toward documentation twice: the personality blend gives README 70% weight, and `compute_quality_scores()` applies a doc-repo adjustment (`total = total*0.4 + documentation*0.6`). Note the audit log (AGENTS.md Bug #12) flags this double adjustment as excessive — a future release may remove the inner adjustment so only the personality blend applies. Until then, doc repos will skew generous on overall while their code dimensions still show true values.
+By design. A docs/wiki/tutorial repo has little meaningful "code quality," so the system reweights toward documentation twice: the personality blend gives README 70% weight, and `compute_quality_scores()` applies a doc-repo adjustment (`total = total*0.4 + documentation*0.6`). Note the audit log (AGENTS.md Bug #12) flags this double adjustment as excessive —” a future release may remove the inner adjustment so only the personality blend applies. Until then, doc repos will skew generous on overall while their code dimensions still show true values.
 
 ### 23. Which architecture patterns can be detected?
 
-Eight patterns are currently recognized: MVC, layered/n-tier, microservices, monolith, plugin architecture, event-driven, serverless, and hexagonal/clean architecture. Detection is structural — e.g., MVC requires coordinated `models/`, `views/`, `controllers/` directories — and the report lists matched patterns with confidence notes plus counts of the six conventional directories (`src`, `tests`, `docs`, `scripts`, `config`, `.github`). Flat root-only layouts are flagged as an organization finding.
+Eight patterns are currently recognized: MVC, layered/n-tier, microservices, monolith, plugin architecture, event-driven, serverless, and hexagonal/clean architecture. Detection is structural —” e.g., MVC requires coordinated `models/`, `views/`, `controllers/` directories —” and the report lists matched patterns with confidence notes plus counts of the six conventional directories (`src`, `tests`, `docs`, `scripts`, `config`, `.github`). Flat root-only layouts are flagged as an organization finding.
 
 ### 24. What does the Security Engine scan for?
 
-Seventeen secret patterns (AWS keys, GitHub tokens, private key blocks, hardcoded passwords, connection strings, JWT secrets, and more) plus eleven unsafe-pattern families (e.g., `eval`, shell-true execution, disabled TLS verification, wildcard CORS). It scans the fetched dependency manifests **and** the README content (as of v2.3.0, since READMEs often contain example credentials). Findings carry severity, filename, and a redacted match context — the raw secret value is never included in reports.
+Seventeen secret patterns (AWS keys, GitHub tokens, private key blocks, hardcoded passwords, connection strings, JWT secrets, and more) plus eleven unsafe-pattern families (e.g., `eval`, shell-true execution, disabled TLS verification, wildcard CORS). It scans the fetched dependency manifests **and** the README content (as of v2.3.0, since READMEs often contain example credentials). Findings carry severity, filename, and a redacted match context —” the raw secret value is never included in reports.
 
 ### 25. Why did my brand-new repository score poorly?
 
-New repos typically lack the history and ecosystem signals the scorer rewards: few contributors (bus factor 1), no releases, sparse README sections, no CI badge yet, and low star/fork activity scores. Community Health deliberately caps new-repo scores via the `is_local` branch so empty stats don't masquerade as popularity. Improve the controllables first — README sections, tests, CI workflow, license, CONTRIBUTING — and the score responds immediately; social proof accrues over time.
+New repos typically lack the history and ecosystem signals the scorer rewards: few contributors (bus factor 1), no releases, sparse README sections, no CI badge yet, and low star/fork activity scores. Community Health deliberately caps new-repo scores via the `is_local` branch so empty stats don't masquerade as popularity. Improve the controllables first —” README sections, tests, CI workflow, license, CONTRIBUTING —” and the score responds immediately; social proof accrues over time.
 
 ### 26. Are scores bounded? Can weighting push them out of range?
 
-All dimension and composite scores are clamped to integers 0–100; sub-scores use `min(...)`/`max(...)` guards throughout. Weight parameters managed by the RL learner have explicit `min`/`max` fields in `PARAM_DEFS`, so even aggressive training cannot invert a dimension or exceed bounds. The one nuance is rounding: composites round half-up, so boundary values like 99.5 become 100.
+All dimension and composite scores are clamped to integers 0—“100; sub-scores use `min(...)`/`max(...)` guards throughout. Weight parameters managed by the RL learner have explicit `min`/`max` fields in `PARAM_DEFS`, so even aggressive training cannot invert a dimension or exceed bounds. The one nuance is rounding: composites round half-up, so boundary values like 99.5 become 100.
 
 ### 27. What is the engine composite and why does it matter?
 
-It is the weighted average of the four pluggable engines — Architecture 30%, Security 25%, Dependency 25%, Git Intelligence 20% — and contributes 30% of the final overall score. Its purpose is to let structural evidence correct narrative impressions: a repo whose README claims production-readiness but scans as insecure with no lockfile gets pulled down. If an engine crashes mid-run, `run_all()` substitutes a score of 0 with an error finding rather than failing the whole analysis.
+It is the weighted average of the four pluggable engines —” Architecture 30%, Security 25%, Dependency 25%, Git Intelligence 20% —” and contributes 30% of the final overall score. Its purpose is to let structural evidence correct narrative impressions: a repo whose README claims production-readiness but scans as insecure with no lockfile gets pulled down. If an engine crashes mid-run, `run_all()` substitutes a score of 0 with an error finding rather than failing the whole analysis.
 
 ### 28. Can I tune the scoring myself?
 
-Three ways. (1) Edit defaults in `PARAM_DEFS` in `quality_scorer.py`; each parameter documents name, default, min, and max. (2) Retrain via `python workers/compact_train.py`, which adjusts trainable weights from accumulated experience data. (3) For structural changes — new dimensions, different blending — modify `_score_quality()` in `local_ai.py` and the composites in `analyzer.py`, then add tests. Personality weights (`rw`/`cw`) live in the `weights` dict in `analyzer.py:357`.
+Three ways. (1) Edit defaults in `PARAM_DEFS` in `quality_scorer.py`; each parameter documents name, default, min, and max. (2) Retrain via `python workers/compact_train.py`, which adjusts trainable weights from accumulated experience data. (3) For structural changes —” new dimensions, different blending —” modify `_score_quality()` in `local_ai.py` and the composites in `analyzer.py`, then add tests. Personality weights (`rw`/`cw`) live in the `weights` dict in `analyzer.py:357`.
 
 ---
 
-## Category 3 — Setup & Configuration
+## Category 3 —” Setup & Configuration
 
 ### 29. What do I need installed?
 
-Python 3.11 or newer (match statements, modern typing), Git for cloning, and pip. Nothing else is mandatory — a GitHub token is strongly recommended but optional, and no database server, Redis, or message queue is required. Windows users can run `scripts\setup.bat` for a guided setup that creates a virtualenv and installs dependencies.
+Python 3.11 or newer (match statements, modern typing), Git for cloning, and pip. Nothing else is mandatory —” a GitHub token is strongly recommended but optional, and no database server, Redis, or message queue is required. Windows users can run `scripts\setup.bat` for a guided setup that creates a virtualenv and installs dependencies.
 
 ### 30. What is the fastest way to get running?
 
@@ -239,17 +239,17 @@ Then open http://localhost:3000, paste a GitHub URL, and click Analyze. The `--r
 
 ### 31. Do I really need a GITHUB_TOKEN?
 
-The app works with zero configuration using anonymous GitHub API access, but anonymous clients share a 60-requests/hour budget per IP — roughly seven full analyses — after which you'll see 403s until the window resets. A classic PAT (no scopes needed for public repos) raises this to 5,000/hour. Create one at https://github.com/settings/tokens and put it in `.env` as `GITHUB_TOKEN=ghp_...`. Treat the token as a secret: never commit it.
+The app works with zero configuration using anonymous GitHub API access, but anonymous clients share a 60-requests/hour budget per IP —” roughly seven full analyses —” after which you'll see 403s until the window resets. A classic PAT (no scopes needed for public repos) raises this to 5,000/hour. Create one at https://github.com/settings/tokens and put it in `.env` as `GITHUB_TOKEN=ghp_...`. Treat the token as a secret: never commit it.
 
 ### 32. Which environment variables are available?
 
 | Variable | Required | Default | Purpose |
 |----------|----------|---------|---------|
-| `GITHUB_TOKEN` | Recommended | — | GitHub PAT → 5,000 req/hr |
-| `GITHUB_TOKEN_BACKUP` | Optional | — | Fallback when primary hits its limit |
-| `GEMINI_API_KEY` | Optional | — | Enables the Gemini provider |
-| `GROQ_API_KEY` | Optional | — | Enables the Groq provider |
-| `OPENAI_API_KEY` | Optional | — | Enables the OpenAI provider |
+| `GITHUB_TOKEN` | Recommended | —” | GitHub PAT →’ 5,000 req/hr |
+| `GITHUB_TOKEN_BACKUP` | Optional | —” | Fallback when primary hits its limit |
+| `GEMINI_API_KEY` | Optional | —” | Enables the Gemini provider |
+| `GROQ_API_KEY` | Optional | —” | Enables the Groq provider |
+| `OPENAI_API_KEY` | Optional | —” | Enables the OpenAI provider |
 | `AI_PROVIDER` | Optional | `localai` | One of `localai`, `gemini`, `groq`, `openai` |
 | `JWT_SECRET` | Production | auto-generated | Signing key for auth tokens |
 | `CORS_ORIGINS` | Optional | `localhost:3000` | Comma-separated allowed origins |
@@ -257,18 +257,18 @@ The app works with zero configuration using anonymous GitHub API access, but ano
 
 Variables are read once at import time by `backend/config.py`, so restart the server after changing `.env`.
 
-### 33. My .env values aren't loading on Windows — why?
+### 33. My .env values aren't loading on Windows —” why?
 
-You almost certainly created `.env` with PowerShell redirection (`echo "X=Y" > .env`), which writes UTF-16 LE with a byte-order mark (BOM). `python-dotenv` reads UTF-8, so keys become garbled and every variable silently falls back to its default — the classic symptom is a valid-looking token that is ignored and 403 rate-limit errors. Fix by rewriting the file as UTF-8 without BOM:
+You almost certainly created `.env` with PowerShell redirection (`echo "X=Y" > .env`), which writes UTF-16 LE with a byte-order mark (BOM). `python-dotenv` reads UTF-8, so keys become garbled and every variable silently falls back to its default —” the classic symptom is a valid-looking token that is ignored and 403 rate-limit errors. Fix by rewriting the file as UTF-8 without BOM:
 
 ```powershell
-# Bad  — UTF-16 with BOM:
+# Bad  —” UTF-16 with BOM:
 echo "GITHUB_TOKEN=ghp_xxx" > .env
 
-# Good — explicit encoding (PowerShell 7+):
+# Good —” explicit encoding (PowerShell 7+):
 Set-Content -Path .env -Value "GITHUB_TOKEN=ghp_xxx" -Encoding utf8NoBOM
 
-# Good on Windows PowerShell 5.1 — ASCII never has a BOM:
+# Good on Windows PowerShell 5.1 —” ASCII never has a BOM:
 Set-Content -Path .env -Value "GITHUB_TOKEN=ghp_xxx" -Encoding Ascii
 ```
 
@@ -289,11 +289,11 @@ docker compose logs -f app
 
 ### 35. What is the production deployment checklist?
 
-Minimum hardening for an internet-facing deployment: set a strong `JWT_SECRET` (generate with `python -c "import secrets; print(secrets.token_hex(32))"`), set `CORS_ORIGINS` to your real frontend origin, run behind HTTPS with a reverse proxy, restrict filesystem access to the `data/` directory, mount `data/` on persistent storage, and add process supervision (systemd unit or container restart policy). Also configure `GITHUB_TOKEN` and consider `GITHUB_TOKEN_BACKUP` so a rate-limited primary doesn't take analysis down. Finally, keep `LOG_LEVEL` at INFO — DEBUG logs may echo request URLs.
+Minimum hardening for an internet-facing deployment: set a strong `JWT_SECRET` (generate with `python -c "import secrets; print(secrets.token_hex(32))"`), set `CORS_ORIGINS` to your real frontend origin, run behind HTTPS with a reverse proxy, restrict filesystem access to the `data/` directory, mount `data/` on persistent storage, and add process supervision (systemd unit or container restart policy). Also configure `GITHUB_TOKEN` and consider `GITHUB_TOKEN_BACKUP` so a rate-limited primary doesn't take analysis down. Finally, keep `LOG_LEVEL` at INFO —” DEBUG logs may echo request URLs.
 
 ### 36. Is JWT_SECRET really auto-generated, and is that safe?
 
-If unset, the auth module generates an ephemeral secret at startup, which is fine for local development but means every restart invalidates issued sessions and, worse, multiple workers would disagree on signatures. Production must pin an explicit random value. Rotating the secret logs everyone out — schedule rotation deliberately rather than incidentally.
+If unset, the auth module generates an ephemeral secret at startup, which is fine for local development but means every restart invalidates issued sessions and, worse, multiple workers would disagree on signatures. Production must pin an explicit random value. Rotating the secret logs everyone out —” schedule rotation deliberately rather than incidentally.
 
 ### 37. How does CORS work here?
 
@@ -303,7 +303,7 @@ If unset, the auth module generates an ephemeral secret at startup, which is fin
 CORS_ORIGINS=https://analyzer.example.com,http://localhost:5173
 ```
 
-Browser console errors mentioning "blocked by CORS policy" almost always mean your origin is missing from this list — see [Troubleshooting](#category-5--troubleshooting).
+Browser console errors mentioning "blocked by CORS policy" almost always mean your origin is missing from this list —” see [Troubleshooting](#category-5--troubleshooting).
 
 ### 38. What happens when my primary GitHub token is rate-limited?
 
@@ -311,7 +311,7 @@ With `GITHUB_TOKEN_BACKUP` set, the client falls back to the secondary token so 
 
 ### 39. Which Python versions are supported?
 
-Python 3.11+ is required and CI tests against 3.11 and newer stable minors. The codebase uses `X | Y` type unions, `from __future__ import annotations`, and match-compatible syntax, so 3.10 and older will fail at import time. No upper bound is enforced, but very new releases may lag wheel availability for pinned dependencies — check `requirements.txt`/`pyproject.toml` if pip complains.
+Python 3.11+ is required and CI tests against 3.11 and newer stable minors. The codebase uses `X | Y` type unions, `from __future__ import annotations`, and match-compatible syntax, so 3.10 and older will fail at import time. No upper bound is enforced, but very new releases may lag wheel availability for pinned dependencies —” check `requirements.txt`/`pyproject.toml` if pip complains.
 
 ### 40. Where does configuration live and when is it read?
 
@@ -319,7 +319,7 @@ All environment parsing happens once in `backend/config.py` at import time, whic
 
 ---
 
-## Category 4 — API & Development
+## Category 4 —” API & Development
 
 ### 41. What endpoints does the API expose?
 
@@ -331,9 +331,9 @@ All routes are prefixed `/api` (auth under `/api/auth`, user analysis under `/ap
 | POST | `/api/report/refresh` | Force re-analysis of a stored repo |
 | GET | `/api/report/{owner}/{repo}` | Load stored report (+ staleness info) |
 | PATCH | `/api/report/{owner}/{repo}` | Edit selected report fields |
-| GET | `/api/reports?limit=&offset=` | List stored reports (limit ≤ 100) |
-| GET | `/api/search?q=` | Search reports by name/topic/summary (limit ≤ 50) |
-| POST | `/api/compare` | Compare 2–5 repos, freshness-aware |
+| GET | `/api/reports?limit=&offset=` | List stored reports (limit ‰¤ 100) |
+| GET | `/api/search?q=` | Search reports by name/topic/summary (limit ‰¤ 50) |
+| POST | `/api/compare` | Compare 2—“5 repos, freshness-aware |
 | GET | `/api/stats` | RL learner stats, training data size, checkpoints |
 | GET | `/api/engines` | List registered engines + versions |
 | POST | `/api/engine/{name}` | Run a single engine against a URL |
@@ -370,7 +370,7 @@ Invalid URLs return 400; upstream GitHub failures surface as 500 with the provid
 
 ### 43. What does the report JSON look like?
 
-Top-level keys: `id`, `repoUrl`, `repoName`, `owner`, `topics`, `summary`, `processedReadme`, `techStack`, `architecture`, `complexity`, `docsQuality`, `health`, `codeSmells`, `suggestions`, `onboardingGuide`, `qualityScores`, `fileTree`, `generatedAt`, `status`, `analysisSource`, `outlierAlerts`, `advancedSignals`, `deepReadme`, `compiledReadme`, `engineResults`, and (on cached loads) `_freshness`. `qualityScores.breakdown` maps each dimension name to `{score, reason}` — start there when debugging surprising numbers. A complete annotated example is in [API-Reference](API-Reference).
+Top-level keys: `id`, `repoUrl`, `repoName`, `owner`, `topics`, `summary`, `processedReadme`, `techStack`, `architecture`, `complexity`, `docsQuality`, `health`, `codeSmells`, `suggestions`, `onboardingGuide`, `qualityScores`, `fileTree`, `generatedAt`, `status`, `analysisSource`, `outlierAlerts`, `advancedSignals`, `deepReadme`, `compiledReadme`, `engineResults`, and (on cached loads) `_freshness`. `qualityScores.breakdown` maps each dimension name to `{score, reason}` —” start there when debugging surprising numbers. A complete annotated example is in [API-Reference](API-Reference).
 
 ### 44. How do I add a brand-new analysis engine?
 
@@ -415,7 +415,7 @@ pytest tests/test_engines.py -k flatten_tree -v   # targeted
 pytest --cov=backend --cov-report=term-missing    # with coverage
 ```
 
-CI (GitHub Actions) runs lint, tests with coverage, a security scan, and a build on every push and PR. Tests construct repo dicts inline — they never call the GitHub API — so the suite is fast and offline-safe.
+CI (GitHub Actions) runs lint, tests with coverage, a security scan, and a build on every push and PR. Tests construct repo dicts inline —” they never call the GitHub API —” so the suite is fast and offline-safe.
 
 ### 47. What linting/formatting is enforced?
 
@@ -427,7 +427,7 @@ black backend/
 pre-commit run --all-files
 ```
 
-Lint failures are the most common reason a PR needs a follow-up commit — run these before pushing.
+Lint failures are the most common reason a PR needs a follow-up commit —” run these before pushing.
 
 ### 48. Give me a tour of the project layout.
 
@@ -435,7 +435,7 @@ Lint failures are the most common reason a PR needs a follow-up commit — run t
 backend/
   main.py               FastAPI app: middleware, security headers, exception handlers
   config.py             Env vars, paths, logging bootstrap
-  schemas.py            Pydantic models (currently unwired — see known issues)
+  schemas.py            Pydantic models (currently unwired —” see known issues)
   api/routes.py         Core REST endpoints
   api/auth_routes.py    JWT auth (register/login/saved repos)
   api/user_routes.py    Developer-intelligence user profiling
@@ -453,31 +453,31 @@ Deeper architecture discussion lives in [Architecture](Architecture) and the Dev
 
 ### 49. How does caching behave?
 
-Two independent layers. In-memory: `github.py` caches normalized-URL → repo payload for 300 seconds (`_CACHE_TTL`), so hammering analyze on the same repo doesn't burn quota. On disk: finished reports persist forever in `data/results/*.json` and are stamped `generatedAt`; anything older than 7 days (`STALE_THRESHOLD_DAYS`) is flagged stale via `validate_freshness()` but still served unless the caller passes `allow_stale=False`. `POST /api/report/refresh` bypasses both layers.
+Two independent layers. In-memory: `github.py` caches normalized-URL →’ repo payload for 300 seconds (`_CACHE_TTL`), so hammering analyze on the same repo doesn't burn quota. On disk: finished reports persist forever in `data/results/*.json` and are stamped `generatedAt`; anything older than 7 days (`STALE_THRESHOLD_DAYS`) is flagged stale via `validate_freshness()` but still served unless the caller passes `allow_stale=False`. `POST /api/report/refresh` bypasses both layers.
 
 ### 50. Does our own API have rate limiting?
 
-Yes — slowapi is wired in `main.py` keyed by client IP, and violations receive a structured 429 JSON (`{'detail': 'Rate limit exceeded...'}`) from a dedicated handler. This protects your token budget and CPU from runaway clients. When deploying behind a proxy, make sure the client IP seen by the limiter is the real one (forwarded-header handling) or all users share one bucket.
+Yes —” slowapi is wired in `main.py` keyed by client IP, and violations receive a structured 429 JSON (`{'detail': 'Rate limit exceeded...'}`) from a dedicated handler. This protects your token budget and CPU from runaway clients. When deploying behind a proxy, make sure the client IP seen by the limiter is the real one (forwarded-header handling) or all users share one bucket.
 
 ### 51. How should I integrate the analyzer into CI or automation?
 
-Call `POST /api/analyze` from your pipeline against your own self-hosted instance, then gate on fields you care about — e.g., fail the build if `qualityScores.security < 70`. Respect the compare endpoint's 5-repo cap, reuse the 5-minute cache window for repeated runs in one job, and prefer `POST /api/report/refresh` on scheduled jobs so nightly runs get fresh data. A webhook/GitHub App integration (auto-analyze on push) is on the roadmap under Phase 4.
+Call `POST /api/analyze` from your pipeline against your own self-hosted instance, then gate on fields you care about —” e.g., fail the build if `qualityScores.security < 70`. Respect the compare endpoint's 5-repo cap, reuse the 5-minute cache window for repeated runs in one job, and prefer `POST /api/report/refresh` on scheduled jobs so nightly runs get fresh data. A webhook/GitHub App integration (auto-analyze on push) is on the roadmap under Phase 4.
 
 ---
 
-## Category 5 — Troubleshooting
+## Category 5 —” Troubleshooting
 
 ### 52. I'm getting 403 errors from the GitHub API.
 
-A 403 from `api.github.com` nearly always means rate-limit exhaustion: anonymous clients get 60 requests/hour per IP, and each analysis consumes roughly 8–14 calls (repo, languages, tree, readme, contributors, commits, branches, manifests). Confirm with `curl -s https://api.github.com/rate_limit` — if `remaining` is 0, wait for `reset` or add a `GITHUB_TOKEN` (5,000/hour) to `.env` and restart. Secondary causes: an expired/revoked token, a token pasted with trailing whitespace or quotes, or corporate proxy interception — the response body usually distinguishes these ("rate limit exceeded" vs "Bad credentials").
+A 403 from `api.github.com` nearly always means rate-limit exhaustion: anonymous clients get 60 requests/hour per IP, and each analysis consumes roughly 8—“14 calls (repo, languages, tree, readme, contributors, commits, branches, manifests). Confirm with `curl -s https://api.github.com/rate_limit` —” if `remaining` is 0, wait for `reset` or add a `GITHUB_TOKEN` (5,000/hour) to `.env` and restart. Secondary causes: an expired/revoked token, a token pasted with trailing whitespace or quotes, or corporate proxy interception —” the response body usually distinguishes these ("rate limit exceeded" vs "Bad credentials").
 
-### 53. I got a 429 from the analyzer itself — is that the same thing?
+### 53. I got a 429 from the analyzer itself —” is that the same thing?
 
 No. 429 comes from the app's own slowapi limiter protecting your instance, while 403 comes from GitHub's quota. Back off and retry after a minute for 429; for 403 fix the token situation described above. If legitimate users trip 429 constantly behind a shared NAT or proxy, fix forwarded-header handling so IPs are distinguished properly instead of raising limits blindly.
 
 ### 54. Scores are stuck at exactly 50 on some dimension.
 
-Exactly-50 means the corresponding engine found no usable input and returned its neutral fallback. Per-dimension clues: Git Intelligence 50 → commit data missing (older build, or the `/commits` call failed silently); Architecture 50 → file tree arrived empty; Security 50 → `fileContents` was empty so nothing was scanned. Check the report's `engineResults.<engine>.findings` and the breakdown `reason` strings, then verify your deployment matches current `main` — several neutral-score bugs were fixed in v2.3.0.
+Exactly-50 means the corresponding engine found no usable input and returned its neutral fallback. Per-dimension clues: Git Intelligence 50 →’ commit data missing (older build, or the `/commits` call failed silently); Architecture 50 →’ file tree arrived empty; Security 50 →’ `fileContents` was empty so nothing was scanned. Check the report's `engineResults.<engine>.findings` and the breakdown `reason` strings, then verify your deployment matches current `main` —” several neutral-score bugs were fixed in v2.3.0.
 
 ### 55. Why am I getting old/stale reports?
 
@@ -485,7 +485,7 @@ Reports older than 7 days are flagged `isStale: true` but are still returned by 
 
 ### 56. The app crashes on startup.
 
-Work through the checklist: Python version (`python --version` ≥ 3.11), dependencies installed (`pip install -r requirements.txt`), port 3000 actually free, and `.env` parseable (watch for the BOM issue above — a garbled token line can break naive parsers). Startup also creates `data/` subdirectories; a read-only working directory or permission-denied path will raise at import. Run `uvicorn backend.main:app --port 3000` without `--reload` to see the full traceback cleanly.
+Work through the checklist: Python version (`python --version` ‰¥ 3.11), dependencies installed (`pip install -r requirements.txt`), port 3000 actually free, and `.env` parseable (watch for the BOM issue above —” a garbled token line can break naive parsers). Startup also creates `data/` subdirectories; a read-only working directory or permission-denied path will raise at import. Run `uvicorn backend.main:app --port 3000` without `--reload` to see the full traceback cleanly.
 
 ### 57. Port 3000 is already in use.
 
@@ -502,19 +502,19 @@ On Linux/macOS the equivalent is `lsof -i :3000` / `kill <pid>`. In Docker, rema
 
 ### 58. Analysis times out on huge repositories.
 
-Repos with tens of thousands of files stress the recursive tree endpoint and downstream walkers. Retry once (transient GitHub slowness is common), and if it persists, check the outlier alerts logic — >10,000 blobs is flagged as extreme. Mitigations: ensure you're not anonymously rate-limited (throttled responses inflate latency dramatically), keep the httpx timeout at its 30-second default, and consider excluding monster repos from automated batch runs.
+Repos with tens of thousands of files stress the recursive tree endpoint and downstream walkers. Retry once (transient GitHub slowness is common), and if it persists, check the outlier alerts logic —” >10,000 blobs is flagged as extreme. Mitigations: ensure you're not anonymously rate-limited (throttled responses inflate latency dramatically), keep the httpx timeout at its 30-second default, and consider excluding monster repos from automated batch runs.
 
 ### 59. The analysis returns empty or near-empty results.
 
-Verify the URL is a real, public, non-empty GitHub repo (the regex accepts owner/name only). Empty trees happen with freshly created repos containing zero blobs — expect `No source files detected` in `outlierAlerts` and floor-level complexity scores. Also check `analysisSource` in the report: `local-clone` indicates stars/forks/contributors were all zero, meaning community scoring ran in its capped local mode.
+Verify the URL is a real, public, non-empty GitHub repo (the regex accepts owner/name only). Empty trees happen with freshly created repos containing zero blobs —” expect `No source files detected` in `outlierAlerts` and floor-level complexity scores. Also check `analysisSource` in the report: `local-clone` indicates stars/forks/contributors were all zero, meaning community scoring ran in its capped local mode.
 
 ### 60. Browser calls fail with CORS errors.
 
-The console will say something like "…has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header." That means your frontend origin isn't in `CORS_ORIGINS`. Add the exact scheme+host+port (e.g., `http://localhost:5173`) to `.env`, restart, and hard-refresh. Remember `allow_credentials=True` forbids wildcard origins, so listing `*` is not an option — enumerate your origins explicitly.
+The console will say something like "—has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header." That means your frontend origin isn't in `CORS_ORIGINS`. Add the exact scheme+host+port (e.g., `http://localhost:5173`) to `.env`, restart, and hard-refresh. Remember `allow_credentials=True` forbids wildcard origins, so listing `*` is not an option —” enumerate your origins explicitly.
 
 ### 61. My token in .env is being ignored.
 
-Four usual culprits, in order of likelihood: (1) UTF-16/BOM encoding from PowerShell redirection — rewrite with `utf8NoBOM`; (2) placeholder left in place — the loader explicitly discards the literal string `your_github_token_here`; (3) quotes or whitespace baked into the value; (4) forgot to restart the server after editing `.env`, since config is read at import time. Quick probe: `curl -s -H "Authorization: token $TOKEN" https://api.github.com/rate_limit` should show `limit: 5000`.
+Four usual culprits, in order of likelihood: (1) UTF-16/BOM encoding from PowerShell redirection —” rewrite with `utf8NoBOM`; (2) placeholder left in place —” the loader explicitly discards the literal string `your_github_token_here`; (3) quotes or whitespace baked into the value; (4) forgot to restart the server after editing `.env`, since config is read at import time. Quick probe: `curl -s -H "Authorization: token $TOKEN" https://api.github.com/rate_limit` should show `limit: 5000`.
 
 ### 62. Docker healthcheck reports `degraded`.
 
@@ -522,11 +522,11 @@ Four usual culprits, in order of likelihood: (1) UTF-16/BOM encoding from PowerS
 
 ---
 
-## Category 6 — Contributing
+## Category 6 —” Contributing
 
 ### 63. How do I make my first contribution?
 
-Read [CONTRIBUTING.md](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/CONTRIBUTING.md), fork, branch (`feature/my-feature` or `fix/issue-123`), implement with tests, run `ruff check backend/` and `pytest`, then open a PR describing what and why. Issues tagged `good first issue` are scoped for newcomers; adding technology patterns or code-smell rules (both documented recipes in the guide) are the gentlest entry points. Maintainers aim to review within 3–5 business days.
+Read [CONTRIBUTING.md](https://github.com/learnerforge/AI-GitHub-Repository-Analyzer/blob/main/CONTRIBUTING.md), fork, branch (`feature/my-feature` or `fix/issue-123`), implement with tests, run `ruff check backend/` and `pytest`, then open a PR describing what and why. Issues tagged `good first issue` are scoped for newcomers; adding technology patterns or code-smell rules (both documented recipes in the guide) are the gentlest entry points. Maintainers aim to review within 3—“5 business days.
 
 ### 64. What's the commit message convention?
 
@@ -542,19 +542,19 @@ Reference issues with `#NNN` in the body, keep the subject line under ~72 charac
 
 ### 65. Do PRs need tests and docs?
 
-Tests yes — new features need new tests and bug fixes need a regression test that fails without the patch; the audit backlog (AGENTS.md Bug #4) tracks the long-term goal of full pipeline coverage. Docs yes whenever behavior, configuration, API shape, or setup steps change: touch README, `docs/`, or the relevant wiki page in the same PR. A PR that changes scoring must note expected score movements on the reference repos.
+Tests yes —” new features need new tests and bug fixes need a regression test that fails without the patch; the audit backlog (AGENTS.md Bug #4) tracks the long-term goal of full pipeline coverage. Docs yes whenever behavior, configuration, API shape, or setup steps change: touch README, `docs/`, or the relevant wiki page in the same PR. A PR that changes scoring must note expected score movements on the reference repos.
 
 ### 66. What does the review process look like?
 
-Maintainers respond within 3–5 business days with inline feedback; iterate until approval; a maintainer merges (usually squash). CI must be green — lint, tests, security scan, build. Large or risky changes go through an issue-first design discussion; surprise refactors in mixed-purpose PRs are the most common rejection reason. Keep PRs focused: one feature or one fix.
+Maintainers respond within 3—“5 business days with inline feedback; iterate until approval; a maintainer merges (usually squash). CI must be green —” lint, tests, security scan, build. Large or risky changes go through an issue-first design discussion; surprise refactors in mixed-purpose PRs are the most common rejection reason. Keep PRs focused: one feature or one fix.
 
 ### 67. Where do I ask questions or propose features?
 
-Questions: open a GitHub Issue with the `question` label, or start a Discussion if one exists on the repo. Feature proposals: an issue with `enhancement` describing the problem, proposed behavior, and alternatives — the [Roadmap](Roadmap) page shows where proposals fit into phases. For security matters, do **not** open a public issue; follow the disclosure process in [Policies](Policies).
+Questions: open a GitHub Issue with the `question` label, or start a Discussion if one exists on the repo. Feature proposals: an issue with `enhancement` describing the problem, proposed behavior, and alternatives —” the [Roadmap](Roadmap) page shows where proposals fit into phases. For security matters, do **not** open a public issue; follow the disclosure process in [Policies](Policies).
 
 ### 68. Is there a code of conduct?
 
-Yes — be respectful; the project aims to stay welcoming to everyone (see CODE_OF_CONDUCT.md and the conduct section in [Policies](Policies)). Violations can be reported to the maintainers privately and are handled per the enforcement ladder described there.
+Yes —” be respectful; the project aims to stay welcoming to everyone (see CODE_OF_CONDUCT.md and the conduct section in [Policies](Policies)). Violations can be reported to the maintainers privately and are handled per the enforcement ladder described there.
 
 ---
 

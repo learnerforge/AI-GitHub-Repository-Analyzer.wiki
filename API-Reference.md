@@ -1,4 +1,4 @@
-﻿# API Reference
+# API Reference
 
 Complete reference for the AI GitHub Repository Analyzer HTTP API (backend
 v2.0.0). Every request/response example below reflects the actual handlers in
@@ -75,7 +75,7 @@ curl http://localhost:3000/api/report/psf/requests
 
 ## Authentication
 
-**The analysis API is open** â€” none of the `/api/*` endpoints documented here
+**The analysis API is open** —” none of the `/api/*` endpoints documented here
 require an API key or token. Two credentials exist at the environment level:
 
 | Credential | Env var | Used for | Required |
@@ -107,13 +107,13 @@ HTTP/1.1 429 Too Many Requests
 ```
 
 **2. Upstream GitHub.** Every analyze/refresh call consumes GitHub API quota.
-A successful full analysis performs roughly **12â€“14 GitHub requests**
+A successful full analysis performs roughly **12—“14 GitHub requests**
 (repo metadata, languages, tree, readme, contributors, commits page,
 branches, plus one request per dependency-manifest probe).
 
 | Scenario | Limit | Practical impact |
 |---|---:|---|
-| No `GITHUB_TOKEN` | 60 req/hr per IP | ~4â€“5 fresh analyses per hour |
+| No `GITHUB_TOKEN` | 60 req/hr per IP | ~4—“5 fresh analyses per hour |
 | With `GITHUB_TOKEN` | 5,000 req/hr | ~350+ fresh analyses per hour |
 | Repo cache hit | free | Identical repo URL served from memory cache for **300 s** (TTL), zero GitHub calls |
 | Cached report on disk | free | `GET /api/report/{id}`, search, list never touch GitHub |
@@ -140,7 +140,7 @@ Report staleness threshold everywhere is **7 days**
   never stack traces: `{"detail": "Internal server error"}`.
 - Timestamps are ISO-8601 UTC strings (e.g., `2026-08-23T10:14:02.512Z`-style
   via `datetime.now(timezone.utc).isoformat()`).
-- Scores are integers 0â€“100 unless noted.
+- Scores are integers 0—“100 unless noted.
 - `repo_id` values use the form `owner/name` and are accepted as URL path
   segments (a `{repo_id:path}` route, so slashes need no encoding).
 
@@ -150,7 +150,7 @@ Report staleness threshold everywhere is **7 days**
 
 | Status | When it happens | Body shape |
 |---:|---|---|
-| `400 Bad Request` | Invalid GitHub URL; fewer than 2 / more than 5 URLs in compare; missing `repoId`; feedback rating outside 1â€“5; invalid username; upstream ValueError | `{"detail": "<message>"}` |
+| `400 Bad Request` | Invalid GitHub URL; fewer than 2 / more than 5 URLs in compare; missing `repoId`; feedback rating outside 1—“5; invalid username; upstream ValueError | `{"detail": "<message>"}` |
 | `404 Not Found` | Report not found on disk; unknown engine name; unknown username report; frontend missing on `GET /` | `{"detail": "<message>"}` |
 | `422 Unprocessable Entity` | Pydantic validation failure (bad body shape, malformed URL pattern, invalid username format) | FastAPI detail array: `{"detail": [{"loc": [...], "msg": "...", "type": "..."}]}` |
 | `429 Too Many Requests` | slowapi rate limit tripped | `{"detail": "Rate limit exceeded. Please try again later."}` |
@@ -158,7 +158,7 @@ Report staleness threshold everywhere is **7 days**
 
 Notes:
 
-- `POST /api/analyze` maps `ValueError â†’ 400` and everything else â†’ 500.
+- `POST /api/analyze` maps `ValueError →’ 400` and everything else →’ 500.
   A nonexistent GitHub repository raises `httpx.HTTPStatusError` internally and
   therefore surfaces as **500**, not 404.
 - `GET /api/report/{repo_id}` accepts stale reports by default and annotates
@@ -178,7 +178,7 @@ Notes:
 | PATCH | `/api/report/{repo_id}` | Edit whitelisted fields of a stored report |
 | GET | `/api/reports` | List stored reports (paginated, newest first) |
 | GET | `/api/search` | Full-text-ish search across stored reports |
-| POST | `/api/compare` | Analyze/collect 2â€“5 repos with cache-aware logic |
+| POST | `/api/compare` | Analyze/collect 2—“5 repos with cache-aware logic |
 | GET | `/api/stats` | RL learner stats, training data size, checkpoints |
 
 ### Engines
@@ -194,7 +194,7 @@ Notes:
 |---|---|---|
 | POST | `/api/train/trigger` | Run a training session (seeds buffer if empty) |
 | GET | `/api/train/stats` | Compact RL counters |
-| POST | `/api/train/feedback` | Submit 1â€“5 rating as a reward experience |
+| POST | `/api/train/feedback` | Submit 1—“5 rating as a reward experience |
 
 ### Users
 
@@ -204,7 +204,7 @@ Notes:
 | GET | `/api/user/{username}` | Fetch a stored user report |
 | POST | `/api/user/refresh` | Refresh a user report |
 | GET | `/api/users` | List analyzed users (paginated) |
-| POST | `/api/user/compare` | Compare 2â€“5 users |
+| POST | `/api/user/compare` | Compare 2—“5 users |
 
 ### System
 
@@ -231,7 +231,7 @@ pipeline, persists the report to disk, and returns it. See
 { "url": "https://github.com/psf/requests" }
 ```
 
-The URL must match `^https?://(?:www\.)?github\.com/[^/]+/[^/]+` â€” enforced
+The URL must match `^https?://(?:www\.)?github\.com/[^/]+/[^/]+` —” enforced
 inside the request model; violations return **422**.
 
 **Response** `200`
@@ -270,7 +270,7 @@ stored report.
 **Response** `200`
 
 ```json
-{ "report": { "â€¦full reportâ€¦" }, "refreshed": true }
+{ "report": { "—full report—" }, "refreshed": true }
 ```
 
 | Errors | Cause |
@@ -291,7 +291,7 @@ GET /api/report/psf/requests
 
 ```json
 {
-  "report": { "â€¦full reportâ€¦" },
+  "report": { "—full report—" },
   "daysOld": 3,
   "isStale": false
 }
@@ -302,7 +302,7 @@ GET /api/report/psf/requests
 
 | Errors | Cause |
 |---:|---|
-| 404 | `Report not found` â€” no stored file for this id |
+| 404 | `Report not found` —” no stored file for this id |
 
 ### PATCH `/api/report/{repo_id}`
 
@@ -326,7 +326,7 @@ curl -X PATCH http://localhost:3000/api/report/psf/requests \
 
 ```json
 {
-  "report": { "â€¦updated reportâ€¦", "generatedAt": "<now>" },
+  "report": { "—updated report—", "generatedAt": "<now>" },
   "message": "Report updated successfully"
 }
 ```
@@ -346,8 +346,8 @@ List stored reports, newest first (by file modification time).
 
 | Param | Type | Default | Constraints |
 |---|---|---|---|
-| `limit` | int | 50 | â‰¤ 100 |
-| `offset` | int | 0 | â‰¥ 0 |
+| `limit` | int | 50 | ‰¤ 100 |
+| `offset` | int | 0 | ‰¥ 0 |
 
 **Response** `200`
 
@@ -358,7 +358,7 @@ List stored reports, newest first (by file modification time).
       "id": "psf/requests",
       "repoName": "requests",
       "owner": "psf",
-      "summary": "A simple, yet elegant HTTP libraryâ€¦",
+      "summary": "A simple, yet elegant HTTP library—",
       "overall": 82,
       "status": "completed",
       "generatedAt": "2026-08-23T10:14:02.512000+00:00",
@@ -382,7 +382,7 @@ Search across all stored reports.
 | Param | Type | Default | Constraints |
 |---|---|---|---|
 | `q` | string | *(required)* | min length 1 |
-| `limit` | int | 20 | â‰¤ 50 |
+| `limit` | int | 20 | ‰¤ 50 |
 
 Matching is case-insensitive across repository name, owner, topics,
 description, the first 500 chars of summary, and tech-stack entries
@@ -400,7 +400,7 @@ overall score, descending.
       "owner": "psf",
       "description": "A simple, yet elegant HTTP library.",
       "score": 82,
-      "summary": "A simple, yet elegant HTTP libraryâ€¦",
+      "summary": "A simple, yet elegant HTTP library—",
       "generatedAt": "2026-08-23T10:14:02.512000+00:00",
       "daysOld": 0,
       "isStale": false
@@ -410,11 +410,11 @@ overall score, descending.
 }
 ```
 
-(`description` â‰¤ 150 chars, `summary` â‰¤ 200 chars.)
+(`description` ‰¤ 150 chars, `summary` ‰¤ 200 chars.)
 
 ### POST `/api/compare`
 
-Analyze or collect 2â€“5 repositories in one call with cache-aware logic.
+Analyze or collect 2—“5 repositories in one call with cache-aware logic.
 
 **Request body**
 
@@ -441,13 +441,13 @@ flowchart TD
     H -- no --> J["error entry: {repoUrl, error}"]
 ```
 
-- Fresh cached reports (< 7 days) are returned directly â€” **no GitHub calls**.
+- Fresh cached reports (< 7 days) are returned directly —” **no GitHub calls**.
 - Stale/missing reports are fetched and analyzed; if an older copy existed, the
   new report gains:
 
 ```json
 "_previousReport": {
-  "generatedAt": "â€¦", "daysOld": 12,
+  "generatedAt": "—", "daysOld": 12,
   "overall": 78, "codeQuality": 71, "documentation": 85
 }
 ```
@@ -460,10 +460,10 @@ flowchart TD
 **Response** `200`
 
 ```json
-{ "reports": [ { "â€¦report or error entryâ€¦" } ], "count": 2 }
+{ "reports": [ { "—report or error entry—" } ], "count": 2 }
 ```
 
-Note: the endpoint itself does not fail on individual URL errors â€” partial
+Note: the endpoint itself does not fail on individual URL errors —” partial
 results are normal. Only structural problems fail:
 
 | Errors | Cause |
@@ -505,10 +505,10 @@ List all registered analysis engines.
 ```json
 {
   "engines": [
-    { "name": "architecture", "description": "â€¦", "version": "1.0.0" },
-    { "name": "security", "description": "â€¦", "version": "1.0.0" },
-    { "name": "git_intelligence", "description": "â€¦", "version": "1.0.0" },
-    { "name": "dependency", "description": "â€¦", "version": "1.0.0" }
+    { "name": "architecture", "description": "—", "version": "1.0.0" },
+    { "name": "security", "description": "—", "version": "1.0.0" },
+    { "name": "git_intelligence", "description": "—", "version": "1.0.0" },
+    { "name": "dependency", "description": "—", "version": "1.0.0" }
   ]
 }
 ```
@@ -517,7 +517,7 @@ List all registered analysis engines.
 
 Run a single engine against a repository without the full pipeline.
 
-**Request body** â€” same shape as `/api/analyze`:
+**Request body** —” same shape as `/api/analyze`:
 
 ```json
 { "url": "https://github.com/psf/requests" }
@@ -526,7 +526,7 @@ Run a single engine against a repository without the full pipeline.
 **Response** `200`
 
 ```json
-{ "engine": { "score": 95, "findings": ["â€¦"], "stats": { } } }
+{ "engine": { "score": 95, "findings": ["—"], "stats": { } } }
 ```
 
 Engine result shape varies per engine; every engine returns at least
@@ -534,11 +534,11 @@ Engine result shape varies per engine; every engine returns at least
 
 | Errors | Cause |
 |---:|---|
-| 404 | `Engine "<name>" not found` â€” unknown engine name |
+| 404 | `Engine "<name>" not found` —” unknown engine name |
 | 422 | Invalid URL |
 | 500 | GitHub fetch failure |
 
-Caveat: this path passes only dependency manifests as `fileContents` â€” unlike
+Caveat: this path passes only dependency manifests as `fileContents` —” unlike
 the full pipeline it does **not** include `README.md`, so security-engine
 results can differ from a full analysis.
 
@@ -569,7 +569,7 @@ Behavior:
 ```json
 {
   "training": { "steps": 640, "avgLoss": 0.043 },
-  "stats": { "â€¦same shape as /api/stats.reinforcementLearningâ€¦" },
+  "stats": { "—same shape as /api/stats.reinforcementLearning—" },
   "experiences": 812
 }
 ```
@@ -598,7 +598,7 @@ Compact counters for dashboards.
 
 ### POST `/api/train/feedback`
 
-Submit a user quality rating (1â€“5 stars) as a reinforcement signal.
+Submit a user quality rating (1—“5 stars) as a reinforcement signal.
 
 > **Heads-up:** this endpoint re-fetches and fully re-analyzes the repository
 > (consuming GitHub API quota) in order to rebuild the RL state.
@@ -609,8 +609,8 @@ Submit a user quality rating (1â€“5 stars) as a reinforcement signal.
 { "rating": 5, "repoUrl": "https://github.com/psf/requests" }
 ```
 
-The rating is converted into a reward: `(rating âˆ’ 3) / 2`, so 5 â†’ +1 and
-1 â†’ âˆ’1. An action is selected with exploration Îµ = 0.3, the experience is
+The rating is converted into a reward: `(rating ˆ’ 3) / 2`, so 5 →’ +1 and
+1 →’ ˆ’1. An action is selected with exploration Îµ = 0.3, the experience is
 stored, and the Q-table persists immediately.
 
 **Response** `200`
@@ -621,7 +621,7 @@ stored, and the Q-table persists immediately.
 
 | Errors | Cause |
 |---:|---|
-| 400 | `rating` outside 1â€“5 |
+| 400 | `rating` outside 1—“5 |
 | 500 | Repo fetch/analysis failed |
 
 ---
@@ -650,10 +650,10 @@ against `^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$`; violations produce 422.
     "username": "torvalds",
     "overall": 91,
     "level": "S",
-    "scores": { "â€¦six dimension scoresâ€¦" },
-    "summary": "â€¦",
-    "suggestions": ["â€¦"],
-    "topRepos": ["â€¦"]
+    "scores": { "—six dimension scores—" },
+    "summary": "—",
+    "suggestions": ["—"],
+    "topRepos": ["—"]
   }
 }
 ```
@@ -674,7 +674,7 @@ Fetch a previously stored user report.
 GET /api/user/torvalds
 ```
 
-**Response** `200` â€” `{ "report": { â€¦ } }`
+**Response** `200` —” `{ "report": { — } }`
 
 | Errors | Cause |
 |---:|---|
@@ -693,7 +693,7 @@ Re-fetch and re-analyze a profile, overwriting the stored report.
 **Response** `200`
 
 ```json
-{ "report": { â€¦ }, "refreshed": true }
+{ "report": { — }, "refreshed": true }
 ```
 
 | Errors | Cause |
@@ -705,7 +705,7 @@ Re-fetch and re-analyze a profile, overwriting the stored report.
 
 List analyzed profiles, newest first.
 
-**Query parameters**: `limit` (default 50, â‰¤ 100), `offset` (default 0, â‰¥ 0).
+**Query parameters**: `limit` (default 50, ‰¤ 100), `offset` (default 0, ‰¥ 0).
 
 **Response** `200`
 
@@ -731,8 +731,8 @@ List analyzed profiles, newest first.
 
 ### POST `/api/user/compare`
 
-Compare 2â€“5 profiles. Unlike repository compare there is **no fresh-cache
-short-circuit** â€” every username is fetched and re-analyzed; stored reports are
+Compare 2—“5 profiles. Unlike repository compare there is **no fresh-cache
+short-circuit** —” every username is fetched and re-analyzed; stored reports are
 used only as a fallback when fetching fails.
 
 **Request body**
@@ -749,7 +749,7 @@ Per-user failure fallback mirrors repo compare:
 **Response** `200`
 
 ```json
-{ "reports": [ { â€¦report or error entryâ€¦ } ], "count": 2 }
+{ "reports": [ { —report or error entry— } ], "count": 2 }
 ```
 
 | Errors | Cause |
@@ -785,7 +785,7 @@ If `SELECT 1` fails against the SQLite database:
 { "status": "degraded", "version": "2.0.0", "database": "error" }
 ```
 
-(Still HTTP 200 â€” check the body, not the status code.)
+(Still HTTP 200 —” check the body, not the status code.)
 
 ### GET `/favicon.ico`
 
@@ -841,7 +841,7 @@ tables, initialized at app startup). Passwords are hashed; JWTs are issued by
 Returns the authenticated user.
 
 ```json
-{ "user": { "id": 1, "username": "alice", "email": "â€¦", "created_at": "â€¦" } }
+{ "user": { "id": 1, "username": "alice", "email": "—", "created_at": "—" } }
 ```
 
 | Errors | Cause |
@@ -855,10 +855,10 @@ All require a Bearer token; rows are scoped to the token's user id.
 
 | Method | Path | Request body | Success response |
 |---|---|---|---|
-| GET | `/api/auth/saved-repos` | â€” | `{ "repos": [ {id, repo_url, repo_name, notes, created_at} ] }` (newest first) |
+| GET | `/api/auth/saved-repos` | —” | `{ "repos": [ {id, repo_url, repo_name, notes, created_at} ] }` (newest first) |
 | POST | `/api/auth/saved-repos` | `{repoUrl, repoName?, notes?}` | `{ "id": 3, "message": "Repo saved" }` |
 | PATCH | `/api/auth/saved-repos/{repo_id}` | `{repoName?, notes?}` | `{ "message": "Repo updated" }` |
-| DELETE | `/api/auth/saved-repos/{repo_id}` | â€” | `{ "message": "Repo removed" }` |
+| DELETE | `/api/auth/saved-repos/{repo_id}` | —” | `{ "message": "Repo removed" }` |
 
 PATCH/DELETE return **404** (`Repo not found`) when the id doesn't belong to
 the caller or doesn't exist.
@@ -895,7 +895,7 @@ Produced by `analyze_repository()` and returned by `/api/analyze`,
 | `status` | string | `"completed"` |
 | `analysisSource` | string | `"github-api"`, or `"local-clone"` when stars/forks/contributors are all zero |
 | `outlierAlerts` | array \| null | Messages from outlier detection; `null` when none |
-| `advancedSignals` | object | 12 derived signals â€” see below |
+| `advancedSignals` | object | 12 derived signals —” see below |
 | `deepReadme` | object | Deep README analysis output |
 | `compiledReadme` | string | Compiled markdown variant |
 | `engineResults` | object | Per-engine results keyed by engine name |
@@ -919,22 +919,22 @@ reports in compare), `_previousReport`, `_staleWarning`.
   "dependencyHealth": 100,
   "engineComposite": 85,
   "breakdown": {
-    "codeQuality":     { "score": 55, "reason": "â€¦" },
-    "documentation":   { "score": 85, "reason": "â€¦" },
-    "maintainability": { "score": 65, "reason": "â€¦" },
-    "communityHealth": { "score": 100, "reason": "â€¦" },
-    "security":        { "score": 75, "reason": "â€¦" },
-    "complexity":      { "score": 83, "reason": "â€¦" },
-    "health":          { "score": 88, "reason": "â€¦" },
-    "architecture":    { "score": 67, "reason": "â€¦" },
-    "gitIntelligence": { "score": 80, "reason": "â€¦" },
-    "dependencyHealth":{ "score": 100, "reason": "â€¦" }
+    "codeQuality":     { "score": 55, "reason": "—" },
+    "documentation":   { "score": 85, "reason": "—" },
+    "maintainability": { "score": 65, "reason": "—" },
+    "communityHealth": { "score": 100, "reason": "—" },
+    "security":        { "score": 75, "reason": "—" },
+    "complexity":      { "score": 83, "reason": "—" },
+    "health":          { "score": 88, "reason": "—" },
+    "architecture":    { "score": 67, "reason": "—" },
+    "gitIntelligence": { "score": 80, "reason": "—" },
+    "dependencyHealth":{ "score": 100, "reason": "—" }
   }
 }
 ```
 
 Each `reason` cites concrete inputs (counts, sections, findings) behind the
-score â€” see [Scoring Â§7](Scoring#7-the-final-overall-score).
+score —” see [Scoring Â§7](Scoring#7-the-final-overall-score).
 
 #### complexity object
 
@@ -946,13 +946,13 @@ score â€” see [Scoring Â§7](Scoring#7-the-final-overall-score).
 | `languageCount` | int |
 | `hasFlatStructure` | bool (>50 or 0 root dirs) |
 | `deepestNesting` | int |
-| `overall` | int 0â€“100 |
+| `overall` | int 0—“100 |
 
 #### docsQuality object
 
 | Field | Type | Notes |
 |---|---|---|
-| `readmeScore` | int | 0â€“100, weighted README rubric (see [Scoring Â§4.3](Scoring#43-readme-score)) |
+| `readmeScore` | int | 0—“100, weighted README rubric (see [Scoring Â§4.3](Scoring#43-readme-score)) |
 | `hasReadme` | bool | |
 | `wordCount`, `headingCount` | int | |
 | `sectionCount`, `sectionCoverage` | int / object | Coverage per standard section |
@@ -971,7 +971,7 @@ score â€” see [Scoring Â§7](Scoring#7-the-final-overall-score).
 | `commitFrequencyPerWeek` | float | From sampled commit dates |
 | `hasCI`, `hasTests`, `hasDockerfile` | bool | File-tree detection |
 | `hasReleases` | bool | |
-| `overall` | int | 0â€“100 |
+| `overall` | int | 0—“100 |
 
 (Exact key availability can vary slightly with upstream data; handlers use
 `.get()` defaults everywhere.)
@@ -992,7 +992,7 @@ advanced-signals module:
 Each entry in `engineResults` has at minimum:
 
 ```json
-{ "score": 95, "findings": ["â€¦"], "engine": "security", "version": "1.0.0" }
+{ "score": 95, "findings": ["—"], "engine": "security", "version": "1.0.0" }
 ```
 
 Engine-specific extras: `stats` blocks (e.g., git intelligence reports total
@@ -1011,26 +1011,26 @@ and `/api/user/compare` entries.
 | `name`, `bio`, `location`, `company`, `blog` | string |
 | `createdAt` | string (account age input) |
 | `publicRepos`, `followers`, `following` | int |
-| `overall` | int 0â€“100 |
-| `level` | string â€” see band table below |
+| `overall` | int 0—“100 |
+| `level` | string —” see band table below |
 | `scores` | object: `profile`, `activity`, `impact`, `codeQuality`, `community`, `diversity` |
-| `scoreDetails` | object â€” per-dimension explanations |
+| `scoreDetails` | object —” per-dimension explanations |
 | `suggestions` | string[] |
 | `summary` | string |
 | `generatedAt` | string ISO-8601 |
-| `topRepos` | array â€” highest-scoring owned repos |
+| `topRepos` | array —” highest-scoring owned repos |
 
 **Level bands**
 
-| Level | overall â‰¥ |
+| Level | overall ‰¥ |
 |---|---:|
 | S | 90 |
 | A+ | 80 |
 | A | 70 |
-| Aâˆ’ | 60 |
+| Aˆ’ | 60 |
 | B+ | 50 |
 | B | 40 |
-| Bâˆ’ | 30 |
+| Bˆ’ | 30 |
 | C+ | 20 |
 | C | 10 |
 | D | *(else)* |
@@ -1067,9 +1067,9 @@ sequenceDiagram
     participant D as Stored reports
 
     C->>API: POST /api/compare {urls: [a, b]}
-    API->>D: load a â†’ fresh (<7d)?
-    D-->>API: cached â†’ return as-is
-    API->>D: load b â†’ stale
+    API->>D: load a →’ fresh (<7d)?
+    D-->>API: cached →’ return as-is
+    API->>D: load b →’ stale
     API->>API: fetch + analyze b
     Note over API: attaches _previousReport<br>from stale copy
     API-->>C: 200 {reports, count}
@@ -1086,10 +1086,10 @@ sequenceDiagram
 
     C->>API: {rating: 5, repoUrl}
     API->>GH: re-fetch repository
-    API->>API: re-analyze â†’ build state
+    API->>API: re-analyze →’ build state
     API->>RL: select_action(state, Îµ=0.3)
-    API->>RL: ingest_user_feedback((5âˆ’3)/2 = +1)
-    RL->>RL: Q(s,a) += Î±(r + Î³ maxQ(sâ€²) âˆ’ Q(s,a))
+    API->>RL: ingest_user_feedback((5ˆ’3)/2 = +1)
+    RL->>RL: Q(s,a) += Î±(r + Î³ maxQ(s—²) ˆ’ Q(s,a))
     RL->>RL: persist qtable-latest.json
     API-->>C: {message, rating}
 ```
@@ -1196,7 +1196,7 @@ def compare(urls: list[str]) -> list[dict]:
 
 if __name__ == "__main__":
     report = analyze("https://github.com/pallets/flask")
-    print(report["repoName"], "â†’", report["qualityScores"]["overall"])
+    print(report["repoName"], "→’", report["qualityScores"]["overall"])
 ```
 
 ### Rate-limit-aware polling pattern
@@ -1220,7 +1220,7 @@ def wait_for_fresh_report(base, owner, name, max_age_days=1):
 ---
 
 *Generated from source inspection of `backend/main.py`, `backend/api/routes.py`,
-`backend/api/user_routes.py`, and `backend/api/auth_routes.py` â€” backend v2.0.0.*
+`backend/api/user_routes.py`, and `backend/api/auth_routes.py` —” backend v2.0.0.*
 
 
 
