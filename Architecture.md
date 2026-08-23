@@ -1,7 +1,7 @@
-# Architecture
+﻿# Architecture
 
 This page is the complete technical map of the **AI GitHub Repository Analyzer**: every
-layer, module, data flow, and design decision — from the HTTP request that hits the API
+layer, module, data flow, and design decision â€” from the HTTP request that hits the API
 to the JSON report persisted on disk.
 
 ---
@@ -34,32 +34,32 @@ uvicorn backend.main:app --host 0.0.0.0 --port 3000
 
 There are three cooperating subsystems:
 
-1. **Web tier** — FastAPI app (`backend/main.py`) exposing REST endpoints, static files,
+1. **Web tier** â€” FastAPI app (`backend/main.py`) exposing REST endpoints, static files,
    and cross-cutting middleware (CORS, rate limiting, security headers).
-2. **Analysis core** — the orchestrator (`services/analyzer.py`) which fetches repository
+2. **Analysis core** â€” the orchestrator (`services/analyzer.py`) which fetches repository
    data from GitHub, runs the intelligence layer (`models/*`), and executes four
    registered engines (`engines/*`).
-3. **Persistence** — plain JSON report files under `data/results/`, a small SQLite
+3. **Persistence** â€” plain JSON report files under `data/results/`, a small SQLite
    database for users/auth, and Q-table checkpoints under `data/checkpoints/`.
 
 ### Context diagram
 
 ```mermaid
 flowchart LR
-    User["User<br/>browser or CLI"]
-    App["Analyzer app<br/>FastAPI :3000"]
+    User["User<br>browser or CLI"]
+    App["Analyzer app<br>FastAPI :3000"]
     GH["GitHub REST API"]
-    FS["Local filesystem<br/>JSON reports, SQLite, checkpoints"]
+    FS["Local filesystem<br>JSON reports, SQLite, checkpoints"]
 
     User -->|"POST /api/analyze"| App
     User -->|"GET reports, search, auth"| App
-    App -->|"metadata, tree,<br/>readme, commits"| GH
+    App -->|"metadata, tree,<br>readme, commits"| GH
     GH -->|"JSON responses"| App
-    App -->|"reports, users,<br/>Q-tables"| FS
+    App -->|"reports, users,<br>Q-tables"| FS
 ```
 
 **Boundary rule:** nothing outside the process is required. GitHub is the only external
-dependency, and even that degrades gracefully — cached reports and neutral scores keep
+dependency, and even that degrades gracefully â€” cached reports and neutral scores keep
 the system usable when rate limits or network failures strike.
 
 ---
@@ -68,7 +68,7 @@ the system usable when rate limits or network failures strike.
 
 | Principle | How it shows up in code |
 |-----------|--------------------------|
-| Determinism | All scoring is threshold/rule-based (`quality_scorer.py`, engines). Same input snapshot → same output. |
+| Determinism | All scoring is threshold/rule-based (`quality_scorer.py`, engines). Same input snapshot â†’ same output. |
 | Local-first | Default provider `localai` runs in-process; no API keys needed to start. |
 | Fault isolation | Engines run inside per-engine try/except in `run_all()`; pipeline components are wrapped by the self-healing layer. |
 | Graceful degradation | Missing data yields neutral scores (e.g., Git Intelligence returns 50 with no commit data), never exceptions. |
@@ -85,32 +85,32 @@ the system usable when rate limits or network failures strike.
 ```mermaid
 flowchart TB
     subgraph L1["Presentation layer"]
-        FE["frontend/index.html<br/>vanilla JS single page"]
+        FE["frontend/index.html<br>vanilla JS single page"]
         STATIC["StaticFiles mount /static"]
     end
 
     subgraph L2["Application layer - main.py"]
-        MW["Middleware chain:<br/>slowapi limiter, CORS, security headers"]
-        RT["Routers:<br/>routes, auth_routes, user_routes"]
-        EH["Exception handlers:<br/>HTTPException passthrough, global 500"]
+        MW["Middleware chain:<br>slowapi limiter, CORS, security headers"]
+        RT["Routers:<br>routes, auth_routes, user_routes"]
+        EH["Exception handlers:<br>HTTPException passthrough, global 500"]
     end
 
     subgraph L3["Service layer"]
-        ANA["services/analyzer.py<br/>orchestration + persistence"]
-        GHC["services/github.py<br/>cache, retry, backup token"]
+        ANA["services/analyzer.py<br>orchestration + persistence"]
+        GHC["services/github.py<br>cache, retry, backup token"]
     end
 
     subgraph L4["Intelligence layer - models"]
         LAI["local_ai.py provider"]
-        MODS["summarizer, technologies,<br/>smell_detector, advanced_signals,<br/>deep_readme, md_compiler"]
+        MODS["summarizer, technologies,<br>smell_detector, advanced_signals,<br>deep_readme, md_compiler"]
         QS["quality_scorer.py"]
         RL["reinforcement.py"]
         SHL["self_healing.py"]
     end
 
     subgraph L5["Engine layer"]
-        REG["engines/__init__.py<br/>base class + registry"]
-        ENG["architecture, security,<br/>git_intelligence, dependency"]
+        REG["engines/__init__.py<br>base class + registry"]
+        ENG["architecture, security,<br>git_intelligence, dependency"]
     end
 
     subgraph L6["Data layer"]
@@ -137,7 +137,7 @@ flowchart TB
     SHL --> LOGS
 ```
 
-### `main.py` — application entry point
+### `main.py` â€” application entry point
 
 `backend/main.py` (~120 lines) wires everything together:
 
@@ -147,16 +147,16 @@ flowchart TB
 | Rate limiting | `slowapi.Limiter` keyed on remote IP; a custom `RateLimitExceeded` handler returns clean JSON `429` instead of an HTML error page |
 | CORS | `CORSMiddleware` restricted to `CORS_ORIGINS` from config (default `localhost:3000`); explicit allow-list of methods (`GET`, `POST`, `PATCH`, `DELETE`, `OPTIONS`) and headers (`Authorization`, `Content-Type`) |
 | Security headers | HTTP middleware adds `X-Content-Type-Options`, `X-Frame-Options: DENY`, `X-XSS-Protection`, `Referrer-Policy`, and a strict `Content-Security-Policy` to **every** response |
-| Error handling | Global exception handler passes `HTTPException` details through verbatim but masks all other failures as generic `500 {"detail": "Internal server error"}` — full stacks go to logs only |
-| Routers | `/api` → `routes.py`, `/api/auth` → `auth_routes.py`, `/api` → `user_routes.py` |
+| Error handling | Global exception handler passes `HTTPException` details through verbatim but masks all other failures as generic `500 {"detail": "Internal server error"}` â€” full stacks go to logs only |
+| Routers | `/api` â†’ `routes.py`, `/api/auth` â†’ `auth_routes.py`, `/api` â†’ `user_routes.py` |
 | Health | `GET /health` pings SQLite (`SELECT 1`) and reports `ok` or `degraded` with version info |
 | Static | `/` serves `frontend/index.html`, `/static` mounts the whole `frontend/` directory, `/favicon.ico` returns the icon or `204` |
 
-**Middleware order matters:** requests pass through slowapi → CORS → security headers →
+**Middleware order matters:** requests pass through slowapi â†’ CORS â†’ security headers â†’
 router. Responses pick up security headers on the way out regardless of route outcome,
 including errors.
 
-### `config.py` — configuration surface
+### `config.py` â€” configuration surface
 
 A tiny import-time module that resolves all environment-dependent behavior once:
 
@@ -183,7 +183,7 @@ never fails on missing folders. Logging is configured globally here too.
 | `user_routes.py` | `/api` | profile and preference endpoints |
 
 Request bodies are validated with inline Pydantic models (`AnalyzeRequest`,
-`FeedbackRequest`, `TrainRequest`). Responses are plain dicts — deliberately untyped so
+`FeedbackRequest`, `TrainRequest`). Responses are plain dicts â€” deliberately untyped so
 the report structure can evolve without breaking clients mid-flight.
 
 ---
@@ -209,9 +209,9 @@ sequenceDiagram
     G-->>A: repo dict
     A->>A: outlier checks, README truncation 20KB
     A->>AI: analyze ai_input
-    AI->>AI: summary, techStack, smells,<br/>qualityScores via self-healing wrapper
+    AI->>AI: summary, techStack, smells,<br>qualityScores via self-healing wrapper
     AI-->>A: ai_result
-    A->>A: complexity, docsQuality, health,<br/>advanced signals
+    A->>A: complexity, docsQuality, health,<br>advanced signals
     A->>E: run_all engine_enriched
     E-->>A: per-engine score + findings
     A->>A: composite overall formula
@@ -226,18 +226,18 @@ sequenceDiagram
 flowchart LR
     subgraph FETCH["1. Fetch"]
         F1["Parse owner/repo from URL"]
-        F2["Parallel GitHub calls<br/>metadata, languages, tree,<br/>readme, contributors"]
-        F3["Cache write + retry<br/>with backup token"]
+        F2["Parallel GitHub calls<br>metadata, languages, tree,<br>readme, contributors"]
+        F3["Cache write + retry<br>with backup token"]
     end
 
     subgraph PREPARE["2. Prepare"]
-        P1["Outlier detection:<br/>10k+ files, empty repo, huge README"]
-        P2["Truncate README to 20KB<br/>for AI input"]
+        P1["Outlier detection:<br>10k+ files, empty repo, huge README"]
+        P2["Truncate README to 20KB<br>for AI input"]
         P3["Count FIXME/TODO in README"]
     end
 
     subgraph ANALYZE["3. Analyze"]
-        A1["LocalAIProvider.analyze<br/>9 components with healing"]
+        A1["LocalAIProvider.analyze<br>9 components with healing"]
         A2["_compute_complexity"]
         A3["_compute_docs_quality"]
         A4["_compute_health"]
@@ -245,10 +245,10 @@ flowchart LR
     end
 
     subgraph SCORE["4. Score"]
-        S1["code_composite<br/>0.35 code + 0.25 complexity<br/>+ 0.20 health + 0.20 maintainability"]
-        S2["corrected_overall<br/>readme x rw + composite x cw"]
-        S3["engine_composite<br/>arch .30 + sec .25 + git .20 + dep .25"]
-        S4["final = corrected x 0.70<br/>+ engine x 0.30"]
+        S1["code_composite<br>0.35 code + 0.25 complexity<br>+ 0.20 health + 0.20 maintainability"]
+        S2["corrected_overall<br>readme x rw + composite x cw"]
+        S3["engine_composite<br>arch .30 + sec .25 + git .20 + dep .25"]
+        S4["final = corrected x 0.70<br>+ engine x 0.30"]
     end
 
     subgraph SAVE["5. Persist"]
@@ -261,18 +261,18 @@ flowchart LR
 
 Stage details:
 
-- **Fetch** — `fetch_repo_info()` makes 5+ GitHub API calls (repo metadata, languages,
+- **Fetch** â€” `fetch_repo_info()` makes 5+ GitHub API calls (repo metadata, languages,
   git tree with `recursive=1`, readme, contributors). Responses are cached; a backup
   token takes over when the primary is rate-limited.
-- **Prepare** — the orchestrator guards against pathological inputs before any scoring:
+- **Prepare** â€” the orchestrator guards against pathological inputs before any scoring:
   repos over 10,000 files and READMEs over 50KB raise `outlierAlerts`; the README sent
   to the AI layer is capped at 20KB with a visible truncation marker.
-- **Analyze** — the intelligence layer runs nine components; four metric computers run
+- **Analyze** â€” the intelligence layer runs nine components; four metric computers run
   directly in the orchestrator (`_compute_complexity`, `_compute_docs_quality`,
   `_compute_health`, advanced signals).
-- **Score** — three weighted composites merge into `final_overall` (formulas in
+- **Score** â€” three weighted composites merge into `final_overall` (formulas in
   [Score Assembly](#score-assembly)).
-- **Persist** — the full report is written to `data/results/{owner}-{repo}.json`;
+- **Persist** â€” the full report is written to `data/results/{owner}-{repo}.json`;
   subsequent loads attach `_freshness` metadata computed by the self-healing layer.
 
 ---
@@ -319,7 +319,7 @@ def run_all(repo): ...         # score every engine with error isolation
 
 The four engines are imported at the bottom of `engines/__init__.py`, which triggers
 their module-level `register(...)` calls. `run_all()` wraps **each** engine in its own
-try/except — a failing engine contributes `{score: 0, findings: [error]}` instead of
+try/except â€” a failing engine contributes `{score: 0, findings: [error]}` instead of
 breaking the report. This is the fault-isolation backbone of the scoring pipeline.
 
 ```mermaid
@@ -401,13 +401,13 @@ utilities never crash on representation mismatches.
   ratio, short-message ratio.
 - Reports branch count and default branch from the `branches` input.
 - Returns a neutral score of 50 ("No commit data available") when the commits list is
-  empty — degradation, not failure. The GitHub client is expected to supply up to ~200
+  empty â€” degradation, not failure. The GitHub client is expected to supply up to ~200
   recent commits plus branch metadata to make this dimension meaningful.
 
 #### DependencyEngine
 
 - `_detect_ecosystems()` matches filenames against `ECOSYSTEM_PATTERNS` (npm, pip,
-  poetry, cargo, go, gem, composer, nuget, …) using suffix matching.
+  poetry, cargo, go, gem, composer, nuget, â€¦) using suffix matching.
 - `_compute_dep_health()` checks lockfile presence, dependency counts, and manifest
   completeness across ecosystems.
 - Details expose `totalDependencies` and `ecosystemCount` used in report reasons.
@@ -416,7 +416,7 @@ utilities never crash on representation mismatches.
 
 ## AI/ML Pipeline
 
-### LocalAIProvider — the in-process "model"
+### LocalAIProvider â€” the in-process "model"
 
 `backend/models/local_ai.py` defines `LocalAIProvider`, the default AI provider. It is a
 **deterministic orchestrator** of nine specialized components, each wrapped by the
@@ -424,7 +424,7 @@ self-healing layer:
 
 ```mermaid
 flowchart TB
-    IN["ai_input<br/>readme, languages, fileTree,<br/>dependencyFiles, topics, stats"]
+    IN["ai_input<br>readme, languages, fileTree,<br>dependencyFiles, topics, stats"]
 
     subgraph HEAL["self-healing wrapper _run_with_healing"]
         H1["circuit check"]
@@ -434,20 +434,20 @@ flowchart TB
     end
 
     subgraph COMPONENTS["Nine components"]
-        C1["generate_summary<br/>TextRank extractive"]
-        C2["detect_technologies<br/>147+ patterns"]
-        C3["analyze_architecture<br/>tree signature analysis"]
-        C4["detect_code_smells<br/>rule checks"]
-        C5["_generate_suggestions<br/>prioritized fixes"]
+        C1["generate_summary<br>TextRank extractive"]
+        C2["detect_technologies<br>147+ patterns"]
+        C3["analyze_architecture<br>tree signature analysis"]
+        C4["detect_code_smells<br>rule checks"]
+        C5["_generate_suggestions<br>prioritized fixes"]
         C6["onboarding guide generation"]
-        C7["_score_quality<br/>weighted scoring + RL"]
-        C8["analyze_readme_deep<br/>20-level section quality"]
-        C9["compile_markdown<br/>sanitized HTML"]
+        C7["_score_quality<br>weighted scoring + RL"]
+        C8["analyze_readme_deep<br>20-level section quality"]
+        C9["compile_markdown<br>sanitized HTML"]
     end
 
-    RLX["ReinforcementLearner<br/>post-score update"]
+    RLX["ReinforcementLearner<br>post-score update"]
 
-    OUT["ai_result dict:<br/>summary, techStack, architecture,<br/>codeSmells, suggestions,<br/>onboardingGuide, qualityScores,<br/>deepReadme, compiledReadme"]
+    OUT["ai_result dict:<br>summary, techStack, architecture,<br>codeSmells, suggestions,<br>onboardingGuide, qualityScores,<br>deepReadme, compiledReadme"]
 
     IN --> HEAL
     HEAL --> C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8 & C9
@@ -462,7 +462,7 @@ Key behaviors:
 - Every component call goes through `_run_with_healing(component, fn)`:
   1. If the circuit for that component is tripped, return the registered **default**.
   2. Execute; validate against the adapted strategy.
-  3. On invalid output: record failure → heal → optionally retry once; keep whichever
+  3. On invalid output: record failure â†’ heal â†’ optionally retry once; keep whichever
      result validates (or has higher confidence).
   4. Successful validation resets the circuit.
 - After scoring, the reinforcement learner observes the outcome and updates its Q-table
@@ -488,11 +488,11 @@ The weighted total is exposed through `compute_quality_scores()`; a companion
 
 ```mermaid
 flowchart LR
-    S["State<br/>quantize_state repo features"] --> A["Action<br/>select strategy variant<br/>epsilon-greedy"]
-    A --> E["Environment<br/>scoring pipeline runs"]
-    E --> R["Reward<br/>compute_reward from<br/>score coherence"]
-    R --> U["Update Q-table<br/>Q s,a += alpha r + gamma max - Q"]
-    U --> P[("Checkpoint<br/>data/checkpoints")]
+    S["State<br>quantize_state repo features"] --> A["Action<br>select strategy variant<br>epsilon-greedy"]
+    A --> E["Environment<br>scoring pipeline runs"]
+    E --> R["Reward<br>compute_reward from<br>score coherence"]
+    R --> U["Update Q-table<br>Q s,a += alpha r + gamma max - Q"]
+    U --> P[("Checkpoint<br>data/checkpoints")]
     P --> S
 ```
 
@@ -501,7 +501,7 @@ flowchart LR
 - The learner is a process-wide singleton (`reinforcement_learner`) shared by the
   provider and training scripts.
 - `workers/compact_train.py` replays stored reports offline to pre-train the table.
-- Disabling RL (`use_rl=False`) leaves fixed weights untouched — full determinism mode.
+- Disabling RL (`use_rl=False`) leaves fixed weights untouched â€” full determinism mode.
 
 ### Self-healing layer
 
@@ -589,7 +589,7 @@ final_overall = round(corrected_overall * 0.70 + engine_composite * 0.30)
 | Open Source Framework | 0.35 | 0.65 |
 | *(default)* | 0.25 | 0.75 |
 
-This is the single place repo-type weighting is applied to the final number — a docs
+This is the single place repo-type weighting is applied to the final number â€” a docs
 site is judged mostly on its writing; a library mostly on its code.
 
 ### Report schema (top level)
@@ -612,19 +612,19 @@ site is judged mostly on its writing; a library mostly on its code.
 
 ## Frontend Architecture
 
-A single `frontend/index.html` with inline CSS/JS — **no framework, no build step**:
+A single `frontend/index.html` with inline CSS/JS â€” **no framework, no build step**:
 
 - One page, tab-based navigation (Analyze, Compare, Reports, Search, Auth).
 - Fetches against `/api/*`; renders report JSON into cards, tables, and a file-tree view.
 - Served by FastAPI itself: `/` returns `index.html`, `/static` serves assets.
 - CSP allows only self-hosted scripts/styles plus inline (the app's own), images from
-  self/data/https, fonts from self/data — no third-party JS ever loads.
+  self/data/https, fonts from self/data â€” no third-party JS ever loads.
 
 ```mermaid
 flowchart LR
-    TABS["Tab system<br/>Analyze - Compare - Reports - Search - Auth"] --> APIJS["fetch layer<br/>/api endpoints"]
-    APIJS --> RENDER["Renderers<br/>scores, tree, smells, suggestions"]
-    RENDER --> STATE["Local state<br/>current report, history"]
+    TABS["Tab system<br>Analyze - Compare - Reports - Search - Auth"] --> APIJS["fetch layer<br>/api endpoints"]
+    APIJS --> RENDER["Renderers<br>scores, tree, smells, suggestions"]
+    RENDER --> STATE["Local state<br>current report, history"]
 ```
 
 ---
@@ -635,12 +635,12 @@ flowchart LR
 flowchart TB
     DATA["data/"]
 
-    DATA --> RES["results/<br/>owner-repo.json reports"]
-    DATA --> CK["checkpoints/<br/>RL Q-tables"]
-    DATA --> TR["training/<br/>training datasets"]
-    DATA --> LG["logs/<br/>self-healing error log"]
+    DATA --> RES["results/<br>owner-repo.json reports"]
+    DATA --> CK["checkpoints/<br>RL Q-tables"]
+    DATA --> TR["training/<br>training datasets"]
+    DATA --> LG["logs/<br>self-healing error log"]
 
-    DB[("SQLite<br/>backend.db")]
+    DB[("SQLite<br>backend.db")]
 
     RES --> R1["Written by _save_report on every analysis"]
     RES --> R2["Read by load_report / list_reports / search_reports"]
@@ -685,11 +685,11 @@ CSS/JS; everything still originates from the same host.
 
 ```mermaid
 flowchart LR
-    REQ["Incoming request"] --> RL["slowapi limiter<br/>per IP"]
+    REQ["Incoming request"] --> RL["slowapi limiter<br>per IP"]
     RL -->|over limit| R429["429 JSON"]
     RL --> CORS["CORS check"]
     CORS -->|disallowed| BLOCK["blocked by browser"]
-    CORS --> AUTHN["JWT verify<br/>auth + user routes"]
+    CORS --> AUTHN["JWT verify<br>auth + user routes"]
     AUTHN -->|invalid| R401["401"]
     AUTHN --> HANDLER["Route handler"]
     HANDLER --> VAL["Pydantic validation"]
@@ -711,7 +711,7 @@ Quick index of every backend module and its responsibility:
 | `api/auth_routes.py` | Registration, login, JWT issuance, saved-repo persistence |
 | `api/user_routes.py` | Profile/preferences endpoints |
 | `services/github.py` | Async GitHub client: caching, retries, backup-token failover |
-| `services/analyzer.py` | Orchestration: prepare → AI → metrics → engines → composite → save/load/search |
+| `services/analyzer.py` | Orchestration: prepare â†’ AI â†’ metrics â†’ engines â†’ composite â†’ save/load/search |
 | `engines/__init__.py` | Engine base class, registry, `run_all`, polymorphic `flatten_tree` |
 | `models/local_ai.py` | Provider facade over nine components; healing wrapper; RL trigger |
 | `models/quality_scorer.py` | Weighted dimension scoring; reward computation |
@@ -723,7 +723,7 @@ Quick index of every backend module and its responsibility:
 | `models/smell_detector.py` | Rule-based code smells incl. secret patterns |
 | `models/readme_processor.py` | README cleaning/extraction |
 | `models/deep_readme.py` | 20-level section quality analysis |
-| `models/md_compiler.py` | Markdown → sanitized HTML |
+| `models/md_compiler.py` | Markdown â†’ sanitized HTML |
 | `models/onboarding.py` | Generated getting-started guide |
 | `models/advanced_signals.py` | 13 higher-order signals |
 | `models/database.py` | SQLite schema/init/access helpers |
@@ -733,16 +733,16 @@ Quick index of every backend module and its responsibility:
 
 ## Extension Points
 
-1. **New engine** — subclass `Engine`, set `name/description/version`, implement
+1. **New engine** â€” subclass `Engine`, set `name/description/version`, implement
    `analyze()`, call `register(...)`, import the module at the bottom of
    `engines/__init__.py`. It immediately joins `run_all()`. Wire its score into the
    engine composite in `analyzer.py` if it should affect `overall`.
-2. **New scoring dimension** — add evidence collection in `quality_scorer.py` or an
+2. **New scoring dimension** â€” add evidence collection in `quality_scorer.py` or an
    engine, then extend `qualityScores` assembly in the orchestrator.
-3. **New tech patterns** — append signatures to `models/knowledge.py`.
-4. **New AI provider** — implement the provider interface used by `routes.py`
+3. **New tech patterns** â€” append signatures to `models/knowledge.py`.
+4. **New AI provider** â€” implement the provider interface used by `routes.py`
    (see Gemini/Groq/OpenAI wiring) and register behind `AI_PROVIDER`.
-5. **Training data** — drop datasets under `data/training/` and extend
+5. **Training data** â€” drop datasets under `data/training/` and extend
    `workers/compact_train.py`.
 
 See [Extending](Extending) for step-by-step guides.
@@ -756,7 +756,7 @@ See [Extending](Extending) for step-by-step guides.
 | GitHub fetch | 5+ network calls per analysis | Response cache; backup token; stale-cache fallback |
 | AI pipeline | CPU-bound regex/graph work (<100ms typical for localai) | In-process; no network; circuit breakers skip broken components |
 | Engines | Tree walks over up to 10k files | Single normalized pass per engine; dict-format trees |
-| Persistence | One JSON write (~100KB–1MB) | Flat files; no indexing needed at this scale |
+| Persistence | One JSON write (~100KBâ€“1MB) | Flat files; no indexing needed at this scale |
 | Search/listing | Full scan of result files | Acceptable for hundreds of reports; mtime-sorted paging |
 
 Typical end-to-end analysis lands well under the 30-second promise; cached or local-only
