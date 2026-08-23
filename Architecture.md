@@ -516,7 +516,7 @@ stateDiagram-v2
     Retry --> FailureCount: still invalid
     FailureCount --> Closed: below threshold
     FailureCount --> Open: threshold exceeded
-    Open --> Default: serve safe default
+    Open --> SafeDefault: serve safe default
     Open --> HalfOpen: cooldown elapsed
     HalfOpen --> Closed: probe succeeds
     HalfOpen --> Open: probe fails
