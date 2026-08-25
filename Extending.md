@@ -3,7 +3,7 @@
 > This page is the developer's guide to **extending** the analyzer: adding new
 > analysis engines, API endpoints, scoring dimensions, frontend tabs, AI providers,
 > and even entirely new source-control data sources. Everything here builds on the
-> same small set of stable interfaces —” read the [architecture overview](#architecture-overview)
+> same small set of stable interfaces — read the [architecture overview](#architecture-overview)
 > first, then jump to the section you need.
 
 ---
@@ -14,14 +14,14 @@
 2. [Extension Points Map](#extension-points-map)
 3. [The Repo Data Contract](#the-repo-data-contract)
 4. [Adding a New Engine](#adding-a-new-engine)
-   - [Step 1 —” Design the dimension](#step-1--design-the-dimension)
-   - [Step 2 —” Create the engine module](#step-2--create-the-engine-module)
-   - [Step 3 —” Full example: PerformanceEngine](#step-3--full-example-performanceengine)
-   - [Step 4 —” Register the engine](#step-4--register-the-engine)
-   - [Step 5 —” Wire new data into the pipeline](#step-5--wire-new-data-into-the-pipeline)
-   - [Step 6 —” Integrate with the composite score](#step-6--integrate-with-the-composite-score)
-   - [Step 7 —” Surface results in reports and UI](#step-7--surface-results-in-reports-and-ui)
-   - [Step 8 —” Test the engine](#step-8--test-the-engine)
+   - [Step 1 — Design the dimension](#step-1--design-the-dimension)
+   - [Step 2 — Create the engine module](#step-2--create-the-engine-module)
+   - [Step 3 — Full example: PerformanceEngine](#step-3--full-example-performanceengine)
+   - [Step 4 — Register the engine](#step-4--register-the-engine)
+   - [Step 5 — Wire new data into the pipeline](#step-5--wire-new-data-into-the-pipeline)
+   - [Step 6 — Integrate with the composite score](#step-6--integrate-with-the-composite-score)
+   - [Step 7 — Surface results in reports and UI](#step-7--surface-results-in-reports-and-ui)
+   - [Step 8 — Test the engine](#step-8--test-the-engine)
 5. [Engine Interface Reference](#engine-interface-reference)
 6. [Pipeline Diagrams](#pipeline-diagrams)
    - [Engine lifecycle](#engine-lifecycle)
@@ -43,8 +43,8 @@
 
 The analyzer is a layered pipeline. Raw repository metadata flows in from a data
 source, gets normalized into a common **repo dictionary**, then fans out through two
-independent scoring paths —” an AI/heuristics path and the pluggable **engine
-registry** —” before being assembled into a single JSON report.
+independent scoring paths — an AI/heuristics path and the pluggable **engine
+registry** — before being assembled into a single JSON report.
 
 ```mermaid
 flowchart LR
@@ -113,8 +113,8 @@ time via the last lines of `backend/engines/__init__.py`.
 | Extension point | File(s) | Difficulty | Typical use case |
 |---|---|---|---|
 | **New engine** | `backend/engines/<name>.py` | Medium | Score a new dimension (performance, accessibility, licensing...) |
-| **New API endpoint** | `backend/api/routes.py` | Low—“Medium | Expose new queries or operations over HTTP |
-| **New scoring dimension** | `backend/models/quality_scorer.py` | Medium—“Hard | Add trainable weight to the RL-tuned composite |
+| **New API endpoint** | `backend/api/routes.py` | Low–Medium | Expose new queries or operations over HTTP |
+| **New scoring dimension** | `backend/models/quality_scorer.py` | Medium–Hard | Add trainable weight to the RL-tuned composite |
 | **New frontend tab** | `frontend/index.html` | Low | New visualization or user workflow |
 | **New technology patterns** | `backend/models/knowledge.py` | Easy | Teach the tech-stack detector about new tools |
 | **New code smell rule** | `backend/models/smell_detector.py` | Easy | Detect new anti-patterns |
@@ -122,7 +122,7 @@ time via the last lines of `backend/engines/__init__.py`.
 | **New data source** | new module under `backend/services/` | Hard | Support GitLab, Bitbucket, Gitea... |
 | **RL parameter** | `PARAM_DEFS` in `quality_scorer.py` | Medium | Add tunable knobs for training |
 
-All extension points are optional add-ons —” none require modifying the core loop in
+All extension points are optional add-ons — none require modifying the core loop in
 `analyzer.py` except where explicitly noted below.
 
 ---
@@ -175,7 +175,7 @@ the prerequisite for every extension. `fetch_repo_info()` produces:
 ```
 
 Two important transformations happen inside `analyze_repository()` before engines
-run —” this produces the **`engine_enriched`** dictionary that `run_all()` receives:
+run — this produces the **`engine_enriched`** dictionary that `run_all()` receives:
 
 ```python
 engine_enriched = {
@@ -197,7 +197,7 @@ Note the deliberate format changes your engine must tolerate:
 - `fileTree` arrives at engines as a **dict-of-dicts** (`{'src': {'main.py': 1234}}`),
   but the raw repo dict carries the **list-of-nodes** format. Always access trees
   through `flatten_tree()`, which accepts *both* formats.
-- `dependencyFiles` becomes a plain **list of filenames** —” file bodies moved to
+- `dependencyFiles` becomes a plain **list of filenames** — file bodies moved to
   `fileContents`.
 
 ---
@@ -209,7 +209,7 @@ This is the flagship extension. We will walk through building a complete
 tooling, caching configuration, image optimization, and performance-related CI.
 Every step generalizes to any engine you want to build.
 
-### Step 1 —” Design the dimension
+### Step 1 — Design the dimension
 
 Before writing code, answer four questions:
 
@@ -225,13 +225,13 @@ Keep the design *deterministic and offline*: engines only see what
 workflow run timings), also plan a change in `backend/services/github.py` and the
 wiring step below.
 
-### Step 2 —” Create the engine module
+### Step 2 — Create the engine module
 
 Create `backend/engines/performance.py`. Follow the structural conventions of
 `architecture.py`: module-level pattern constants, small pure helper functions,
 then the engine class, then self-registration at the bottom.
 
-### Step 3 —” Full example: PerformanceEngine
+### Step 3 — Full example: PerformanceEngine
 
 Here is the complete, working engine:
 
@@ -402,18 +402,18 @@ register(PerformanceEngine())
 
 Key design decisions worth imitating:
 
-1. **Pattern tables as module constants** —” easy to extend, easy to unit-test, easy
+1. **Pattern tables as module constants** — easy to extend, easy to unit-test, easy
    for other developers to add patterns via PR (like `ARCH_PATTERNS` and
    `SECRET_PATTERNS`).
 2. **Guard clause first**: an empty tree returns the zero-score shape immediately.
-3. **Pure helper functions** take plain lists/dicts —” trivially testable without
+3. **Pure helper functions** take plain lists/dicts — trivially testable without
    instantiating the engine.
 4. **Clamped final score** (`max(0, min(100, ...))`) so nothing escapes the
    contract range.
 5. **Findings carry actionable messages** with severity values from the existing
    vocabulary (`critical`, `high`, `medium`, `low`, `warning`, `info`).
 
-### Step 4 —” Register the engine
+### Step 4 — Register the engine
 
 Append one import line at the bottom of `backend/engines/__init__.py`, alongside the
 existing registrations:
@@ -430,13 +430,13 @@ The `register(PerformanceEngine())` call at module import time inserts it into t
 registry; from this moment `run_all()` executes it on every analysis and
 `list_engines()` reports `'performance'`.
 
-Registration keys off the class-level `name` attribute, so keep it stable —” it
+Registration keys off the class-level `name` attribute, so keep it stable — it
 becomes the key in report JSON (`engineScores.performance`) and any composite
 calculation.
 
-### Step 5 —” Wire new data into the pipeline
+### Step 5 — Wire new data into the pipeline
 
-Our example needed **no new data** —” everything derives from `fileTree` and
+Our example needed **no new data** — everything derives from `fileTree` and
 `dependencyFiles`, which are already delivered to every engine via
 `engine_enriched`.
 
@@ -445,13 +445,13 @@ timings), you must:
 
 1. Add the fetch to `fetch_repo_info()` in `backend/services/github.py`,
 2. Include it in the returned result dict (e.g., `'workflowRuns': [...]`),
-3. Confirm the key survives into `engine_enriched` —” the `{**repo, ...}` spread
+3. Confirm the key survives into `engine_enriched` — the `{**repo, ...}` spread
    forwards every key automatically, so this usually just works.
 
 Be frugal: every extra request costs rate-limit budget (60/hr unauthenticated,
 5,000/hr with a token). Prefer deriving signals from data already collected.
 
-### Step 6 —” Integrate with the composite score
+### Step 6 — Integrate with the composite score
 
 By default a newly registered engine runs in `run_all()` but does **not** affect the
 final overall score. The composite lives in `backend/services/analyzer.py`:
@@ -489,7 +489,7 @@ quality_scores = {
 > repository, which breaks historical comparisons. Discuss weight changes in an
 > issue first, and call the change out prominently in the PR and release notes.
 
-### Step 7 —” Surface results in reports and UI
+### Step 7 — Surface results in reports and UI
 
 Reports serialize whatever you put in the engine result. Results arrive in the
 report under `engineScores.<name>`:
@@ -517,7 +517,7 @@ function renderPerformanceCard(report) {
 }
 ```
 
-### Step 8 —” Test the engine
+### Step 8 — Test the engine
 
 Add cases to `tests/test_engines.py`. Cover the happy path, the empty path, and
 each finding branch:
@@ -599,7 +599,7 @@ Override `analyze()`; almost never override `score()`.
 
 | Key | Type | Meaning |
 |---|---|---|
-| `score` | int 0—“100 | The dimension score; clamped by convention, never negative |
+| `score` | int 0–100 | The dimension score; clamped by convention, never negative |
 | `maxScore` | int | Always `100` today; kept explicit for future flexibility |
 | `findings` | list of dicts | Evidence items consumed by the UI |
 | `details` | dict | Free-form structured evidence (sub-scores, matches, counts) |
@@ -741,7 +741,7 @@ flowchart TB
 
 Takeaway for extenders:
 
-- **Engines** influence only the 30% engine slice —” safe to add without disturbing
+- **Engines** influence only the 30% engine slice — safe to add without disturbing
   the AI/heuristic scoring.
 - **New scoring dimensions** (see below) live in the trainable-weight world and are
   tuned by the RL trainer.
@@ -752,15 +752,15 @@ Takeaway for extenders:
 
 ## Adding a New API Endpoint
 
-Step-by-step: we will add `GET /api/engines` —” a transparency endpoint listing every
+Step-by-step: we will add `GET /api/engines` — a transparency endpoint listing every
 registered engine with its description and version.
 
-### Step 1 —” Choose the domain file
+### Step 1 — Choose the domain file
 
 Analysis-domain endpoints belong in `backend/api/routes.py`; authentication-domain
 endpoints in `backend/api/auth_routes.py`. Ours is analysis-domain.
 
-### Step 2 —” Write the handler
+### Step 2 — Write the handler
 
 Append to `backend/api/routes.py`:
 
@@ -787,7 +787,7 @@ Notes:
   like every sibling endpoint.
 - The import goes at module top alongside existing imports (ruff enforces order).
 
-### Step 3 —” Validate inputs (for endpoints that take them)
+### Step 3 — Validate inputs (for endpoints that take them)
 
 If your endpoint accepts a body, define a Pydantic model next to its siblings at
 the top of the file:
@@ -808,7 +808,7 @@ For query parameters, use bounds like the existing handlers:
 limit: int = Query(20, le=50)
 ```
 
-### Step 4 —” Map errors to status codes
+### Step 4 — Map errors to status codes
 
 Follow the house pattern exactly:
 
@@ -828,7 +828,7 @@ except Exception as e:
     raise HTTPException(status_code=500, detail=str(e))
 ```
 
-### Step 5 —” Test it
+### Step 5 — Test it
 
 Add to `tests/test_api.py`, following the existing style (offline assertions on
 route structure and validation):
@@ -866,7 +866,7 @@ Expected output shape:
 }
 ```
 
-### Step 6 —” Document and finish
+### Step 6 — Document and finish
 
 1. Add the endpoint section to `docs/API.md` with method, path, params, and a real
    response sample.
@@ -888,8 +888,8 @@ Expected output shape:
 ## Adding a New Scoring Dimension
 
 The AI/heuristics path computes five weighted dimensions whose weights are
-**trainable** by the reinforcement learner. This section shows how to add a sixth —”
-say, **testability** —” end to end.
+**trainable** by the reinforcement learner. This section shows how to add a sixth —
+say, **testability** — end to end.
 
 ### How parameters work
 
@@ -929,7 +929,7 @@ SUBSCORE_KEYS = [k for k in ALL_PARAMS_KEYS
 
 ### Step-by-step: adding `testability`
 
-**1. Compute the raw sub-score.** Derive a 0—“100 signal from data already in the
+**1. Compute the raw sub-score.** Derive a 0–100 signal from data already in the
 input dict:
 
 ```python
@@ -950,7 +950,7 @@ def _score_testability(inp: dict) -> float:
 ('w_testability', 0.10, 0, 1, [0.05, -0.05, 0.1, -0.1]),
 ```
 
-Then renormalize the other five defaults so the sum stays at 1.0 —” e.g., reduce
+Then renormalize the other five defaults so the sum stays at 1.0 — e.g., reduce
 each of the five by ~0.02.
 
 **3. Include it in the total.** In `compute_quality_scores()`:
@@ -984,7 +984,7 @@ line 300 of `quality_scorer.py`) so both paths agree:
 ```
 
 **5. Let training find it.** Because `reinforcement.py` builds its state/action
-space from `PARAM_DEFS`, the new `w_testability` knob is immediately trainable —”
+space from `PARAM_DEFS`, the new `w_testability` knob is immediately trainable —
 no changes needed there. Run a compact training pass to sanity-check learning
 stability:
 
@@ -1012,7 +1012,7 @@ def test_new_dimension_in_default_params():
 
 > **Compatibility warning:** stored checkpoints and saved reports contain the old
 > parameter set. Loading an old checkpoint after adding a parameter must not
-> crash —” verify the loader fills missing keys from `DEFAULT_PARAMS`.
+> crash — verify the loader fills missing keys from `DEFAULT_PARAMS`.
 
 ---
 
@@ -1020,7 +1020,7 @@ def test_new_dimension_in_default_params():
 
 The UI is a dependency-free single page (`frontend/index.html`). Existing tabs:
 **Analyze**, **User**, **Search**, **Compare**, **RL Stats**, **Login**, **Profile**
-—” all managed by one `switchTab()` function.
+— all managed by one `switchTab()` function.
 
 A new tab takes three small edits plus optional styling.
 
@@ -1100,7 +1100,7 @@ philosophy intact.
 
 The "AI" in the analyzer is provider-based: `LocalAIProvider`
 (`backend/models/local_ai.py`) is the default implementation of a small implicit
-interface —” an object exposing:
+interface — an object exposing:
 
 ```python
 class LocalAIProvider:
@@ -1230,8 +1230,8 @@ ai_provider = _make_provider(provider_name)
 ### Provider rules
 
 1. **Never raise.** Wrap all external calls; fall back to heuristics.
-2. **Respect the contract exactly** —” missing keys crash report assembly.
-3. **Keep determinism where possible** (temperature 0—“0.3) so scores are stable.
+2. **Respect the contract exactly** — missing keys crash report assembly.
+3. **Keep determinism where possible** (temperature 0–0.3) so scores are stable.
 4. **Document new env vars** in `.env.example` (`LLM_API_KEY`, `LLM_BASE_URL`,
    `ANALYZER_PROVIDER`).
 5. Add unit tests with a stubbed HTTP layer; never hit real APIs in tests.
@@ -1240,7 +1240,7 @@ ai_provider = _make_provider(provider_name)
 
 ## Custom Data Sources
 
-Engines and the scoring pipeline are source-agnostic —” they consume a repo dict.
+Engines and the scoring pipeline are source-agnostic — they consume a repo dict.
 That makes alternative forges a thin *adapter* problem: translate your platform's
 API responses into the documented [repo data contract](#the-repo-data-contract).
 
@@ -1434,7 +1434,7 @@ async def fetch_repo_info_any(url: str) -> dict:
 
 ### Adapter lessons
 
-- **Map field-by-field to the contract** —” especially the `commits` shape, since
+- **Map field-by-field to the contract** — especially the `commits` shape, since
   `GitIntelligenceEngine` expects GitHub-style `{commit: {message, author}}`
   objects.
 - **Reuse the caching pattern** (module-level dict of `(timestamp, payload)`
@@ -1450,7 +1450,7 @@ async def fetch_repo_info_any(url: str) -> dict:
 
 If you use [opencode](https://opencode.ai) as your coding assistant while working
 on this repository, its plugin system lets you wire project-specific automation
-directly into the tool loop —” without touching the analyzer's own code.
+directly into the tool loop — without touching the analyzer's own code.
 
 ### How opencode plugins work
 
@@ -1460,10 +1460,10 @@ directly into the tool loop —” without touching the analyzer's own code.
   (`project`, `client`, `directory`, `worktree`, ...) and returns a set of
   **event handlers** keyed by hook name.
 - Common hooks:
-  - `tool.execute.before` —” inspect or block tool calls before they run
+  - `tool.execute.before` — inspect or block tool calls before they run
     (throw to cancel).
-  - `tool.execute.after` —” react to completed tool calls.
-  - `chat.message` —” observe or augment conversation messages.
+  - `tool.execute.after` — react to completed tool calls.
+  - `chat.message` — observe or augment conversation messages.
 
 ### Plugin 1: guard against committing secrets
 
@@ -1483,7 +1483,7 @@ export const GuardSecrets: Plugin = async ({ project }) => {
       const cmd: string = output.args?.command ?? ""
       if (/git\s+add\s+.*\.env/.test(cmd)) {
         throw new Error(
-          "[guard-secrets] Refusing to stage .env —” it contains real tokens. " +
+          "[guard-secrets] Refusing to stage .env — it contains real tokens. " +
           "Use .env.example instead."
         )
       }
@@ -1533,7 +1533,7 @@ export const AnalyzerDigest: Plugin = async () => {
 2. Restart your opencode session (plugins load at startup).
 3. Iterate quickly: log with `console.log`, watch the TUI.
 4. Keep plugins small and side-effect free outside their handlers.
-5. Do not commit machine-specific plugins —” add `.opencode/` patterns to your
+5. Do not commit machine-specific plugins — add `.opencode/` patterns to your
    personal ignore strategy if needed, but *shared* team plugins are welcome PRs.
 
 > Plugins are an integration layer for your development environment. They never
@@ -1543,7 +1543,7 @@ export const AnalyzerDigest: Plugin = async () => {
 
 ## Best Practices
 
-General principles distilled from the shipped code —” following them keeps your
+General principles distilled from the shipped code — following them keeps your
 extension feeling native:
 
 ### Engines
@@ -1555,7 +1555,7 @@ extension feeling native:
 - **Clamp everything.** Wrap final scores in `max(0, min(100, ...))`.
 - **Name findings for machines and humans.** Stable snake_case `type` values let
   tooling filter them; readable `message` strings keep the UI friendly.
-- **Keep pattern tables data-driven.** Regex constants at module top, logic below —”
+- **Keep pattern tables data-driven.** Regex constants at module top, logic below —
   contributors can extend coverage without touching scoring logic.
 - **Document confidence.** Like `ArchitectureEngine`'s confidence percentages,
   express how sure a detection is rather than asserting binary facts.
@@ -1566,23 +1566,23 @@ extension feeling native:
 - Never leak stack traces; wrap unexpected errors in `HTTPException(500, str(e))`.
 - Keep responses camelCase and shaped like siblings (`{'report': ...}`,
   `{'engines': [...], 'total': n}`).
-- Bound every list endpoint (`Query(le=...)`) —” unbounded queries are DoS bait.
+- Bound every list endpoint (`Query(le=...)`) — unbounded queries are DoS bait.
 
 ### Scoring
 
 - Weights must always sum to ~1.0; add a regression test that asserts it.
-- Every dimension needs a human-readable `reason` string in `breakdown` —”
+- Every dimension needs a human-readable `reason` string in `breakdown` —
   unexplained numbers destroy trust in the tool.
 - Prefer additive bonuses/penalties over multiplicative reweighting; the latter
   compounds unpredictably through the personality-weight system.
-- Coordinate any weight change with the RL trainer —” run
+- Coordinate any weight change with the RL trainer — run
   `python workers/compact_train.py` before and after to compare convergence.
 
 ### Data sources
 
 - Cache aggressively; respect platform rate limits; use tokens from env vars only
   (never hardcode).
-- Map to the contract completely —” a missing key is a crash three layers later.
+- Map to the contract completely — a missing key is a crash three layers later.
 - Write parity tests across adapters.
 
 ### All extensions
@@ -1603,7 +1603,7 @@ Copy these into your PR description to prove completeness.
 - [ ] `backend/engines/<name>.py` created with class-level `name`, `description`,
       `version`
 - [ ] `analyze()` handles empty/missing inputs by returning the zero-score shape
-- [ ] Final score clamped to 0—“100
+- [ ] Final score clamped to 0–100
 - [ ] Findings use stable snake_case types and severity vocabulary
 - [ ] Self-registers via `register(<Engine>())` at module bottom
 - [ ] Imported at bottom of `backend/engines/__init__.py`

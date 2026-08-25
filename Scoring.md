@@ -103,7 +103,7 @@ engine_composite  = round( architecture.score     × 0.30
 final_overall     = round( corrected_overall × 0.70 + engine_composite × 0.30 )
 ```
 
-Every intermediate value is clamped to 0—“100 by its producer before blending.
+Every intermediate value is clamped to 0–100 by its producer before blending.
 The final number is stored as `report.qualityScores.overall`, alongside all
 nine sub-scores and a human-readable `breakdown` explaining each one.
 
@@ -115,7 +115,7 @@ nine sub-scores and a human-readable `breakdown` explaining each one.
 dimension scores from raw repository facts. Every dimension follows the same
 pattern:
 
-> **score = base_value + Î£ adjustments**, clamped to `[0, 100]`.
+> **score = base_value + Σ adjustments**, clamped to `[0, 100]`.
 
 Each base value and each adjustment is a named parameter from `PARAM_DEFS`
 ([Section 3](#3-complete-parameter-reference-param_defs)), so the reinforcement
@@ -128,7 +128,7 @@ learner can retune any of them without touching code.
 | `languages` | `dict[str, int]` | GitHub languages API (byte counts) |
 | `file_tree` | `list[dict]` | Nested tree built from the Git Trees API |
 | `readme_content` | `str` | Decoded README (truncated to 20 KB in the AI input) |
-| `dependency_files` | `dict[str, str]` | Manifest filename →’ content |
+| `dependency_files` | `dict[str, str]` | Manifest filename → content |
 | `topics` | `list[str]` | Repository topics |
 | `stars`, `forks`, `contributors` | `int` | Repo metadata / contributors API (top 30) |
 | `has_tests`, `has_ci` | `bool` | Detected from the file tree |
@@ -321,7 +321,7 @@ parameter, and clamps it to `[min, max]`.
 Categories by prefix: `w_*` = dimension weights · `b_*` = post-weight bonuses ·
 `base_*` = sub-score starting values · everything else = sub-score adjustments.
 
-### Dimension weights (range 0—“1)
+### Dimension weights (range 0–1)
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
@@ -335,80 +335,80 @@ Categories by prefix: `w_*` = dimension weights · `b_*` = post-weight bonuses �
 > (`^0.5` alongside `^0.1`). Keep this quirk in mind when auditing trained
 > checkpoints.
 
-### Post-weight bonuses (range 0—“50)
+### Post-weight bonuses (range 0–50)
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `b_complexity` | 10 | 0 | 50 | Â±5 / Â±10 |
-| `b_readme` | 10 | 0 | 50 | Â±5 / Â±10 |
-| `b_activity` | 5 | 0 | 50 | Â±5 / Â±10 |
+| `b_complexity` | 10 | 0 | 50 | ±5 / ±10 |
+| `b_readme` | 10 | 0 | 50 | ±5 / ±10 |
+| `b_activity` | 5 | 0 | 50 | ±5 / ±10 |
 
-### Sub-score base values (range 0—“100)
-
-| Name | Default | Min | Max | Deltas |
-|---|---:|---:|---:|---|
-| `base_codeQuality` | 30 | 0 | 100 | Â±5 / Â±10 |
-| `base_documentation` | 20 | 0 | 100 | Â±5 / Â±10 |
-| `base_maintainability` | 30 | 0 | 100 | Â±5 / Â±10 |
-| `base_community` | 10 | 0 | 100 | Â±5 / Â±10 |
-| `base_security` | 20 | 0 | 100 | Â±5 / Â±10 |
-
-### Code Quality adjustments (range 0—“40)
+### Sub-score base values (range 0–100)
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `cq_lang2plus` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `cq_lang4plus` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `cq_files10to200` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `cq_files5to500` | 5 | 0 | 40 | Â±3 / Â±5 |
-| `cq_avgFile50to300` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `cq_flatStructurePenalty` | 5 | 0 | 40 | Â±1 / Â±3 |
+| `base_codeQuality` | 30 | 0 | 100 | ±5 / ±10 |
+| `base_documentation` | 20 | 0 | 100 | ±5 / ±10 |
+| `base_maintainability` | 30 | 0 | 100 | ±5 / ±10 |
+| `base_community` | 10 | 0 | 100 | ±5 / ±10 |
+| `base_security` | 20 | 0 | 100 | ±5 / ±10 |
+
+### Code Quality adjustments (range 0–40)
+
+| Name | Default | Min | Max | Deltas |
+|---|---:|---:|---:|---|
+| `cq_lang2plus` | 10 | 0 | 40 | ±3 / ±5 |
+| `cq_lang4plus` | 10 | 0 | 40 | ±3 / ±5 |
+| `cq_files10to200` | 10 | 0 | 40 | ±3 / ±5 |
+| `cq_files5to500` | 5 | 0 | 40 | ±3 / ±5 |
+| `cq_avgFile50to300` | 10 | 0 | 40 | ±3 / ±5 |
+| `cq_flatStructurePenalty` | 5 | 0 | 40 | ±1 / ±3 |
 
 ### Documentation adjustments
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `doc_readmeExists` | 20 | 0 | 40 | Â±3 / Â±5 |
-| `doc_scoreOver30` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `doc_scoreOver60` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `doc_hasContributing` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `doc_hasLicense` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `doc_hasApiDocs` | 5 | 0 | 20 | Â±2 / Â±3 |
-| `doc_sectionMax` | 5 | 0 | 20 | Â±1 / Â±2 |
+| `doc_readmeExists` | 20 | 0 | 40 | ±3 / ±5 |
+| `doc_scoreOver30` | 10 | 0 | 30 | ±3 / ±5 |
+| `doc_scoreOver60` | 10 | 0 | 30 | ±3 / ±5 |
+| `doc_hasContributing` | 10 | 0 | 30 | ±3 / ±5 |
+| `doc_hasLicense` | 10 | 0 | 30 | ±3 / ±5 |
+| `doc_hasApiDocs` | 5 | 0 | 20 | ±2 / ±3 |
+| `doc_sectionMax` | 5 | 0 | 20 | ±1 / ±2 |
 
-### Maintainability adjustments (range 0—“40)
+### Maintainability adjustments (range 0–40)
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `maint_lang2to5` | 15 | 0 | 40 | Â±3 / Â±5 |
-| `maint_files10to300` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `maint_avgFileUpTo200` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `maint_linesUnder50k` | 10 | 0 | 40 | Â±3 / Â±5 |
-| `maint_linesUnder10k` | 5 | 0 | 40 | Â±2 / Â±3 |
+| `maint_lang2to5` | 15 | 0 | 40 | ±3 / ±5 |
+| `maint_files10to300` | 10 | 0 | 40 | ±3 / ±5 |
+| `maint_avgFileUpTo200` | 10 | 0 | 40 | ±3 / ±5 |
+| `maint_linesUnder50k` | 10 | 0 | 40 | ±3 / ±5 |
+| `maint_linesUnder10k` | 5 | 0 | 40 | ±2 / ±3 |
 
 ### Community adjustments
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `comm_starsMax` | 35 | 0 | 50 | Â±3 / Â±5 |
-| `comm_starsLogFactor` | 7 | 0 | 20 | Â±0.5 / Â±1 |
-| `comm_forksMax` | 20 | 0 | 40 | Â±3 / Â±5 |
-| `comm_forksLogFactor` | 4 | 0 | 20 | Â±0.5 / Â±1 |
-| `comm_contributors2plus` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `comm_contributors5plus` | 5 | 0 | 30 | Â±2 / Â±3 |
-| `comm_recentDays30` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `comm_recentDays180` | 5 | 0 | 30 | Â±2 / Â±3 |
-| `comm_hasCI` | 10 | 0 | 30 | Â±3 / Â±5 |
-| `comm_hasTests` | 5 | 0 | 30 | Â±2 / Â±3 |
+| `comm_starsMax` | 35 | 0 | 50 | ±3 / ±5 |
+| `comm_starsLogFactor` | 7 | 0 | 20 | ±0.5 / ±1 |
+| `comm_forksMax` | 20 | 0 | 40 | ±3 / ±5 |
+| `comm_forksLogFactor` | 4 | 0 | 20 | ±0.5 / ±1 |
+| `comm_contributors2plus` | 10 | 0 | 30 | ±3 / ±5 |
+| `comm_contributors5plus` | 5 | 0 | 30 | ±2 / ±3 |
+| `comm_recentDays30` | 10 | 0 | 30 | ±3 / ±5 |
+| `comm_recentDays180` | 5 | 0 | 30 | ±2 / ±3 |
+| `comm_hasCI` | 10 | 0 | 30 | ±3 / ±5 |
+| `comm_hasTests` | 5 | 0 | 30 | ±2 / ±3 |
 
-### Security adjustments (range 0—“40)
+### Security adjustments (range 0–40)
 
 | Name | Default | Min | Max | Deltas |
 |---|---:|---:|---:|---|
-| `sec_lockFile` | 20 | 0 | 40 | Â±3 / Â±5 |
-| `sec_hasCI` | 20 | 0 | 40 | Â±3 / Â±5 |
-| `sec_hasTests` | 15 | 0 | 40 | Â±3 / Â±5 |
-| `sec_licenseFile` | 15 | 0 | 40 | Â±3 / Â±5 |
+| `sec_lockFile` | 20 | 0 | 40 | ±3 / ±5 |
+| `sec_hasCI` | 20 | 0 | 40 | ±3 / ±5 |
+| `sec_hasTests` | 15 | 0 | 40 | ±3 / ±5 |
+| `sec_licenseFile` | 15 | 0 | 40 | ±3 / ±5 |
 
 ### Action space
 
@@ -426,7 +426,7 @@ blend. They are **not** tunable through `PARAM_DEFS`; they use fixed heuristics.
 ### 4.1 Complexity Score (`complexity.overall`)
 
 `_compute_complexity()` estimates scale from language byte counts
-(`total_lines ‰ˆ bytes Ã· 50`, minimum 1 line per language) and the nested tree:
+(`total_lines ‰ˆ bytes · 50`, minimum 1 line per language) and the nested tree:
 
 - `file_count` — number of blobs in the tree
 - `average_file_size = round(total_lines / file_count)` (0 with no files)
@@ -439,9 +439,9 @@ Piecewise scoring helper and the four components:
 
 ```
 _score(val, threshold, base, doc_val):
-    val == 0          →’ doc_val if doc_repo else 0
-    val < threshold   →’ base
-    otherwise         →’ max(5, round(base + 5 ^ log2(val / threshold) × 3))
+    val == 0          → doc_val if doc_repo else 0
+    val < threshold   → base
+    otherwise         → max(5, round(base + 5 ^ log2(val / threshold) × 3))
 
 file_count_score = _score(file_count,    20, 20, 15)
 file_size_score  = _score(avg_file_size, 50, 20, 15)
@@ -498,14 +498,14 @@ Computed from the raw README plus a code-block-stripped copy used for keyword
 matching:
 
 ```
-no README                              →’ readmeScore = 0
-length > 500 chars                     →’ +30     elif > 100 →’ +15     else →’ +5
-'## ' heading present                  →’ +20
-mentions 'install'                     →’ +15
-mentions 'usage' or 'example'          →’ +15
-mentions 'api' or 'config'             →’ +10
-mentions 'license' or 'contributing'   →’ +10
-3+ headings but no install section     →’ +10     (structure-without-setup bonus)
+no README                              → readmeScore = 0
+length > 500 chars                     → +30     elif > 100 → +15     else → +5
+'## ' heading present                  → +20
+mentions 'install'                     → +15
+mentions 'usage' or 'example'          → +15
+mentions 'api' or 'config'             → +10
+mentions 'license' or 'contributing'   → +10
+3+ headings but no install section     → +10     (structure-without-setup bonus)
 readmeScore                            = min(100, total)
 ```
 
@@ -517,7 +517,7 @@ The surrounding `docsQuality` object adds:
 | Field | Meaning |
 |---|---|
 | `sectionCoverage` | Ten `{section, present}` entries — see below |
-| `sectionCount` | Number of present sections (0—“10) |
+| `sectionCount` | Number of present sections (0–10) |
 | `hasContributing`, `hasCodeOfConduct`, `hasChangelog` | Dedicated files found in the tree |
 | `hasLicense` | Repo license field set **or** LICENSE file found |
 | `hasApiDocs` | `api` mentioned anywhere in cleaned README |
@@ -582,23 +582,23 @@ while a library's is driven ~65% by code composite. This is the analyzer's main
    chars) **or** topics containing `education`, `learning`, `books`,
    `documentation`, `tutorial`, `awesome-list`, `curated`:
    - README first line contains *book*/*list*/*awesome* (or topic
-     `awesome-list`) →’ **Documentation Repository**
+     `awesome-list`) → **Documentation Repository**
    - topics `education`/`learning`/`study`/`tutorial`, or README mentions
-     *learn*/*study* →’ **Educational Resource**
-   - otherwise →’ **Documentation Repository**
-2. Topics `dataset`/`data`/`csv`/`json-dataset` →’ **Dataset Repository**
+     *learn*/*study* → **Educational Resource**
+   - otherwise → **Documentation Repository**
+2. Topics `dataset`/`data`/`csv`/`json-dataset` → **Dataset Repository**
 3. Topics `framework`/`library`/`sdk`/`api`/`package`, or a top-level
-   `package.json` / `setup.py` / `Cargo.toml` present →’ **Library** (< 100
+   `package.json` / `setup.py` / `Cargo.toml` present → **Library** (< 100
    files) else **Open Source Framework**
-4. Topics `cli`/`command-line`/`terminal` →’ **CLI Tool**
+4. Topics `cli`/`command-line`/`terminal` → **CLI Tool**
 5. Topics `research`/`paper`/`academic`/`science`, or README mentions
-   *research*/*paper* →’ **Research Project**
-6. Stars > 1000 and > 100 files and ‰¥ 3 languages →’ **Enterprise Application**
+   *research*/*paper* → **Research Project**
+6. Stars > 1000 and > 100 files and ‰¥ 3 languages → **Enterprise Application**
 7. Topics `hackathon`/`demo`/`mvp`/`prototype`, or stars < 100 with < 50 files
-   and ‰¤ 3 languages →’ **Startup MVP**
-8. README mentions *portfolio*, or stars = 0 with < 30 files →’ **Portfolio**
-9. More than 200 files and ‰¥ 3 languages →’ **Open Source Framework**
-10. Otherwise →’ **Learning Project**
+   and ≤ 3 languages → **Startup MVP**
+8. README mentions *portfolio*, or stars = 0 with < 30 files → **Portfolio**
+9. More than 200 files and ‰¥ 3 languages → **Open Source Framework**
+10. Otherwise → **Learning Project**
 
 The chosen personality is stored in `report.advancedSignals.personality`.
 
@@ -630,9 +630,9 @@ six standard top-level directories (`src`, `test`, `docs`, `config`, `scripts`,
 `docker`), checks monorepo signals, and recognizes framework layouts.
 
 ```
-empty file tree  →’ score 0
+empty file tree  → score 0
 
-arch_score       = max over detected patterns of (confidence × layer_score Ã· 10)
+arch_score       = max over detected patterns of (confidence × layer_score · 10)
                    confidence = min(100, regex_matches × 20)
 org_score        = min(100, standard_dirs_found × 15 + distinct_top_dirs × 5)
 mono_score       = 60 if ‰¥ 2 monorepo signals else 100
@@ -672,7 +672,7 @@ security infrastructure.
 
 ```
 score = 100
-      ^ Î£ secret findings weighted by severity {critical:10, high:7, medium:4, low:1}
+      ^ Σ secret findings weighted by severity {critical:10, high:7, medium:4, low:1}
       ^ unsafe_pattern_count × 3
       ^ 5 if CodeQL is not configured
 clamped to [0, 100]; binary extensions and files > 500 KB are skipped
@@ -709,7 +709,7 @@ Commit statistics parsed from the commit list:
 | `uniqueAuthors` | Distinct author names |
 | `topAuthor` / `topAuthorShare` | Most active author and % share |
 | `busFactor` | Fewest authors covering ‰¥ 50% of commits |
-| `avgCommitsPerAuthor` | total Ã· unique authors |
+| `avgCommitsPerAuthor` | total · unique authors |
 | `commitFrequency` | commits per day across the sampled time span |
 | `spanDays` | Days between first and last sampled commit |
 | `quality.conventional_commits` | Messages matching Conventional Commits prefixes (`feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`, `perf`, `style`, `build`, `revert`) |
@@ -725,14 +725,14 @@ Scoring starts at **70** and adjusts:
 | < 20 commits | ^10 |
 | ‰¥ 5 unique authors | +10 |
 | ‰¥ 3 unique authors | +5 |
-| ‰¤ 1 unique author | ^15 |
-| bus factor ‰¤ 1 | ^10 (critical finding) |
+| ≤ 1 unique author | ^15 |
+| bus factor ≤ 1 | ^10 (critical finding) |
 | conventional ratio > 0.5 | +10 |
 | conventional ratio > 0.2 | +5 |
 | short messages > 30% of commits | ^5 |
 | commit frequency > 1/day | +5 |
 
-**No commit data →’ neutral score of 50** with an informational finding.
+**No commit data → neutral score of 50** with an informational finding.
 Clamped to [0, 100].
 
 ### 6.4 Dependency Engine
@@ -740,7 +740,7 @@ Clamped to [0, 100].
 Detects dependency ecosystems, parses manifests for totals, checks lockfiles,
 and warns on license conflicts.
 
-**No dependency files at all →’ neutral score of 50.**
+**No dependency files at all → neutral score of 50.**
 
 Health score starts at **100**:
 
@@ -831,15 +831,15 @@ used by dashboards. They are interpretive, not code-enforced.
 
 | Band | Label | What it typically means |
 |---:|---|---|
-| 90—“100 | Excellent | Polished project — strong docs, tests, CI, healthy community signals |
-| 75—“89 | Good | Solid fundamentals with a few hygiene gaps |
-| 60—“74 | Fair | Usable but with notable documentation or maintenance gaps |
-| 40—“59 | Weak | Missing essentials (tests, CI, README depth) or dormant |
-| 0—“39 | Poor | Barely analyzable — empty, abandoned, or critically flawed |
+| 90–100 | Excellent | Polished project — strong docs, tests, CI, healthy community signals |
+| 75–89 | Good | Solid fundamentals with a few hygiene gaps |
+| 60–74 | Fair | Usable but with notable documentation or maintenance gaps |
+| 40–59 | Weak | Missing essentials (tests, CI, README depth) or dormant |
+| 0–39 | Poor | Barely analyzable — empty, abandoned, or critically flawed |
 
 Because community health is the heaviest AI dimension (30%) and engines
 contribute 30% of the final blend, two repos with identical code quality can
-differ by 15—“25 points purely on stars/forks/activity and structural findings.
+differ by 15–25 points purely on stars/forks/activity and structural findings.
 
 ---
 
@@ -878,14 +878,14 @@ A tabular Q-learning system (`ReinforcementLearner` in
 | Constant | Value | Meaning |
 |---|---:|---|
 | `LEARNING_RATE` | 0.1 | TD step size |
-| `DISCOUNT_FACTOR` | 0.9 | Future-reward discount Î³ |
+| `DISCOUNT_FACTOR` | 0.9 | Future-reward discount γ |
 | `EPSILON` | 0.2 | Default exploration rate |
 | `AUTO_TRAIN_THRESHOLD` | 50 | Experiences before auto-training kicks in |
 | `PERSIST_INTERVAL` | 10 | Store operations between disk persists |
 | `MAX_BUFFER_SIZE` | 2000 | Experience replay cap |
 | `MIN_TRAIN_BATCH` | 32 | Minimum buffer size to train |
 
-### State →’ action →’ reward loop
+### State → action → reward loop
 
 ```mermaid
 sequenceDiagram
@@ -913,12 +913,12 @@ sequenceDiagram
   TODO/FIXME/HACK/TEMP counts) into discrete buckets joined into one key.
 - **Actions** — the 180 parameter deltas from `PARAM_DEFS`.
 - **Rewards**
-  - Analysis-time: `clamp(overall Ã· 100 ^ error_rate × 0.5, ^1, 1)` where
+  - Analysis-time: `clamp(overall · 100 ^ error_rate × 0.5, ^1, 1)` where
     `error_rate` comes from the self-healing layer's qualityScores error rate.
-  - User feedback: `clamp((rating ^ 3) Ã· 2, ^1, 1)` — a 5-star rating maps to
+  - User feedback: `clamp((rating ^ 3) · 2, ^1, 1)` — a 5-star rating maps to
     +1 and a 1-star rating to ^1 (see `POST /api/train/feedback`).
   - Batch seeding via `/api/train/trigger`: `compute_reward(overall, 0) =
-    overall Ã· 100`.
+    overall · 100`.
 - **Update** — classic temporal difference:
   `Q(s,a) += 0.1 × (r + 0.9 × max Q(s—²,a—²) ^ Q(s,a))`.
 
@@ -951,15 +951,15 @@ sequenceDiagram
 | Trigger | Mechanism |
 |---|---|
 | Every analysis | 3 exploratory actions stored + 3 training epochs (batch 16), persisted |
-| Auto-train | Any store once the buffer holds ‰¥ 50 experiences (batch = clamp(bufferÃ·4, 32—“128)) |
+| Auto-train | Any store once the buffer holds ‰¥ 50 experiences (batch = clamp(buffer·4, 32–128)) |
 | `POST /api/train/trigger` | Seeds the buffer from up to 200 saved reports when empty (ε = 0.5), then trains `epochs × batchSize`, persists |
-| `POST /api/train/feedback` | Converts a 1—“5 rating into a Â±1 reward experience |
+| `POST /api/train/feedback` | Converts a 1–5 rating into a ±1 reward experience |
 
 ### Persistence
 
-- Q-tables →’ `data/checkpoints/qtable-{label}.json` (label `latest` by
-  default; listed by `GET /api/stats` →’ `checkpoints`).
-- Experience buffers (trimmed feature subset per record) →’
+- Q-tables → `data/checkpoints/qtable-{label}.json` (label `latest` by
+  default; listed by `GET /api/stats` → `checkpoints`).
+- Experience buffers (trimmed feature subset per record) →
   `data/training/experiences-{ms}.json`; counted by
   `GET /api/train/stats` via `savedFiles` / `experiences`.
 
@@ -969,10 +969,10 @@ sequenceDiagram
 
 ### Example A — Small Python library (fully worked)
 
-**Facts:** 1 language (Python, ~200 KB →’ est. 4,000 lines) · 40 files ·
+**Facts:** 1 language (Python, ~200 KB → est. 4,000 lines) · 40 files ·
 avg file size ‰ˆ 100 lines · README score 85 with 6/10 sections ·
 CONTRIBUTING + LICENSE present, no API docs mention · topics `['library', 'cli']`
-· 250 stars · 30 forks · 4 contributors · pushed yesterday · CI œ“ tests œ“
+· 250 stars · 30 forks · 4 contributors · pushed yesterday · CI ✅ tests ✅
 `requirements.txt` (12 deps) · 150 commits sampled, 4 authors, bus factor 1,
 40% conventional commits · tree has `src/` and `docs/`, no known arch pattern,
 no CodeQL.
@@ -981,16 +981,16 @@ no CodeQL.
 
 | Dimension | Arithmetic | Score |
 |---|---|---:|
-| codeQuality | 30 base; 1 lang →’ no lang bonuses; files 40 →’ +10 +5; avg 100 →’ +10; no flat penalty | **55** |
+| codeQuality | 30 base; 1 lang → no lang bonuses; files 40 → +10 +5; avg 100 → +10; no flat penalty | **55** |
 | documentation | 20 base; readme +20; rscore>30 +10; rscore>60 +10; contributing +10; license +10; sections min(5,6)=+5 | **85** |
-| maintainability | 30 base; 1 lang →’ no bonus; files +10; avg ‰¤200 +10; <50k +10; <10k +5 | **65** |
+| maintainability | 30 base; 1 lang → no bonus; files +10; avg ≤200 +10; <50k +10; <10k +5 | **65** |
 | communityHealth | 10 base; stars min(35, 7·log‚‚250‰ˆ56)=35; forks min(20, 4·log‚‚30‰ˆ20)=20; >1 contrib +10; recent +10; CI +10; tests +5 | **100** |
 | security | 20 base; manifest +20; CI +20; tests +15; no license-named dep file | **75** |
 
 ```
 total = 0.20×55 + 0.20×85 + 0.15×65 + 0.30×100 + 0.15×75 = 79
-bonus_adj = 0 (defaults)   →’   AI overall = 79   (not a doc repo by topic)
-No critical smells →’ no penalties.
+bonus_adj = 0 (defaults)   →   AI overall = 79   (not a doc repo by topic)
+No critical smells → no penalties.
 ```
 
 **Stage 2 — supporting metrics & blend**
@@ -998,30 +998,30 @@ No critical smells →’ no penalties.
 ```
 complexity: file _score(40‰¥20) = 22; size _score(100‰¥50) = 22;
             lines max(10, 35 ^ log2(4000/3000)×5) ‰ˆ 33; diversity min(30, 6) = 6
-            →’ complexity.overall = 83
+            → complexity.overall = 83
 
 health:     stars min(35, log2(250)×3.5 ‰ˆ 28) = 28; activity 25;
-            contributors min(20, log2(4)×4) = 8; issues/star 0.02 →’ 15;
+            contributors min(20, log2(4)×4) = 8; issues/star 0.02 → 15;
             forks min(20, log2(30)×2.5 ‰ˆ 12) = 12
-            →’ health.overall = 88
+            → health.overall = 88
 
 code_composite    = round(55×0.35 + 83×0.25 + 88×0.20 + 65×0.20)
                   = round(19.25 + 20.75 + 17.6 + 13.0) = 71
 
-personality: topic 'library' →’ Library →’ rw 0.35 / cw 0.65
+personality: topic 'library' → Library → rw 0.35 / cw 0.65
 corrected_overall = round(85×0.35 + 71×0.65) = round(29.75 + 46.15) = 76
 ```
 
 **Stage 3 — engines**
 
 ```
-architecture: no pattern →’ 0; org: src+docs matched=2, top dirs=2 →’ 2×15+2×5 = 40;
-              not monorepo →’ 100; bonuses 30+15
-              →’ min(100, 0×0.35 + 40×0.30 + 100×0.10 + 45) = 67
-security:     clean scan, no CodeQL →’ 100 ^ 5 = 95
+architecture: no pattern → 0; org: src+docs matched=2, top dirs=2 → 2×15+2×5 = 40;
+              not monorepo → 100; bonuses 30+15
+              → min(100, 0×0.35 + 40×0.30 + 100×0.10 + 45) = 67
+security:     clean scan, no CodeQL → 100 ^ 5 = 95
 git:          70 + 10(‰¥100 commits) + 5(‰¥3 authors) ^ 10(bus factor 1)
               + 5(conventional 0.4) = 80
-dependency:   12 deps ‰¤ 50, no npm project →’ 100
+dependency:   12 deps ≤ 50, no npm project → 100
 
 engine_composite = round(67×0.30 + 95×0.25 + 80×0.20 + 100×0.25)
                  = round(20.1 + 23.75 + 16.0 + 25.0) = 85
@@ -1047,7 +1047,7 @@ excellent README (score 95), modest community (45 stars).
   the high README score dominates Stage 2 again:
   `corrected_overall ‰ˆ 95×0.7 + 52×0.3 ‰ˆ 82`.
 - Engines pull it back down: architecture ‰ˆ 45 (no standard dirs), dependency
-  neutral 50, git moderate 65, security clean 95 →’ engine composite ‰ˆ 63.
+  neutral 50, git moderate 65, security clean 95 → engine composite ‰ˆ 63.
 
 ```
 final_overall ‰ˆ round(82 × 0.70 + 63 × 0.30) ‰ˆ 76

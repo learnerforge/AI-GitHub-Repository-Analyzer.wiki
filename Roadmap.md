@@ -1,6 +1,6 @@
 # Roadmap
 
-The living plan for the **AI GitHub Repository Analyzer** —” where the project is today, what ships next, and how success is measured.
+The living plan for the **AI GitHub Repository Analyzer** — where the project is today, what ships next, and how success is measured.
 
 Last updated: August 2026 · Status reflects `main` heading into v2.3.0
 
@@ -12,12 +12,12 @@ Last updated: August 2026 · Status reflects `main` heading into v2.3.0
 2. [Guiding Principles](#2-guiding-principles)
 3. [Current Status](#3-current-status)
 4. [Delivery Timeline](#4-delivery-timeline)
-5. [Phase 1 —” Critical Bug Fixes](#phase-1--critical-bug-fixes-sepoct-2026)
-6. [Phase 2 —” Score Quality Improvements](#phase-2--score-quality-improvements-novdec-2026)
-7. [Phase 3 —” Enhanced Engines](#phase-3--enhanced-engines-janfeb-2027)
-8. [Phase 4 —” API & Integration](#phase-4--api--integration-marmay-2027)
-9. [Phase 5 —” AI Enhancement](#phase-5--ai-enhancement-junaug-2027)
-10. [Phase 6 —” Community & Scale](#phase-6--community--scale-sepnov-2027)
+5. [Phase 1 — Critical Bug Fixes](#phase-1--critical-bug-fixes-sepoct-2026)
+6. [Phase 2 — Score Quality Improvements](#phase-2--score-quality-improvements-novdec-2026)
+7. [Phase 3 — Enhanced Engines](#phase-3--enhanced-engines-janfeb-2027)
+8. [Phase 4 — API & Integration](#phase-4--api--integration-marmay-2027)
+9. [Phase 5 — AI Enhancement](#phase-5--ai-enhancement-junaug-2027)
+10. [Phase 6 — Community & Scale](#phase-6--community--scale-sepnov-2027)
 11. [Known Issues Backlog](#known-issues-backlog)
 12. [Deprecation Roadmap](#deprecation-roadmap)
 13. [Success Metrics](#success-metrics)
@@ -29,11 +29,11 @@ Last updated: August 2026 · Status reflects `main` heading into v2.3.0
 
 ## 1. Vision
 
-> **Anyone should be able to understand the quality of a GitHub repository in thirty seconds —” without black-box machine learning, without sending code to third parties, and without trusting a number they can't take apart.**
+> **Anyone should be able to understand the quality of a GitHub repository in thirty seconds — without black-box machine learning, without sending code to third parties, and without trusting a number they can't take apart.**
 
 Three convictions drive every item on this roadmap:
 
-1. **Determinism beats vibes.** A score must be reproducible, explainable, and traceable to specific signals. When two analyses differ, something real changed —” the repo, the sample window, or an explicit weight.
+1. **Determinism beats vibes.** A score must be reproducible, explainable, and traceable to specific signals. When two analyses differ, something real changed — the repo, the sample window, or an explicit weight.
 2. **Local-first by default.** The default configuration runs entirely on your machine with zero API keys beyond optional GitHub access. Cloud AI is an opt-in accelerator, never a dependency for core function.
 3. **Transparency compounds.** Every engine exposes its findings; every composite shows its formula; every bug fix lands in public changelogs. Trust in a scoring tool comes only from being able to audit it.
 
@@ -43,11 +43,11 @@ Long term, we want this project to be the reference implementation for *explaina
 
 Equally important is what this project will **not** do:
 
-- **Execute analyzed code** —” no sandboxed builds, no dynamic test running; metadata-only forever
-- **Become a certified audit** —” scores are decision support, never compliance attestations
-- **Phone home** —” no telemetry from self-hosted instances, ever
-- **Require cloud AI** —” if a feature cannot ship with localai as its complete fallback, it ships disabled by default
-- **Chase leaderboard gamification** —” no global public rankings that incentivize score gaming over genuine quality
+- **Execute analyzed code** — no sandboxed builds, no dynamic test running; metadata-only forever
+- **Become a certified audit** — scores are decision support, never compliance attestations
+- **Phone home** — no telemetry from self-hosted instances, ever
+- **Require cloud AI** — if a feature cannot ship with localai as its complete fallback, it ships disabled by default
+- **Chase leaderboard gamification** — no global public rankings that incentivize score gaming over genuine quality
 
 ---
 
@@ -114,7 +114,7 @@ What a fresh v2.3.0 deployment can do today:
 |------|-------|
 | Test suite | Present since v2.2.0; core-pipeline coverage gaps remain (#4) |
 | Lint/format | ruff + black enforced in CI |
-| CI | lint →’ test+coverage →’ security scan →’ build |
+| CI | lint → test+coverage → security scan → build |
 | Docs | API.md partially stale vs routes (worker-script refs pending cleanup, #7) |
 | Known open defects | 7 of 12 audit items (see backlog) |
 
@@ -142,18 +142,18 @@ gantt
     Community and scale              :p6, after p5, 90d
 ```
 
-Phases overlap at the edges —” documentation and test work continues throughout —” but each phase has a definition of done before the next dominates development attention.
+Phases overlap at the edges — documentation and test work continues throughout — but each phase has a definition of done before the next dominates development attention.
 
 ### Phase Summary
 
 | Phase | Window | Theme | Headline outcome |
 |-------|--------|-------|------------------|
-| 1 | Sep—“Oct 2026 | Correctness | All 12 audit defects resolved with regression tests |
-| 2 | Nov—“Dec 2026 | Trust | Benchmark-gated scoring + confidence tiers + deltas |
-| 3 | Jan—“Feb 2027 | Depth | Engine capability wave + community engine SDK |
-| 4 | Mar—“May 2027 | Reach | Batch jobs, webhooks, exports, multi-tenant keys |
-| 5 | Jun—“Aug 2027 | Intelligence | Hybrid narratives without sacrificing determinism |
-| 6 | Sep—“Nov 2027 | Scale | Public instance, marketplace, governance |
+| 1 | Sep–Oct 2026 | Correctness | All 12 audit defects resolved with regression tests |
+| 2 | Nov–Dec 2026 | Trust | Benchmark-gated scoring + confidence tiers + deltas |
+| 3 | Jan–Feb 2027 | Depth | Engine capability wave + community engine SDK |
+| 4 | Mar–May 2027 | Reach | Batch jobs, webhooks, exports, multi-tenant keys |
+| 5 | Jun–Aug 2027 | Intelligence | Hybrid narratives without sacrificing determinism |
+| 6 | Sep–Nov 2027 | Scale | Public instance, marketplace, governance |
 
 ### Workstream Dependencies
 
@@ -183,25 +183,25 @@ Key ordering constraints: the benchmark suite (Phase 2) depends on trustworthy b
 
 | Release | Phase alignment | Headline contents |
 |---------|-----------------|-------------------|
-| v2.3.0 (Sep—“Oct 2026) | Phase 1 close-out | Audit fixes #3—“#12 resolved; commits/branches + engine endpoints + README scanning released; pipeline test kickoff |
+| v2.3.0 (Sep–Oct 2026) | Phase 1 close-out | Audit fixes #3–#12 resolved; commits/branches + engine endpoints + README scanning released; pipeline test kickoff |
 | v2.4.0 (Nov 2026) | Phase 2 start | Benchmark suite CI job; lockfile fix (#9 replacement ships here); docs reality pass (#7) |
 | v2.5.0 (Dec 2026) | Phase 2 exit | Confidence tiers, delta views, doc-repo weighting simplification (#12 removal completes) |
-| v2.6.x (Jan—“Feb 2027) | Phase 3 | Engine capability wave, contract-test harness, schemas.py fully wired (#3 resolution completes) |
-| v2.7.0 (Mar—“May 2027) | Phase 4 | Batch jobs, webhooks, exports, API keys |
-| v2.8.0 (Jun—“Aug 2027) | Phase 5 | Hybrid summaries, embeddings, RL backtesting |
-| v3.0.0 or 2.9+ (Sep—“Nov 2027) | Phase 6 | Public instance, marketplace, governance —” major bump only if Stable-tier surfaces change |
+| v2.6.x (Jan–Feb 2027) | Phase 3 | Engine capability wave, contract-test harness, schemas.py fully wired (#3 resolution completes) |
+| v2.7.0 (Mar–May 2027) | Phase 4 | Batch jobs, webhooks, exports, API keys |
+| v2.8.0 (Jun–Aug 2027) | Phase 5 | Hybrid summaries, embeddings, RL backtesting |
+| v3.0.0 or 2.9+ (Sep–Nov 2027) | Phase 6 | Public instance, marketplace, governance — major bump only if Stable-tier surfaces change |
 
 Milestone contents are commitments-of-intent, not contracts; slippage moves whole items to the next release rather than shipping half-finished.
 
 ---
 
-## Phase 1 —” Critical Bug Fixes (Sep—“Oct 2026)
+## Phase 1 — Critical Bug Fixes (Sep–Oct 2026)
 
 **Goal:** close out all twelve audit items so every dimension produces meaningful, trustworthy signal.
 
 ### Remaining work
 
-**#9 —” Multi-ecosystem lockfile detection** *(Medium severity)*
+**#9 — Multi-ecosystem lockfile detection** *(Medium severity)*
 `_compute_dep_health()` recognizes only npm-family lockfiles, falsely flagging Python/Rust/Ruby/Go repos as "missing lockfile."
 
 ```python
@@ -213,22 +213,22 @@ has_lockfile = any(
 
 *Acceptance:* Cargo.lock, poetry.lock, Pipfile.lock, go.sum, Gemfile.lock, composer.lock each flip the finding correctly; unit tests per ecosystem.
 
-**#8 —” `sectionCount` parity in the AI pipeline** *(Low)*
+**#8 — `sectionCount` parity in the AI pipeline** *(Low)*
 `_score_quality()`'s docs dict omits `sectionCount` even though `_compute_docs_quality()` includes it. Add it (or reuse `compute_docs_section_count()`) so both paths agree.
 
-**#12 —” Doc-repo double weighting** *(Low)*
-`compute_quality_scores()` applies `total = total*0.4 + documentation*0.6`, then `analyzer.py` applies personality weights again —” doc repos get discounted twice. Decision: remove the inner adjustment, keep personality blending as the single source of doc-repo calibration. Ship with before/after scores on reference doc repos.
+**#12 — Doc-repo double weighting** *(Low)*
+`compute_quality_scores()` applies `total = total*0.4 + documentation*0.6`, then `analyzer.py` applies personality weights again — doc repos get discounted twice. Decision: remove the inner adjustment, keep personality blending as the single source of doc-repo calibration. Ship with before/after scores on reference doc repos.
 
-**#7 —” Documentation reality pass**
+**#7 — Documentation reality pass**
 README/wiki still list `workers/train.py`, `workers/worker.py`, `evaluate_edges.py`. Remove references; point users to `compact_train.py` and `scripts/batch_analyze.py`.
 
-**#3 —” Decide schemas.py fate**
+**#3 — Decide schemas.py fate**
 Either wire Pydantic models as response models (`response_model=` on key routes) or delete the module. Target: wire `AnalysisReport`-shaped validation on `/api/analyze` by end of phase, else remove.
 
-**#5 —” Credential hygiene completion**
+**#5 — Credential hygiene completion**
 Confirm the historical token exposure is fully remediated: verify rotation, scan history (`git log --all -p -- .env`), strengthen `.env.example` with `JWT_SECRET` generation instructions, add detect-secrets pre-commit hook.
 
-**#4 —” Core pipeline test coverage (start)**
+**#4 — Core pipeline test coverage (start)**
 Begin the coverage campaign with the two highest-value files: `test_analyzer.py` (end-to-end `analyze_repository()` against fixture repo dicts) and `test_quality_scorer.py` (sub-scorer ranges). Full matrix continues through later phases.
 
 ### Definition of done
@@ -259,14 +259,14 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ---
 
-## Phase 2 —” Score Quality Improvements (Nov—“Dec 2026)
+## Phase 2 — Score Quality Improvements (Nov–Dec 2026)
 
 **Goal:** make scores more accurate, more explainable, and harder to game.
 
 - **Commit-sample depth control:** configurable commit page count (currently 100) with documented rate-limit trade-offs; expose effective sample size in report details
 - **Confidence indicators:** attach a confidence tier to each dimension derived from input richness (e.g., 12 contributors > 1 contributor for bus factor); UI renders low-confidence dimensions with a subtle marker
 - **Score deltas over time:** first-class diff view between consecutive reports (extend the `_previousReport` payload compare already attaches): per-dimension movement, new/removed findings
-- **Reference benchmark suite:** pin ~50 representative repos; every scoring PR posts before/after table automatically in CI —” makes regressions visible before merge
+- **Reference benchmark suite:** pin ~50 representative repos; every scoring PR posts before/after table automatically in CI — makes regressions visible before merge
 - **Weight-bound review:** re-audit `PARAM_DEFS` min/max so RL training can't overfit oddities; publish default weights in SCORING.md
 - **Outlier hardening:** exercise the extreme-repo paths (>10k files, 50KB+ READMEs, empty trees) with fixtures so outlier alerts stay accurate
 - **Test coverage phase 2:** `test_self_healing.py`, `test_reinforcement.py` (quantization, Q-updates, persistence), expanded engines-with-real-trees suite
@@ -281,9 +281,9 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 | Confidence tiers per dimension | Input-richness metrics | Subtle marker on low-confidence bars | Range/monotonicity tests |
 | Report delta view (`_previousReport` extension) | compare endpoint | Diff card in compare screen | Golden-file diffs |
 | Benchmark CI job (50 repos) | Stable scores post-#12 | None | CI artifact table |
-| `PARAM_DEFS` audit + published weights | —” | SCORING.md update | Bound-violation property tests |
-| Outlier fixtures (>10k files, huge README) | —” | None | Synthetic tree generators |
-| self_healing + reinforcement suites | —” | None | ‰¥80% module coverage |
+| `PARAM_DEFS` audit + published weights | — | SCORING.md update | Bound-violation property tests |
+| Outlier fixtures (>10k files, huge README) | — | None | Synthetic tree generators |
+| self_healing + reinforcement suites | — | None | ‰¥80% module coverage |
 
 ### Exit criteria checklist
 
@@ -294,7 +294,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ---
 
-## Phase 3 —” Enhanced Engines (Jan—“Feb 2027)
+## Phase 3 — Enhanced Engines (Jan–Feb 2027)
 
 **Goal:** deepen the four existing engines and make adding a fifth trivial.
 
@@ -304,7 +304,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 - Layer-violation heuristics using directory contracts (e.g., `domain/` importing from `ui/`)
 
 ### Security Engine
-- Extend secret patterns with entropy-based detection alongside regex families (17 →’ 25+ patterns)
+- Extend secret patterns with entropy-based detection alongside regex families (17 → 25+ patterns)
 - Dependency CVE cross-reference via OSV-style advisory lookups, clearly marked as network-dependent and off by default
 - Severity deduplication: same secret class across files collapses to one finding with occurrence count
 
@@ -320,7 +320,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ### Platform
 - **Engine SDK formalized:** stable data contract docs, a cookiecutter-style template engine, and contract tests any community engine must pass
-- Engine versioning policy aligned with Â§8 SemVer rules
+- Engine versioning policy aligned with §8 SemVer rules
 
 **Definition of done:** four engines each ship ‰¥2 new capabilities above; a fifth engine (community-provided) passes the contract test harness end-to-end.
 
@@ -350,7 +350,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ---
 
-## Phase 4 —” API & Integration (Mar—“May 2027)
+## Phase 4 — API & Integration (Mar–May 2027)
 
 **Goal:** make the analyzer embeddable in developer workflows.
 
@@ -358,7 +358,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 - **Bulk/batch API:** async job endpoint accepting up to N=200 URLs with progress polling; supersedes ad-hoc scripting against `/analyze`
 - **Report export:** PDF and Markdown exports generated server-side from stored reports
 - **Webhooks:** subscribe to refresh-completion events; enables CI gating without polling
-- **GitHub App integration (design spike →’ beta):** auto-analyze on push/PR with check-run annotations for security/doc regressions
+- **GitHub App integration (design spike → beta):** auto-analyze on push/PR with check-run annotations for security/doc regressions
 - **Multi-tenant keys:** issued API keys with individual quotas and usage dashboards; slowapi limiter keyed per token rather than IP when authenticated
 - **Ops ergonomics:** structured JSON logging option, Prometheus `/metrics` endpoint, backup/restore guide for `data/`
 - **Test coverage phase 3:** auth flows, user routes, pagination/search edge cases
@@ -373,7 +373,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 | Batch analysis jobs | `POST /api/jobs`, `GET /api/jobs/{id}` | API key required | Beta flag |
 | PDF/Markdown export | `GET /api/report/{id}/export?format=` | Key for bulk, open for single | Default on |
 | Webhooks | Registration + HMAC-signed events | Key-scoped secret | Beta flag |
-| GitHub App | Check runs, install flows | GitHub app credentials | Spike →’ beta only |
+| GitHub App | Check runs, install flows | GitHub app credentials | Spike → beta only |
 | Multi-tenant keys | `Authorization: Bearer ak_*` | Per-key quotas | Admin-gated |
 | `/metrics` endpoint | Prometheus text format | Network-restricted | Off by default |
 
@@ -386,7 +386,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ---
 
-## Phase 5 —” AI Enhancement (Jun—“Aug 2027)
+## Phase 5 — AI Enhancement (Jun–Aug 2027)
 
 **Goal:** improve narrative quality without sacrificing determinism.
 
@@ -395,7 +395,7 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 - **Suggestion ranking:** suggestions ordered by expected score impact estimated from the benchmark suite, not heuristic order alone
 - **Anomaly detection:** statistical flags when a repo deviates sharply from same-personality peers (score components, not content scanning)
 - **Personality classifier v2:** trained (offline) on labeled corpus from the reference suite; still shipped as static rules + tables, no runtime model downloads
-- **Multilingual README support:** section coverage recognizes common headings beyond English (InstallaciÃ³n, Installation franÃ§aise sets, etc.) with graceful fallbacks
+- **Multilingual README support:** section coverage recognizes common headings beyond English (Installaci³n, Installation fran§aise sets, etc.) with graceful fallbacks
 - **RL evaluation harness:** replay-based backtesting comparing trained weights vs defaults across the benchmark suite; guardrails auto-revert harmful checkpoints
 
 **Definition of done:** LLM path provably cannot alter numeric scores (property tests); embedding pipeline runs offline; suggestion impact estimates validated on benchmarks.
@@ -421,11 +421,11 @@ Begin the coverage campaign with the two highest-value files: `test_analyzer.py`
 
 ---
 
-## Phase 6 —” Community & Scale (Sep—“Nov 2027)
+## Phase 6 — Community & Scale (Sep–Nov 2027)
 
 **Goal:** turn a strong tool into a sustainable ecosystem.
 
-- **Public instance:** hosted analyzer with per-key quotas, transparent fair-use enforcement per Policies Â§7, and clear data-retention disclosures per Policies Â§3
+- **Public instance:** hosted analyzer with per-key quotas, transparent fair-use enforcement per Policies §7, and clear data-retention disclosures per Policies §3
 - **Plugin marketplace:** community engines/detectors discoverable via registry manifest; sandboxing guidance and trust-level labeling
 - **Integrations:** official GitHub Action, Slack/Discord notification recipes, VSCode extension spike
 - **Localization:** i18n scaffolding for the frontend and report labels
@@ -461,27 +461,27 @@ Full register from the comprehensive audit (AGENTS.md). Status column reflects v
 
 | # | Issue | Severity | File(s) | Effort | Status |
 |---|-------|----------|---------|--------|--------|
-| 1 | Git Intelligence non-functional (commits/branches never fetched) | Critical | `services/github.py`, `engines/git_intelligence.py` | Medium | œ… Fixed —” commits + branches now fetched |
-| 2 | `flatten_tree()` crashes on list input | High | `engines/__init__.py` | Low | œ… Fixed —” polymorphic dict/list handling |
-| 3 | `schemas.py` dead code (unwired Pydantic models) | Medium | `schemas.py`, `api/routes.py` | Medium/Low | ðŸ”´ Open —” wire as response models or delete |
-| 4 | Insufficient tests for core analysis pipeline | High | `tests/*` | High | ðŸŸ¡ Partial —” suite exists since v2.2.0; pipeline/scorer gaps remain |
-| 5 | Hardcoded GitHub token in `.env` (+ JWT_SECRET weakness) | High | `.env`, git history | Low | ðŸŸ¡ Partial —” .env gitignored; rotation/history-scrub/hook tasks remain |
-| 6 | Missing `/api/engines` and `/api/engine/{name}` endpoints | Medium | `api/routes.py` | Low | œ… Fixed —” both endpoints implemented |
-| 7 | Docs reference non-existent worker scripts | Low | README, wiki, `docs/API.md` | Low | ðŸ”´ Open —” docs cleanup needed |
-| 8 | `docsQuality.sectionCount` missing in AI-pipeline path | Low | `models/local_ai.py` | Low | ðŸ”´ Open —” add field / unify helper use |
-| 9 | Lockfile detection npm-only | Medium | `engines/dependency.py` | Low | ðŸ”´ Open —” broaden to all ecosystems |
-| 10 | SecurityEngine never scans README | Medium | `analyzer.py` | Low | œ… Fixed —” README injected into `fileContents` |
-| 11 | `compare_repos` always re-analyzes despite fresh cache | Medium | `api/routes.py` | Low | œ… Fixed —” freshness-gated reuse |
-| 12 | Doc-repo scoring double-weighting | Low | `quality_scorer.py`, `analyzer.py` | Low | ðŸ”´ Open —” remove inner adjustment |
+| 1 | Git Intelligence non-functional (commits/branches never fetched) | Critical | `services/github.py`, `engines/git_intelligence.py` | Medium | ✅ Fixed — commits + branches now fetched |
+| 2 | `flatten_tree()` crashes on list input | High | `engines/__init__.py` | Low | ✅ Fixed — polymorphic dict/list handling |
+| 3 | `schemas.py` dead code (unwired Pydantic models) | Medium | `schemas.py`, `api/routes.py` | Medium/Low | 🔴 Open — wire as response models or delete |
+| 4 | Insufficient tests for core analysis pipeline | High | `tests/*` | High | 🟡 Partial — suite exists since v2.2.0; pipeline/scorer gaps remain |
+| 5 | Hardcoded GitHub token in `.env` (+ JWT_SECRET weakness) | High | `.env`, git history | Low | 🟡 Partial — .env gitignored; rotation/history-scrub/hook tasks remain |
+| 6 | Missing `/api/engines` and `/api/engine/{name}` endpoints | Medium | `api/routes.py` | Low | ✅ Fixed — both endpoints implemented |
+| 7 | Docs reference non-existent worker scripts | Low | README, wiki, `docs/API.md` | Low | 🔴 Open — docs cleanup needed |
+| 8 | `docsQuality.sectionCount` missing in AI-pipeline path | Low | `models/local_ai.py` | Low | 🔴 Open — add field / unify helper use |
+| 9 | Lockfile detection npm-only | Medium | `engines/dependency.py` | Low | 🔴 Open — broaden to all ecosystems |
+| 10 | SecurityEngine never scans README | Medium | `analyzer.py` | Low | ✅ Fixed — README injected into `fileContents` |
+| 11 | `compare_repos` always re-analyzes despite fresh cache | Medium | `api/routes.py` | Low | ✅ Fixed — freshness-gated reuse |
+| 12 | Doc-repo scoring double-weighting | Low | `quality_scorer.py`, `analyzer.py` | Low | 🔴 Open — remove inner adjustment |
 
 **Tally:** 5 fixed · 2 partial · 5 open.
 
 ### Remediation notes for open items
 
-- **#3 (schemas.py):** the wiring path is preferred —” `AnalyzeRequest`/`FeedbackRequest`/`TrainRequest` move into schemas, and `AnalysisReport` becomes a response model on `/api/analyze`. If field mismatches prove costlier than expected by end of Phase 1, deletion is the accepted fallback; either outcome resolves the item.
+- **#3 (schemas.py):** the wiring path is preferred — `AnalyzeRequest`/`FeedbackRequest`/`TrainRequest` move into schemas, and `AnalysisReport` becomes a response model on `/api/analyze`. If field mismatches prove costlier than expected by end of Phase 1, deletion is the accepted fallback; either outcome resolves the item.
 - **#5 (credentials):** remaining tasks are operational: confirm rotation of the historical token, run the history scan (`git log --all -p -- .env`), extend `.env.example` with `JWT_SECRET` generation guidance, and activate a detect-secrets pre-commit hook with a checked-in baseline.
 - **#7 (worker docs):** README project-structure block, Development-Guide commands, and the API.md batch example all need edits pointing to `workers/compact_train.py` and `scripts/batch_analyze.py`.
-- **#8 (sectionCount):** smallest fix in the register —” compute the count from `sections` inside `_score_quality()` or import the shared helper; add a parity assertion against `_compute_docs_quality()`.
+- **#8 (sectionCount):** smallest fix in the register — compute the count from `sections` inside `_score_quality()` or import the shared helper; add a parity assertion against `_compute_docs_quality()`.
 - **#9 (lockfiles):** replace line-level npm check with the broad list (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `pipfile.lock`, `poetry.lock`, `cargo.lock`, `go.sum`, `gemfile.lock`, `composer.lock`) or the simpler `'lock' in name or name.endswith('.sum')` heuristic; cover each ecosystem in tests.
 
 ### Backlog rules
@@ -495,17 +495,17 @@ Full register from the comprehensive audit (AGENTS.md). Status column reflects v
 
 ## Deprecation Roadmap
 
-Per [Policies Â§9](Policies), removals follow announce →’ grace →’ remove across releases.
+Per [Policies §9](Policies), removals follow announce → grace → remove across releases.
 
 | Item | Announced | Grace ends | Removal target | Notes |
 |------|-----------|------------|----------------|-------|
 | Inner doc-repo adjustment in `compute_quality_scores()` (#12) | v2.4.0 notes | v2.5.0 | v2.5.0 | Personality weights become sole doc-repo calibration |
-| npm-only lockfile branch (#9) | Replaced directly | —” | v2.4.0 (replacement ships) | Behavior fix, not surface removal; old finding text deprecated |
+| npm-only lockfile branch (#9) | Replaced directly | — | v2.4.0 (replacement ships) | Behavior fix, not surface removal; old finding text deprecated |
 | Inline request models duplicating `schemas.py` (#3) | v2.4.0 notes | v2.6.0 | v2.6.0 | Shared models become response models |
-| Worker-script references in docs (#7) | Next docs sweep | —” | Immediate (docs-only) | No runtime surface exists |
+| Worker-script references in docs (#7) | Next docs sweep | — | Immediate (docs-only) | No runtime surface exists |
 | Anonymous-heavy automation patterns | Documented | Ongoing | Public-instance launch | Fair-use enforcement tightens with multi-tenant keys |
 
-Nothing currently deprecated breaks the REST contract within the v2.x line; breaking changes require the major-version process in [Policies Â§8](Policies).
+Nothing currently deprecated breaks the REST contract within the v2.x line; breaking changes require the major-version process in [Policies §8](Policies).
 
 ---
 
@@ -515,7 +515,7 @@ Nothing currently deprecated breaks the REST contract within the v2.x line; brea
 
 | Metric | Baseline (now) | Phase 2 exit | Phase 4 exit | Phase 6 exit |
 |--------|----------------|--------------|--------------|--------------|
-| Open audit defects | 5 (+2 partial) | ‰¤ 2 | ‰¤ 1 | 0 recurring classes |
+| Open audit defects | 5 (+2 partial) | ≤ 2 | ≤ 1 | 0 recurring classes |
 | Core-pipeline test coverage | Partial suite | Scorer+analyzer ‰¥80% | Auth/user/routes ‰¥75% | Overall ‰¥85% |
 | Benchmark regression alerts caught pre-merge | n/a (no suite) | 100% of scoring PRs | 100% sustained | 100% sustained |
 | Neutral-fallback dimensions without explanatory finding | Tracked in #1-class bugs | 0 allowed by contract | 0 | 0 |
@@ -524,11 +524,11 @@ Nothing currently deprecated breaks the REST contract within the v2.x line; brea
 
 | Metric | Target |
 |--------|--------|
-| Median analysis latency (typical repo) | ‰¤ 15 s |
-| Large-repo (‰¥10k files) latency | ‰¤ 30 s |
+| Median analysis latency (typical repo) | ≤ 15 s |
+| Large-repo (‰¥10k files) latency | ≤ 30 s |
 | Analysis success rate (valid public URLs) | ‰¥ 99% excluding upstream GitHub failures |
-| Report load latency (cached) | ‰¤ 200 ms |
-| CI duration (full pipeline) | ‰¤ 10 min |
+| Report load latency (cached) | ≤ 200 ms |
+| CI duration (full pipeline) | ≤ 10 min |
 
 ### Adoption & community
 
@@ -537,12 +537,12 @@ Nothing currently deprecated breaks the REST contract within the v2.x line; brea
 | External contributors (non-maintainer merged PRs / quarter) | ~1 | ‰¥ 8 |
 | Community engines/plugins passing contract tests | 0 | ‰¥ 5 |
 | Self-host deployments observed (issue/telemetry-free proxies: forks, Docker pulls) | unmeasured | instrumented & published |
-| Median time-to-first-response on issues | ‰¤ 3 business days (target) | ‰¤ 2 business days measured ‰¥95% |
-| Public instance uptime (post-launch) | —” | ‰¥ 99.5% monthly |
+| Median time-to-first-response on issues | ≤ 3 business days (target) | ≤ 2 business days measured ‰¥95% |
+| Public instance uptime (post-launch) | — | ‰¥ 99.5% monthly |
 
 ### Measurement discipline
 
-Numbers are collected from CI artifacts, benchmark-suite reports, and repository analytics —” never from telemetry embedded in self-hosted instances (privacy policy forbids phone-home). Quarterly roadmap reviews publish actuals vs targets on this page.
+Numbers are collected from CI artifacts, benchmark-suite reports, and repository analytics — never from telemetry embedded in self-hosted instances (privacy policy forbids phone-home). Quarterly roadmap reviews publish actuals vs targets on this page.
 
 ---
 
@@ -555,9 +555,9 @@ Risks tracked alongside the plan, reviewed at each quarterly roadmap check-in:
 | R1 | GitHub API contract/limit changes break fetching or inflate quota cost | Medium | High | Isolated client module; configurable sample depth (P2); cache-first patterns | New 4xx families in client error logs |
 | R2 | Scoring changes trigger community distrust ("my score dropped") | Medium | Medium | Benchmark before/after tables on every scoring PR; delta explanations in compare view | Spike in issues after a scoring release |
 | R3 | Maintainer bandwidth shortfall stalls phases | Medium | High | Phase slicing keeps items shippable independently; reviewer promotion path (P6); scope-cut over quality-cut | PR review latency trending past SLA |
-| R4 | RL tuning overfits and degrades score quality | Low—“Medium | High | Weight min/max bounds; backtesting harness with auto-revert (P5) | Backtest divergence between trained/default weights |
+| R4 | RL tuning overfits and degrades score quality | Low–Medium | High | Weight min/max bounds; backtesting harness with auto-revert (P5) | Backtest divergence between trained/default weights |
 | R5 | Cloud AI provider drift (model deprecations, pricing) | Medium | Low | Providers are optional; localai is the complete fallback; provider-attribution stamps | Provider API deprecation notices |
-| R6 | Public instance abuse exhausts quotas/costs | High (if launched) | Medium | Per-key quotas, fair-use enforcement (Policies Â§7), reverse-proxy blocks, cost dashboard | 429 rates climbing week-over-week |
+| R6 | Public instance abuse exhausts quotas/costs | High (if launched) | Medium | Per-key quotas, fair-use enforcement (Policies §7), reverse-proxy blocks, cost dashboard | 429 rates climbing week-over-week |
 | R7 | Community plugins introduce unsafe code | Medium | Medium | Contract tests + trust labels + sandboxing guidance; no privileged defaults | Harness failures on submissions |
 | R8 | Scope creep dilutes determinism promise (LLM creep into scoring) | Low | Critical | Property test asserting score invariance under provider changes, enforced in CI | Any PR touching scorers with provider calls |
 
@@ -567,36 +567,36 @@ Escalation rule: any risk showing its early-warning signal for two consecutive w
 
 ## Parking Lot
 
-Ideas deliberately deferred —” recorded so they aren't re-proposed from scratch, none currently scheduled:
+Ideas deliberately deferred — recorded so they aren't re-proposed from scratch, none currently scheduled:
 
-- **README template generator** —” suggest README improvements from detected section gaps (needs P2 impact estimates to rank suggestions meaningfully)
-- **Repo-vs-peer benchmarking** —” "how does this compare to similar libraries" views (depends on personality clusters maturing in P5)
-- **Migration guide generator** —” outdated-dependency →’ upgrade-path suggestions (blocked on CVE/freshness lookups from P3)
-- **License compatibility checker UI** —” surfaced as a first-class card rather than an engine detail (follows P3 dependency work)
-- **PDF report branding** —” custom logos/footers for organizational exports (follows P4 export plumbing)
-- **Historical trend dashboards** —” long-run score charts per repo (requires retention policy decisions with Policies Â§3)
-- **Contributor network visualization** —” graph view of collaboration patterns (Git Intelligence extension, post-P3)
-- **Automated improvement PRs** —” bot opening docs/CI skeleton PRs against analyzed repos (ethics/ToS review required before any scheduling)
+- **README template generator** — suggest README improvements from detected section gaps (needs P2 impact estimates to rank suggestions meaningfully)
+- **Repo-vs-peer benchmarking** — "how does this compare to similar libraries" views (depends on personality clusters maturing in P5)
+- **Migration guide generator** — outdated-dependency → upgrade-path suggestions (blocked on CVE/freshness lookups from P3)
+- **License compatibility checker UI** — surfaced as a first-class card rather than an engine detail (follows P3 dependency work)
+- **PDF report branding** — custom logos/footers for organizational exports (follows P4 export plumbing)
+- **Historical trend dashboards** — long-run score charts per repo (requires retention policy decisions with Policies §3)
+- **Contributor network visualization** — graph view of collaboration patterns (Git Intelligence extension, post-P3)
+- **Automated improvement PRs** — bot opening docs/CI skeleton PRs against analyzed repos (ethics/ToS review required before any scheduling)
 
 ---
 
 ## Influencing the Roadmap
 
-1. **Check this page and open issues first** —” your idea may be scheduled already
+1. **Check this page and open issues first** — your idea may be scheduled already
 2. **Open an `enhancement` issue** describing problem, proposed behavior, and alternatives
-3. **Champion it** —” proposals with working prototypes or benchmark evidence move fastest
+3. **Champion it** — proposals with working prototypes or benchmark evidence move fastest
 4. **Maintainer triage** assigns phase/quarter labels; anything not fitting the vision gets honest, reasoned closure
 5. **Breaking-change proposals** additionally follow the RFC-lite process adopted in Phase 6
-6. **Contribute directly** —” a focused PR referencing an unscheduled idea is the strongest form of advocacy; triage will slot it into a phase after merge
+6. **Contribute directly** — a focused PR referencing an unscheduled idea is the strongest form of advocacy; triage will slot it into a phase after merge
 
 ### What speeds acceptance
 
 - Evidence: benchmark numbers, reproduction repos, or user impact data
 - Alignment: items matching an existing phase's goal need no re-planning debate
-- Fit: changes that respect the non-goals (Â§1) and stability tiers ([Policies Â§9](Policies))
+- Fit: changes that respect the non-goals (§1) and stability tiers ([Policies §9](Policies))
 - Tests: proposals arriving with failing-test-first implementations review fastest
 
-The roadmap is itself versioned —” major reshuffles are announced in release notes, and this page carries a changelog footer from v2.4.0 onward.
+The roadmap is itself versioned — major reshuffles are announced in release notes, and this page carries a changelog footer from v2.4.0 onward.
 
 ---
 
